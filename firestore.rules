@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // المؤسس وحده: ضع بريد Google الذي تدخل به
+    // المؤسس وحده: بريد Google الذي تدخل به
     function founder() {
       return request.auth != null
         && request.auth.token.email == 'FOUNDER_EMAIL'
@@ -11,31 +11,62 @@ service cloud.firestore {
     function self(uid) {
       return request.auth != null && request.auth.uid == uid;
     }
-    // العضو يرسل طلباً فقط، ولا يستطيع أن يمنح نفسه نجوماً
-    function goodRequest() {
+    function name(v) {
+      return v is string && v.size() >= 2 && v.size() <= 40;
+    }
+    // بداية امتحان مسجلة قبل 3 دقائق على الأقل
+    function tookExam(uid) {
+      return exists(/databases/$(database)/documents/attempts/$(uid))
+        && request.time > get(/databases/$(database)/documents/attempts/$(uid)).data.at + duration.value(3, 'm');
+    }
+    function goodResult() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['name', 'code', 'status', 'at'])
-        && d.keys().hasAll(['name', 'code', 'status', 'at'])
-        && d.name is string && d.name.size() >= 2 && d.name.size() <= 40
-        && d.code is string && d.code.size() <= 60
-        && d.status in ['pending', 'leave']
-        && d.at == request.time;
+      return d.keys().hasOnly(['n', 's', 'c', 'r', 'at']) && name(d.n)
+        && d.s is int && d.s >= 0 && d.s <= 5
+        && d.c is int && d.c >= d.s * 6 && d.c <= 40
+        && d.r == d.s * 100 + d.c && d.at == request.time;
     }
 
-    // محتوى الموقع وترتيب الطلاب: يقرؤهما الجميع ويكتبهما المؤسس
+    // محتوى الموقع: يقرؤه الجميع ويكتبه المؤسس
     match /site/{doc} {
       allow read: if true;
       allow write: if founder();
     }
-    // سجل النتائج: للمؤسس فقط
+    // ترتيب الطلاب: يُضاف الطالب مرة واحدة بعد الامتحان ولا يعدّل نجومه
+    match /students/{uid} {
+      allow read: if true;
+      allow create: if founder() || (self(uid) && tookExam(uid) && goodResult());
+      allow update: if founder();
+      allow delete: if founder() || self(uid);
+    }
+    // محاولة واحدة لكل حساب
+    match /attempts/{uid} {
+      allow read: if founder() || self(uid);
+      allow create: if self(uid) && request.resource.data.keys().hasOnly(['n', 'at'])
+        && name(request.resource.data.n) && request.resource.data.at == request.time;
+      allow delete: if founder();
+    }
+    // الهاتف والبريد والإجابات الكتابية: للمؤسس وصاحبها فقط
+    match /contacts/{uid} {
+      allow read, delete: if founder() || self(uid);
+      allow create: if self(uid)
+        && request.resource.data.keys().hasOnly(['phone', 'email', 'ans', 'code', 'at'])
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 16
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.ans is map && request.resource.data.ans.size() <= 5
+        && request.resource.data.code is string && request.resource.data.code.size() <= 60;
+    }
+    // طلبات تنتظر موافقة المؤسس
+    match /members/{uid} {
+      allow read, delete: if founder() || self(uid);
+      allow create, update: if founder() || (self(uid)
+        && request.resource.data.keys().hasOnly(['name', 'code', 'status', 'at'])
+        && name(request.resource.data.name)
+        && request.resource.data.code is string && request.resource.data.code.size() <= 60
+        && request.resource.data.status == 'pending' && request.resource.data.at == request.time);
+    }
     match /private/{doc} {
       allow read, write: if founder();
-    }
-    // طلبات الأعضاء: يرى كل عضو طلبه فقط
-    match /members/{uid} {
-      allow read: if founder() || self(uid);
-      allow create, update: if founder() || (self(uid) && goodRequest());
-      allow delete: if founder();
     }
   }
 }
