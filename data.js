@@ -30,30 +30,30 @@ window.DATA = {
 
   /* المنصات المركزية */
   exchanges: [
-    {name:"Binance", url:"", code:"", ar:"منصة تداول مركزية", en:"Centralized exchange"},
-    {name:"OKX", url:"", code:"", ar:"منصة تداول مركزية", en:"Centralized exchange"},
-    {name:"Bybit", url:"", code:"", ar:"منصة تداول مركزية", en:"Centralized exchange"},
-    {name:"Bitget", url:"", code:"", ar:"منصة تداول مركزية", en:"Centralized exchange"},
+    {name:"Binance", url:"", code:"", ar:"من أكبر منصات تداول العملات الرقمية في العالم. فيها الشراء والبيع الفوري وسوق P2P للتعامل المباشر بين الأشخاص.", en:"One of the world's largest crypto exchanges, with spot trading and a P2P market for dealing directly with other people."},
+    {name:"OKX", url:"", code:"", ar:"منصة تداول عالمية تجمع بين التداول الفوري والعقود ومحفظة Web3 لاستعمال التطبيقات اللامركزية.", en:"A global exchange that combines spot and futures trading with a Web3 wallet for decentralized apps."},
+    {name:"Bybit", url:"", code:"", ar:"منصة تداول عالمية اشتهرت بالعقود الآجلة، وفيها أيضاً التداول الفوري وP2P.", en:"A global exchange best known for futures, with spot and P2P trading too."},
+    {name:"Bitget", url:"", code:"", ar:"منصة تداول عالمية اشتهرت بنسخ الصفقات، أي تقليد صفقات متداولين آخرين تلقائياً.", en:"A global exchange best known for copy trading: automatically following other traders' positions."},
     {name:"OGX", url:"https://ogx-ex.com", code:"OGX-BRUUQ", ar:"منصة موريتانية لتداول USDT", en:"Mauritanian USDT platform"},
   ],
 
   /* بطاقات الشحن */
   cards: [
-    {name:"KAST", url:"", code:"", ar:"بطاقة Visa تُشحن بالعملات المستقرة مثل USDT وUSDC", en:"Visa card topped up with stablecoins such as USDT and USDC"},
-    {name:"Kolo", url:"", code:"", ar:"محفظة وبطاقة Visa افتراضية، تعمل أيضاً داخل تيليغرام", en:"Wallet and virtual Visa card that also works inside Telegram"},
+    {name:"KAST", url:"", code:"", ar:"تطبيق فيه رصيد بالدولار وبطاقة Visa. تودع عملات مستقرة مثل USDT وUSDC ثم تدفع بها في المتاجر وعلى الإنترنت، ويتطلب توثيق الهوية.", en:"An app with a dollar balance and a Visa card. Deposit stablecoins such as USDT and USDC, then pay in shops and online. Identity verification is required."},
+    {name:"Kolo", url:"", code:"", ar:"محفظة عملات رقمية مع بطاقة Visa افتراضية، تعمل كتطبيق وداخل تيليغرام. تشحنها بالعملات الرقمية وتدفع بها حيث تُقبل Visa.", en:"A crypto wallet with a virtual Visa card, available as an app and inside Telegram. Top it up with crypto and pay where Visa is accepted."},
   ],
 
   /* مواقع مفيدة */
   tools: [
-    {name:"CoinMarketCap", url:"https://coinmarketcap.com", code:"", ar:"أسعار العملات وترتيبها حسب القيمة السوقية", en:"Coin prices ranked by market cap"},
-    {name:"CoinGecko", url:"https://www.coingecko.com", code:"", ar:"أسعار ومعلومات عن العملات والمنصات", en:"Prices and data on coins and exchanges"},
-    {name:"CoinMarketCal", url:"https://coinmarketcal.com", code:"", ar:"تقويم أحداث العملات القادمة: إدراجات وتحديثات وتوزيعات", en:"Calendar of upcoming coin events: listings, upgrades, airdrops"},
-    {name:"CryptoRank", url:"https://cryptorank.io", code:"", ar:"جولات التمويل والمستثمرون وفتح العملات", en:"Funding rounds, investors and token unlocks"},
-    {name:"TradingView", url:"https://www.tradingview.com", code:"", ar:"الشموع والرسوم البيانية والتحليل الفني", en:"Charts and technical analysis"},
-    {name:"CoinGlass", url:"https://www.coinglass.com", code:"", ar:"التصفيات ومعدل التمويل والعقود المفتوحة", en:"Liquidations, funding rates and open interest"},
-    {name:"DefiLlama", url:"https://defillama.com", code:"", ar:"السيولة المقفلة في الشبكات وتطبيقات التمويل اللامركزي", en:"Value locked across chains and DeFi apps"},
-    {name:"Tokenomist", url:"https://tokenomist.ai", code:"", ar:"مواعيد فتح العملات المقفلة وكمياتها", en:"Token unlock dates and amounts"},
-    {name:"Fear & Greed Index", url:"https://alternative.me/crypto/fear-and-greed-index/", code:"", ar:"مؤشر الخوف والطمع في السوق", en:"Market sentiment, from fear to greed"},
+    {name:"CoinMarketCap", url:"https://coinmarketcap.com", code:"", ar:"أشهر موقع لمتابعة أسعار العملات. يرتبها حسب القيمة السوقية، ويعرض لكل عملة حجم تداولها والمنصات التي تُباع فيها وروابطها الرسمية.", en:"The best-known price tracker. It ranks coins by market cap and shows each coin's volume, the exchanges that list it and its official links."},
+    {name:"CoinGecko", url:"https://www.coingecko.com", code:"", ar:"موقع مستقل لأسعار العملات ومعلوماتها، ويغطي عدداً كبيراً من العملات الصغيرة. منه تأتي بيانات البحث في هذا الموقع.", en:"An independent source of coin prices and information that covers many small coins. The coin search on this site uses its data."},
+    {name:"CoinMarketCal", url:"https://coinmarketcal.com", code:"", ar:"تقويم للأحداث القادمة لكل عملة: الإدراج في المنصات والتحديثات والتوزيعات وفتح العملات. يفيدك لتعرف ما قد يحرك السعر قبل حدوثه.", en:"A calendar of upcoming events for each coin: listings, upgrades, airdrops and unlocks. Use it to see what may move a price before it happens."},
+    {name:"CryptoRank", url:"https://cryptorank.io", code:"", ar:"موقع لدراسة المشاريع: من استثمر فيها، وكم جمعت من التمويل، ومتى تُفتح عملاتها، مع الأسعار وأخبار السوق.", en:"A site for researching projects: who invested, how much they raised and when tokens unlock, plus prices and market news."},
+    {name:"TradingView", url:"https://www.tradingview.com", code:"", ar:"أشهر موقع للرسوم البيانية. تتابع عليه الشموع وترسم خطوط الدعم والمقاومة وتستعمل المؤشرات الفنية، للعملات والأسهم والذهب.", en:"The best-known charting site. Follow candles, draw support and resistance and use indicators for crypto, stocks and gold."},
+    {name:"CoinGlass", url:"https://www.coinglass.com", code:"", ar:"موقع لبيانات العقود الآجلة: التصفيات وخرائطها ومعدل التمويل والعقود المفتوحة. يبين لك أين يتركز المتداولون بالرافعة.", en:"Futures data: liquidations and heatmaps, funding rates and open interest. It shows where leveraged traders are concentrated."},
+    {name:"DefiLlama", url:"https://defillama.com", code:"", ar:"موقع مجاني يقيس الأموال المودعة في الشبكات وتطبيقات التمويل اللامركزي، مع الرسوم والإيرادات والعملات المستقرة.", en:"A free site that measures the money deposited in chains and DeFi apps, along with fees, revenue and stablecoins."},
+    {name:"Tokenomist", url:"https://tokenomist.ai", code:"", ar:"موقع متخصص في مواعيد فتح العملات المقفلة. يبين كم عملة ستدخل السوق ومتى ولمن تذهب، لأن الفتح الكبير قد يضغط على السعر.", en:"A site dedicated to token unlocks. It shows how many tokens will enter the market, when and to whom, since a big unlock can weigh on the price."},
+    {name:"Fear & Greed Index", url:"https://alternative.me/crypto/fear-and-greed-index/", code:"", ar:"مؤشر من 0 إلى 100 يقيس شعور السوق. الرقم المنخفض يعني خوفاً والمرتفع يعني طمعاً. يصف الحالة ولا يتوقع السعر.", en:"A 0 to 100 score of market mood: low means fear, high means greed. It describes the mood and does not predict prices."},
   ],
 
   /* حساباتي */
