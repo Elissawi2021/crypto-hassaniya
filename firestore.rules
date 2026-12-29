@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // المؤسس وحده: ضع بريد Google الذي تدخل به
+    function founder() {
+      return request.auth != null
+        && request.auth.token.email == 'FOUNDER_EMAIL'
+        && request.auth.token.email_verified == true;
+    }
+    function self(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    // العضو يرسل طلباً فقط، ولا يستطيع أن يمنح نفسه نجوماً
+    function goodRequest() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name', 'code', 'status', 'at'])
+        && d.keys().hasAll(['name', 'code', 'status', 'at'])
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 40
+        && d.code is string && d.code.size() <= 60
+        && d.status in ['pending', 'leave']
+        && d.at == request.time;
+    }
+
+    // محتوى الموقع وترتيب الطلاب: يقرؤهما الجميع ويكتبهما المؤسس
+    match /site/{doc} {
+      allow read: if true;
+      allow write: if founder();
+    }
+    // سجل النتائج: للمؤسس فقط
+    match /private/{doc} {
+      allow read, write: if founder();
+    }
+    // طلبات الأعضاء: يرى كل عضو طلبه فقط
+    match /members/{uid} {
+      allow read: if founder() || self(uid);
+      allow create, update: if founder() || (self(uid) && goodRequest());
+      allow delete: if founder();
+    }
+  }
+}

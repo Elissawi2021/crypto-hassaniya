@@ -65,8 +65,8 @@ header svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4p
 </style>
 <header>
 <nav><div>
-<a href="#prices" data-en="Prices">الأسعار</a><a href="#find" data-en="Search a coin">ابحث عن عملة</a><a href="#learn" data-en="Learn">تعلّم</a><a href="#exchanges" data-en="Exchanges">المنصات</a><a href="#cards" data-en="Cards">البطاقات</a><a href="#tools" data-en="Useful sites">مواقع مفيدة</a><a href="#calc" data-en="Calculator">الحاسبة</a><a href="#dca" data-en="Average price">متوسط الشراء</a><a href="#social" data-en="Accounts">حساباتي</a><a href="#support" data-en="Support">ادعمني</a>
-</div><button id="lang" type="button" lang="en">English</button></nav>
+<a href="#prices" data-en="Prices">الأسعار</a><a href="#find" data-en="Search a coin">ابحث عن عملة</a><a href="#learn" data-en="Learn">تعلّم</a><a href="#students" id="nst" hidden data-en="Students">الطلاب</a><a href="#exchanges" data-en="Exchanges">المنصات</a><a href="#cards" data-en="Cards">البطاقات</a><a href="#tools" data-en="Useful sites">مواقع مفيدة</a><a href="#calc" data-en="Calculator">الحاسبة</a><a href="#dca" data-en="Average price">متوسط الشراء</a><a href="#social" data-en="Accounts">حساباتي</a><a href="#support" data-en="Support">ادعمني</a>
+</div><a href="members.html" id="acc" hidden data-en="Sign in">دخول</a><button id="lang" type="button" lang="en">English</button></nav>
 <div class="hero">
 <h1 data-en="Crypto Hassaniya">كريبتو حسانية</h1>
 <p data-en="The easiest way to learn about digital currencies">أسهل الطرق لتعلم العملات الرقمية</p>
@@ -144,6 +144,21 @@ header svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4p
 <h2 data-en="Start learning">ابدأ التعلم</h2>
 <p class="lead" data-en="Learn first, then invest.">تعلّم أولاً ثم استثمر.</p>
 <div class="list" id="l-learn"></div>
+</div></section>
+<style>
+[hidden]{display:none!important}
+#students{padding-top:0}#sb{background:var(--sand);color:var(--dark);border-radius:22px;padding:clamp(16px,3vw,30px)}
+.rk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:52px;padding:6px 8px;border-top:1px solid #d9b9a3}.rk:first-child{border:0}
+.rk b{font-size:20px;font-weight:600}.rk span:nth-child(2){overflow-wrap:anywhere;font-weight:500}.rk i{font-style:normal;letter-spacing:1px;white-space:nowrap}
+.rk.me{background:var(--accent);border-radius:12px}
+#sq{width:100%;min-height:50px;padding:8px 16px;border:1.5px solid #8b6d86;border-radius:12px;background:#fff;color:var(--dark);font-size:17px;margin-bottom:10px;color-scheme:light}
+#sb .btn.line{color:var(--dark);margin-top:14px;width:100%}
+</style>
+<section class="band" id="students" hidden><div class="in">
+<h2 data-en="Student ranking">ترتيب الطلاب</h2>
+<p class="lead" data-en="Ranked by the stars earned in the placement test. Sign in and send your result to join.">الترتيب حسب النجوم في امتحان تحديد المستوى. سجّل دخولك وأرسل نتيجتك لتنضم إليه.</p>
+<div id="sb"><input id="sq" type="search"><div id="l-st"></div><button type="button" class="btn line" id="sall"></button></div>
+<p style="margin-top:16px"><a class="btn" href="members.html" data-en="Sign in and add your stars">ادخل وأضف نجومك</a></p>
 </div></section>
 <section class="band" id="exchanges" style="padding-top:0"><div class="in">
 <p id="bad" hidden style="padding:14px 18px;margin-bottom:24px;border-radius:12px;background:var(--accent);color:var(--dark);font-weight:600">يوجد خطأ في ملف data.js: راجع علامات &quot; والفواصل في آخر تعديل.</p>
@@ -254,6 +269,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--soft);font-
 <footer><p data-en="Prepared and presented by Didi Issawi. Educational content, not financial advice.">إعداد وتقديم: ديدي العيساوي. محتوى تعليمي وليس نصيحة مالية.</p></footer>
 
 <script src="data.js"></script>
+<script src="firebase.js"></script>
 <script>
 /* الروابط والحسابات والعناوين كلها في ملف data.js */
 {
@@ -288,7 +304,8 @@ document.addEventListener('click',async e=>{
 });
 
 function qr(a){if(!a||!window.qrcode)return'';try{const q=qrcode(0,'M');q.addData(a);q.make();return`<div class="qr" role="img" aria-label="QR">${q.createSvgTag({cellSize:4,margin:16,scalable:true})}</div>`}catch{return''}}
-if(DATA.wallets.some(w=>w.address)){const q=document.createElement('script');q.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';q.onload=()=>lists();document.head.append(q)}
+let qrOn=false;function needQr(){if(qrOn||!DATA.wallets.some(w=>w.address))return;qrOn=true;const q=document.createElement('script');q.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';q.onload=()=>lists();document.head.append(q)}
+needQr();
 
 const ids=['entry','amount','target','fee'],M=[2,3,5,10,20,50];
 const num=s=>{s=s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/٫/g,'.').replace(/[\s٬$%]/g,'');
@@ -425,15 +442,36 @@ ${about?`<details><summary>${t('نبذة عن العملة (بالإنجليزي
 }
 $('coin').addEventListener('click',e=>{if(e.target.id==='cu')setEntry(coin.market_data.current_price.usd)});
 
+/* محتوى المؤسس وترتيب الطلاب من Firebase */
+const FBC=window.FB||{},live=!!(FBC.projectId&&FBC.apiKey),mine=store('me');
+let studs=[],allSt=false;
+const site=async d=>{const j=await get(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FBC.projectId)}/databases/(default)/documents/site/${d}?key=${encodeURIComponent(FBC.apiKey)}`);return JSON.parse(j.fields.json.stringValue)};
+function adopt(c){for(const k of['coins','learn','exchanges','cards','tools','social','wallets'])if(Array.isArray(c?.[k]))DATA[k]=c[k].filter(x=>x&&typeof x==='object'&&(x.name||x.ar||x.coin||x.symbol));$('bad').hidden=true;needQr()}
+function studUI(){
+  $('students').hidden=$('nst').hidden=!live;$('acc').hidden=!live;if(!live)return;
+  $('acc').textContent=mine?t('حسابي','My account'):t('دخول','Sign in');
+  $('sq').placeholder=t('ابحث عن اسم','Search a name');$('sq').setAttribute('aria-label',$('sq').placeholder);
+  const q=$('sq').value.trim().toLowerCase(),f=studs.filter(x=>!q||x.n.toLowerCase().includes(q)),v=q||allSt?f:f.filter((x,i)=>i<10||x.i===mine);
+  $('l-st').innerHTML=v.map(x=>`<div class="rk ${x.i===mine?'me':''}"><b class="num">${x.r}</b><span><bdi>${esc(x.n)}</bdi>${x.i===mine?t(' (أنت)',' (you)'):''}</span><i role="img" aria-label="${x.s} ${t('نجوم','stars')}">${x.s?'⭐'.repeat(x.s):'🌱'}</i></div>`).join('')||`<p>${studs.length?t('لا يوجد اسم مطابق.','No matching name.'):t('لم يُضف أي طالب بعد. كن الأول.','No students yet. Be the first.')}</p>`;
+  $('sall').hidden=!!q||studs.length<=10;$('sall').textContent=allSt?t('أظهر العشرة الأوائل','Show the top ten'):t('أظهر كل الطلاب','Show all students')+` (${studs.length})`;$('sq').hidden=studs.length<=10;
+}
+$('sq').addEventListener('input',studUI);$('sall').addEventListener('click',()=>{allSt=!allSt;studUI()});
+async function remote(){
+  if(!live)return;
+  await Promise.all([site('content').then(c=>{adopt(c);store('content',JSON.stringify(c));show();load()}).catch(()=>{}),
+  site('board').then(b=>{studs=b.map(x=>({i:String(x.i),n:String(x.n),s:Math.min(5,Math.max(0,x.s|0)),c:+x.c||0})).sort((a,b)=>b.s-a.s||b.c-a.c||a.n.localeCompare(b.n,'ar'));studs.forEach((x,i)=>{const p=studs[i-1];x.r=p&&p.s===x.s&&p.c===x.c?p.r:i+1});studUI()}).catch(()=>{})]);
+}
+if(live)try{adopt(JSON.parse(store('content')))}catch{}
+
 function show(){
   document.documentElement.lang=L;document.documentElement.dir=t('rtl','ltr');
   for(const[e,a,b]of fixed)e.textContent=t(a,b);
   $('lang').textContent=t('English','العربية');$('lang').lang=t('en','ar');
-  lists();calc();prices();rows();dca();tape();hitsUI();coinUI();$('q').placeholder=t('مثال: BTC أو بيتكوين','Example: BTC or Bitcoin');$('q').setAttribute('aria-label',t('ابحث عن عملة','Search for a coin'));
+  lists();calc();prices();rows();dca();tape();hitsUI();coinUI();studUI();$('q').placeholder=t('مثال: BTC أو بيتكوين','Example: BTC or Bitcoin');$('q').setAttribute('aria-label',t('ابحث عن عملة','Search for a coin'));
 }
 $('lang').addEventListener('click',()=>{L=t('en','ar');store('lang',L);show()});
 show();
-load().then(loadTape);open1('bitcoin',true);setInterval(()=>{if(!document.hidden)load().then(loadTape)},60000);
+load().then(loadTape);open1('bitcoin',true);remote();setInterval(()=>{if(!document.hidden)load().then(loadTape)},60000);
 }
 </script>
 </body>
