@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>كريبتو حسانية</title>
-<meta name="claude:search" content="Arabic and English links page for the crypto channel كريبتو حسانية (Crypto Hassaniya). Visitors open referral links to exchanges and crypto cards, see live coin prices, take a placement test, calculate investment profit and average purchase price, open useful market sites, find the social accounts, and copy a wallet address to send a gift. Dusk-purple desert look with a Bitcoin sun over dunes. A link-in-bio website.">
+<meta name="claude:search" content="Arabic and English links page for the crypto channel كريبتو حسانية (Crypto Hassaniya). Visitors open referral links to exchanges and crypto cards, see live coin prices in a scrolling ticker, search any coin for its data, take a placement test, calculate investment profit and average purchase price, open useful market sites, find the social accounts, and copy a wallet address to send a gift. Dusk-purple desert look with a Bitcoin sun over dunes. A link-in-bio website.">
 <meta name="description" content="روابط المنصات والبطاقات، حاسبة المستثمر، ومواقع مفيدة لمتابعة سوق العملات الرقمية.">
 <meta property="og:title" content="كريبتو حسانية">
 <meta property="og:description" content="روابط المنصات والبطاقات، حاسبة المستثمر، ومواقع مفيدة.">
@@ -34,6 +34,21 @@ bdi,.num{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
+<style>
+#tk{position:sticky;top:0;z-index:9;display:flex;align-items:center;height:48px;background:var(--dark);direction:ltr;overflow:hidden;border-bottom:1px solid #6d4b73}
+#tkw{flex:1;overflow:hidden;height:100%}
+#tkt{display:flex;width:max-content;height:100%}#tkt.go{animation:tk var(--d,300s) linear infinite}
+#tkt:hover,#tkt:focus-within,#tkt.stop{animation-play-state:paused}
+#tkt button{display:flex;align-items:center;gap:7px;height:100%;padding:0 14px;border:0;background:none;font-size:14px;white-space:nowrap}
+#tkt img{width:20px;height:20px;border-radius:50%}#tkt b{font-weight:600}
+.up{color:#a5e3b5}.dn{color:#ffb0a6}
+#tkp{flex:none;width:48px;height:100%;border:0;background:var(--sky);display:grid;place-items:center}#tkp svg{width:18px;fill:currentColor}
+#tkm{padding:0 14px;font-size:14px;color:var(--soft);line-height:47px;white-space:nowrap}
+html{scroll-padding-top:56px}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#tkw{overflow-x:auto}#tkp{display:none}}
+</style>
+<div id="tk"><button type="button" id="tkp"></button><div id="tkw"><div id="tkt"></div><div id="tkm" lang="ar" dir="rtl"></div></div></div>
 
 <style>
 header{background:var(--sky);text-align:center;overflow:hidden}
@@ -50,7 +65,7 @@ header svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4p
 </style>
 <header>
 <nav><div>
-<a href="#prices" data-en="Prices">الأسعار</a><a href="#learn" data-en="Learn">تعلّم</a><a href="#exchanges" data-en="Exchanges">المنصات</a><a href="#cards" data-en="Cards">البطاقات</a><a href="#tools" data-en="Useful sites">مواقع مفيدة</a><a href="#calc" data-en="Calculator">الحاسبة</a><a href="#dca" data-en="Average price">متوسط الشراء</a><a href="#social" data-en="Accounts">حساباتي</a><a href="#support" data-en="Support">ادعمني</a>
+<a href="#prices" data-en="Prices">الأسعار</a><a href="#find" data-en="Search a coin">ابحث عن عملة</a><a href="#learn" data-en="Learn">تعلّم</a><a href="#exchanges" data-en="Exchanges">المنصات</a><a href="#cards" data-en="Cards">البطاقات</a><a href="#tools" data-en="Useful sites">مواقع مفيدة</a><a href="#calc" data-en="Calculator">الحاسبة</a><a href="#dca" data-en="Average price">متوسط الشراء</a><a href="#social" data-en="Accounts">حساباتي</a><a href="#support" data-en="Support">ادعمني</a>
 </div><button id="lang" type="button" lang="en">English</button></nav>
 <div class="hero">
 <h1 data-en="Crypto Hassaniya">كريبتو حسانية</h1>
@@ -96,6 +111,34 @@ header svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4p
 <p class="lead" data-en="Tap a coin to use its price as the entry price in the calculator.">اضغط على عملة ليصبح سعرها هو سعر الدخول في الحاسبة.</p>
 <div class="px" id="l-px"></div>
 <p id="pxs" role="status"></p>
+</div></section>
+<style>
+#find{padding-bottom:0}
+.sb{position:relative;max-width:620px}
+#q{width:100%;min-height:56px;padding:8px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--card);font-size:18px}#q::placeholder{color:var(--soft);opacity:1}
+#hits{display:grid;gap:2px;margin-top:8px;border-radius:14px;overflow:hidden;background:var(--sky)}
+#hits button{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 16px;border:0;background:var(--card);text-align:start}
+#hits button:hover,#hits button:focus-visible{background:#5a3a65}
+#hits img{width:26px;height:26px;border-radius:50%}#hits span{margin-inline-start:auto;color:var(--soft);font-size:14px;white-space:nowrap}
+#qs{color:var(--soft);font-size:15px;margin:8px 0;min-height:1.7em}
+#coin:not(:empty){background:var(--card);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.ch{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.ch img{width:52px;height:52px;border-radius:50%}.ch h3{font-size:24px;line-height:1.3}.ch p{color:var(--soft);font-size:15px}
+.cp{font-size:clamp(32px,8vw,52px);font-weight:600;line-height:1.2;margin:16px 0 4px;overflow-wrap:anywhere}
+.cg{display:flex;flex-wrap:wrap;gap:8px 20px}.cg span{font-size:15px}
+.sp{display:block;width:100%;height:130px;margin-top:18px}.spl{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;flex-wrap:wrap;gap:4px 12px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:18px;margin:24px 0}
+.st div{border-top:1px solid #6d4b73;padding-top:10px}.st span{display:block;color:var(--soft);font-size:14px}.st b{font-weight:600;font-size:18px}.st small{display:block;font-size:14px;color:var(--soft)}
+.ca{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid #6d4b73}.ct code{direction:ltr;overflow-wrap:anywhere;font-size:14px;color:var(--soft);display:block}
+#coin details{margin-top:18px}#coin summary{cursor:pointer;min-height:44px;font-weight:600;padding-top:8px}#coin details p{direction:ltr;text-align:left;white-space:pre-line;color:var(--soft);font-size:15px;max-width:75ch}
+</style>
+<section class="band" id="find"><div class="in">
+<h2 data-en="Search any coin">ابحث عن أي عملة</h2>
+<p class="lead" data-en="Type a name or symbol to see its price, market cap, supply, records and links.">اكتب اسم العملة أو رمزها لترى سعرها وقيمتها السوقية وعدد وحداتها وأعلى سعر وصلته وروابطها.</p>
+<form class="sb" id="qf" autocomplete="off"><input id="q" type="search" enterkeyhint="search" aria-label="بحث"><div id="hits"></div></form>
+<p id="qs" role="status"></p>
+<div id="coin"></div>
+<p style="color:var(--soft);font-size:14px;margin-top:12px"><span data-en="Data from">مصدر البيانات</span> <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></p>
 </div></section>
 <section class="band" id="learn"><div class="in">
 <h2 data-en="Start learning">ابدأ التعلم</h2>
@@ -309,15 +352,88 @@ $('buys').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if
 $('add').addEventListener('click',()=>{buys.push(['','']);rows();dca();keep();$('p'+(buys.length-1)).focus()});
 $('use').addEventListener('click',()=>{if(avg)setEntry(avg)});
 
+/* الشريط الحي والبحث */
+const CG='https://api.coingecko.com/api/v3/',memo={};
+async function cg(path,age){const m=memo[path];if(m&&Date.now()-m[0]<age)return m[1];const v=await get(CG+path);memo[path]=[Date.now(),v];return v}
+const pct=x=>x==null?'–':(x>0?'+':'')+x.toFixed(2)+'%',cls=x=>x<0?'dn':x>0?'up':'';
+const big=(x,d)=>{if(!(x>0))return'–';const v=x.toLocaleString(t('ar-u-nu-latn','en-US'),{notation:'compact',maximumFractionDigits:2});return d?t(v+' $','$'+v):v};
+const pic=u=>/^https:/.test(u||'')?`<img src="${esc(u)}" alt="" loading="lazy">`:'';
+const inClaude=/claude/.test(location.hostname);
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
+
+let tick=[],stop=false;
+function tape(){
+  $('tkm').hidden=!!tick.length;$('tkm').textContent=inClaude?t('الشريط الحي يظهر على الموقع المنشور','The live bar appears on the published site'):t('جارٍ جلب الأسعار…','Loading prices…');
+  const one=h=>tick.map(c=>`<button type="button" data-id="${esc(c.id)}" ${h?'tabindex="-1" aria-hidden="true"':''}>${pic(c.image)}<b>${esc(c.symbol.toUpperCase())}</b><span>${usd(c.price)}</span><span class="${cls(c.ch)}">${pct(c.ch)}</span></button>`).join('');
+  $('tkt').innerHTML=one(0)+one(1);$('tkt').style.setProperty('--d',tick.length*3.2+'s');$('tkt').className=(tick.length?'go':'')+(stop?' stop':'');
+  $('tkp').innerHTML=stop?'<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+  $('tkp').setAttribute('aria-label',stop?t('تشغيل الشريط','Play'):t('إيقاف الشريط','Pause'));
+}
+async function loadTape(){
+  try{tick=(await cg('coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1',50000)).filter(c=>c.current_price!=null).map(c=>({id:c.id,symbol:c.symbol,image:c.image.replace('/large/','/thumb/'),price:c.current_price,ch:c.price_change_percentage_24h}))}
+  catch{if(!tick.length)tick=DATA.coins.filter(c=>px[c.symbol]).map(c=>({id:c.gecko,symbol:c.symbol,image:'',price:px[c.symbol][0],ch:px[c.symbol][1]}))}
+  tape();
+}
+$('tkp').addEventListener('click',()=>{stop=!stop;$('tkt').classList.toggle('stop',stop);tape()});
+$('tkt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){open1(b.dataset.id);$('find').scrollIntoView()}});
+
+const AR={'بيتكوين':'bitcoin','بتكوين':'bitcoin','ايثيريوم':'ethereum','اثيريوم':'ethereum','ايثريوم':'ethereum','سولانا':'solana','ريبل':'ripple','ترون':'tron','دوج':'dogecoin','دوجكوين':'dogecoin','كاردانو':'cardano','شيبا':'shiba inu','لايتكوين':'litecoin','تيثر':'tether','تشينلينك':'chainlink','افالانش':'avalanche','بولكادوت':'polkadot','تون':'toncoin','بيبي':'pepe','سوي':'sui','باي':'pi network'};
+const plainAr=x=>x.trim().toLowerCase().replace(/[أإآ]/g,'ا');
+let hits=[],msg='',coin=null,sq=0,oq=0,timer;
+const failed=()=>inClaude?t('البحث يعمل على الموقع المنشور، لا في هذه المعاينة.','Search works on the published site, not in this preview.'):t('تعذر جلب البيانات. ربما كثرت الطلبات، حاول بعد دقيقة.','Could not load the data. There may be too many requests; try again in a minute.');
+function hitsUI(){$('hits').innerHTML=hits.map(c=>`<button type="button" data-id="${esc(c.id)}">${pic(c.thumb)}<bdi>${esc(c.name)} (${esc(c.symbol)})</bdi><span>${c.market_cap_rank?t('الترتيب ','Rank ')+c.market_cap_rank:t('بلا ترتيب','Unranked')}</span></button>`).join('');$('qs').textContent=msg}
+async function search(){
+  const raw=plainAr($('q').value),me=++sq;
+  if(!raw){hits=[];msg='';hitsUI();return}
+  msg=t('جارٍ البحث…','Searching…');hitsUI();
+  const key=AR[raw]||AR[Object.keys(AR).find(k=>raw.length>2&&k.startsWith(raw))]||raw;
+  try{const j=await cg('search?query='+encodeURIComponent(key),600000);if(me!==sq)return;hits=j.coins.slice(0,8);
+    msg=hits.length?'':/[\u0600-\u06ff]/.test(key)?t('لا توجد نتيجة. جرّب الاسم أو الرمز بالحروف اللاتينية مثل BTC.','No results. Try the name or symbol in Latin letters, such as BTC.'):t('لا توجد عملة بهذا الاسم أو الرمز.','No coin has this name or symbol.')}
+  catch{if(me!==sq)return;hits=[];msg=failed()}
+  hitsUI();
+}
+$('q').addEventListener('input',()=>{clearTimeout(timer);sq++;timer=setTimeout(search,450)});
+$('qf').addEventListener('submit',async e=>{e.preventDefault();clearTimeout(timer);await search();if(hits[0])open1(hits[0].id)});
+$('hits').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open1(b.dataset.id)});
+async function open1(id,quiet){
+  const me=++oq;clearTimeout(timer);sq++;hits=[];msg=quiet?'':t('جارٍ جلب بيانات العملة…','Loading coin data…');hitsUI();
+  try{const c=await cg('coins/'+encodeURIComponent(id)+'?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=true',60000);if(me!==oq)return;coin=c;msg='';coinUI()}
+  catch{if(me!==oq)return;msg=quiet?'':failed()}
+  $('qs').textContent=msg;
+}
+function coinUI(){
+  const c=coin;if(!c){$('coin').innerHTML='';return}
+  const m=c.market_data||{},u=k=>m[k]?.usd,P=u('current_price'),day=x=>x?new Date(x).toLocaleDateString(t('ar-u-nu-latn','en-GB'),{year:'numeric',month:'short',day:'numeric'}):'';
+  const S=(m.sparkline_7d?.price||[]).filter(x=>x>0),lo=Math.min(...S),hi=Math.max(...S);
+  const pts=S.map((v,i)=>(i/(S.length-1)*600).toFixed(1)+','+(hi>lo?112-(v-lo)/(hi-lo)*104:60).toFixed(1)).join(' ');
+  const ch=[[t('24 ساعة','24h'),m.price_change_percentage_24h],[t('7 أيام','7d'),m.price_change_percentage_7d],[t('30 يوماً','30d'),m.price_change_percentage_30d],[t('سنة','1y'),m.price_change_percentage_1y]];
+  const st=[[t('القيمة السوقية','Market cap'),big(u('market_cap'),1)],[t('القيمة عند اكتمال العرض','Fully diluted value'),big(u('fully_diluted_valuation'),1)],[t('حجم التداول في 24 ساعة','24h volume'),big(u('total_volume'),1)],
+    [t('أعلى سعر في 24 ساعة','24h high'),u('high_24h')!=null?usd(u('high_24h')):'–'],[t('أدنى سعر في 24 ساعة','24h low'),u('low_24h')!=null?usd(u('low_24h')):'–'],
+    [t('العرض المتداول','Circulating supply'),big(m.circulating_supply)],[t('العرض الكلي','Total supply'),big(m.total_supply)],[t('الحد الأقصى','Max supply'),m.max_supply?big(m.max_supply):t('غير محدد','Not set')],
+    [t('أعلى سعر تاريخي','All-time high'),u('ath')!=null?usd(u('ath')):'–',u('ath')!=null?`<bdi>${pct(u('ath_change_percentage'))}</bdi> · ${day(u('ath_date'))}`:''],[t('أدنى سعر تاريخي','All-time low'),u('atl')!=null?usd(u('atl')):'–',u('atl')!=null?day(u('atl_date')):'']];
+  const lk=[[t('الموقع الرسمي','Official site'),c.links?.homepage?.find(Boolean)],[t('مستكشف الشبكة','Explorer'),c.links?.blockchain_site?.find(Boolean)],['X',c.links?.twitter_screen_name&&'https://x.com/'+encodeURIComponent(c.links.twitter_screen_name)],['CoinGecko','https://www.coingecko.com/en/coins/'+encodeURIComponent(c.web_slug||c.id)]].filter(x=>/^https?:\/\//.test(x[1]||''));
+  const cts=Object.entries(c.platforms||{}).filter(([k,v])=>k&&v).slice(0,5);
+  const about=new DOMParser().parseFromString(c.description?.en||'','text/html').body.textContent.trim();
+  $('coin').innerHTML=`<div class="ch">${pic(c.image?.large)}<div><h3><bdi>${esc(c.name)}</bdi></h3><p><bdi>${esc(c.symbol.toUpperCase())}</bdi>${c.market_cap_rank?t(' · الترتيب ',' · Rank ')+c.market_cap_rank:''}</p></div></div>
+<p class="cp"><bdi>${P!=null?usd(P):t('لا يوجد سعر','No price')}</bdi></p>
+<div class="cg">${ch.map(([a,b])=>`<span>${a}: <bdi class="${cls(b)}">${pct(b)}</bdi></span>`).join('')}</div>
+${S.length>1?`<svg class="sp" viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="${t('سعر آخر 7 أيام','Price over the last 7 days')}"><polyline points="${pts}" fill="none" stroke="#f4b98e" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><div class="spl" dir="${t('rtl','ltr')}"><span>${t('آخر 7 أيام','Last 7 days')}</span><span>${t('الأدنى','Low')} <bdi>${usd(lo)}</bdi> · ${t('الأعلى','High')} <bdi>${usd(hi)}</bdi></span></div>`:''}
+<div class="st">${st.map(([a,b,d])=>`<div><span>${a}</span><b><bdi>${b}</bdi></b>${d?`<small>${d}</small>`:''}</div>`).join('')}</div>
+<div class="ca">${P>0?`<button type="button" class="btn" id="cu">${t('احسب ربحك بهذا السعر','Calculate profit at this price')}</button>`:''}${lk.map(([a,b])=>`<a class="btn line" href="${esc(b)}" target="_blank" rel="noopener">${a}</a>`).join('')}</div>
+${cts.length?`<h3>${t('عنوان العقد','Contract address')}</h3><p style="color:var(--soft);font-size:15px;margin:4px 0 12px">${t('قارن العنوان قبل الشراء من محفظة لامركزية، فهناك عملات مزيفة تحمل الاسم نفسه.','Compare the address before buying from a decentralized wallet: fake coins can use the same name.')}</p>${cts.map(([k,v])=>`<div class="ct"><div><bdi>${esc(k.replace(/-/g,' '))}</bdi><code>${esc(v)}</code></div><button type="button" class="btn line" data-copy="${esc(v)}">${t('نسخ','Copy')}</button></div>`).join('')}`:''}
+${about?`<details><summary>${t('نبذة عن العملة (بالإنجليزية)','About this coin')}</summary><p lang="en">${esc(about)}</p></details>`:''}`;
+}
+$('coin').addEventListener('click',e=>{if(e.target.id==='cu')setEntry(coin.market_data.current_price.usd)});
+
 function show(){
   document.documentElement.lang=L;document.documentElement.dir=t('rtl','ltr');
   for(const[e,a,b]of fixed)e.textContent=t(a,b);
   $('lang').textContent=t('English','العربية');$('lang').lang=t('en','ar');
-  lists();calc();prices();rows();dca();
+  lists();calc();prices();rows();dca();tape();hitsUI();coinUI();$('q').placeholder=t('مثال: BTC أو بيتكوين','Example: BTC or Bitcoin');$('q').setAttribute('aria-label',t('ابحث عن عملة','Search for a coin'));
 }
 $('lang').addEventListener('click',()=>{L=t('en','ar');store('lang',L);show()});
 show();
-load();setInterval(()=>{if(!document.hidden)load()},60000);
+load().then(loadTape);open1('bitcoin',true);setInterval(()=>{if(!document.hidden)load().then(loadTape)},60000);
 }
 </script>
 </body>
