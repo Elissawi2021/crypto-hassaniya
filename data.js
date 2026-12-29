@@ -23,7 +23,7 @@ window.DATA = {
 
   /* ابدأ التعلم */
   learn: [
-    {name:"اختبار تحديد المستوى", name_en:"Placement test", url:"https://claude.ai/artifact/2vixrZUzrZspkiwdhNGz2v", code:"", ar:"اعرف مستواك واحصل على شهادة بنجومك", en:"Find your level and get a certificate with your stars (in Arabic)"},
+    {name:"اختبار تحديد المستوى", name_en:"Placement test", url:"https://crypto.kiffaa.com/exam.html", code:"", ar:"اعرف مستواك واحصل على شهادة بنجومك", en:"Find your level and get a certificate with your stars and a place in the ranking (in Arabic)"},
     {name:"دروس الفيديو", name_en:"Video lessons", url:"", code:"", ar:"شروحات قناة كريبتو حسانية", en:"Lessons from the Crypto Hassaniya channel"},
     {name:"كتاب العملات الرقمية", name_en:"The crypto book", url:"", code:"", ar:"من المبتدئ إلى المتقدم، قيد التأليف", en:"From beginner to advanced, being written"},
   ],
