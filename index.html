@@ -100,6 +100,7 @@ header svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4p
 </style>
 <style>
 #prices{padding-bottom:0}
+#l-lsn a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;min-height:56px;padding:6px 0;border-top:1px solid #6d4b73;text-decoration:none;font-weight:500}#l-lsn b{font-size:22px;color:var(--accent);text-align:center}
 .px{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .px button{display:block;text-align:start;padding:14px 16px;border:0;border-radius:18px;background:var(--card)}
 .px span{display:block;color:var(--soft);font-size:14px}.px b{display:block;font-size:20px;font-weight:600}
@@ -144,6 +145,7 @@ header svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4p
 <h2 data-en="Start learning">ابدأ التعلم</h2>
 <p class="lead" data-en="Learn first, then invest.">تعلّم أولاً ثم استثمر.</p>
 <div class="list" id="l-learn"></div>
+<div id="lsn" hidden><h3 style="font-size:22px;margin:30px 0 10px" data-en="Lessons in order">الدروس بالتسلسل</h3><div id="l-lsn"></div><p style="margin-top:14px"><a class="btn" href="lessons.html" data-en="All lessons">كل الدروس</a></p></div>
 </div></section>
 <style>
 [hidden]{display:none!important}
@@ -466,7 +468,8 @@ $('sq').addEventListener('focus',needAll);$('sq').addEventListener('input',()=>{
 async function remote(){
   if(!live)return;
   await Promise.all([site('content').then(c=>{adopt(c);store('content',JSON.stringify(c));show();load()}).catch(()=>{}),
-  loadSt(10).catch(()=>{})]);
+  loadSt(10).catch(()=>{}),
+  site('lessons').then(l=>{if(!Array.isArray(l)||!l.length)return;$('l-lsn').innerHTML=l.slice(0,5).map((x,i)=>`<a href="lessons.html#l-${esc(x.i)}"><b class="num">${i+1}</b><span>${esc(x.t)}</span></a>`).join('');$('lsn').hidden=false}).catch(()=>{})]);
 }
 if(live)try{adopt(JSON.parse(store('content')))}catch{}
 

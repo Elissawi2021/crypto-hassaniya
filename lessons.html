@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><title>دروس كريبتو حسانية</title>
+<meta name="description" content="دروس العملات الرقمية بالتسلسل من الدرس الأول، كتابة وصور وفيديو.">
+<meta property="og:title" content="دروس كريبتو حسانية"><meta property="og:description" content="تعلّم العملات الرقمية بالتسلسل من الدرس الأول."><meta property="og:image" content="https://crypto.kiffaa.com/og.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4b2d52"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;500;600&display=swap"><link rel="stylesheet" href="lessons.css"></head><body>
+<header><a href="./">كريبتو حسانية</a><a class="btn line" id="all" href="#" hidden></a></header>
+<main id="m"><p class="soft">جارٍ تحميل الدروس…</p></main>
+<script src="firebase.js"></script><script src="lessons.js"></script>
+<script>
+{
+const m=document.getElementById('m'),all=document.getElementById('all'),ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+const en=ls('lang')==='en',t=(a,e)=>en?e:a,esc=LS.esc;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';all.textContent=t('كل الدروس','All lessons');
+let list=null,run=0,done=new Set();try{done=new Set(JSON.parse(ls('done')||'[]'))}catch{}
+const fail=()=>{m.innerHTML=`<p>${t('تعذر تحميل الدروس. تحقق من الإنترنت ثم أعد المحاولة.','Could not load. Check your internet and try again.')}</p><button class="btn" id="re">${t('أعد المحاولة','Try again')}</button>`;document.getElementById('re').onclick=go};
+async function go(){
+  const me=++run,id=location.hash.startsWith('#l-')?location.hash.slice(3):'';all.hidden=!id;
+  try{
+    list??=await LS.site('lessons')||[];if(me!==run)return;
+    if(!id){
+      let lv=-1;m.innerHTML=`<h1>${t('الدروس بالتسلسل','Lessons in order')}</h1><p class="soft">${t('ابدأ من الدرس الأول، ولا تنتقل حتى تفهم.','Start with lesson 1 and move on once it is clear.')}${done.size&&list.length?' '+t('أكملت','Completed')+` ${list.filter(x=>done.has(x.i)).length} ${t('من','of')} ${list.length}.`:''}</p>`+(list.map((x,i)=>{const h=x.l!==lv?`<h2>${en?LS.LVE[x.l]:'المستوى '+(x.l+1)+' · '+LS.LV[x.l]}</h2>`:'';lv=x.l;return h+`<a class="les" href="#l-${esc(x.i)}"><b>${i+1}</b><span>${esc(x.t)}<small>${LS.nth(i,en)}</small></span><i>${done.has(x.i)?t('أكملته','Done'):''}</i></a>`}).join('')||`<p>${t('الدرس الأول قريباً.','The first lesson is coming soon.')}</p>`);
+      document.title=t('دروس كريبتو حسانية','Crypto Hassaniya lessons');return;
+    }
+    m.innerHTML=`<p class="soft">${t('جارٍ تحميل الدرس…','Loading…')}</p>`;
+    const n=list.findIndex(x=>x.i===id),d=n<0?null:await LS.site('lesson-'+id);if(me!==run)return;scrollTo(0,0);
+    if(!d){m.innerHTML=`<h1>${t('هذا الدرس غير متاح','This lesson is not available')}</h1><a class="btn" href="#">${t('كل الدروس','All lessons')}</a>`;return}
+    const p=list[n-1],q=list[n+1];document.title=d.t;
+    m.innerHTML=`<p class="soft" style="margin:0">${LS.nth(n,en)} · ${en?LS.LVE[d.l]:LS.LV[d.l]}</p><h1>${esc(d.t)}</h1>${LS.html(d.b,en)}<div class="row" style="margin-top:36px"><button class="btn line" id="dn"></button>${q?`<a class="btn" id="nx" href="#l-${esc(q.i)}">${t('الدرس التالي','Next lesson')}</a>`:`<a class="btn" href="exam.html">${t('اختبر مستواك','Test your level')}</a>`}${p?`<a class="btn line" href="#l-${esc(p.i)}">${t('الدرس السابق','Previous')}</a>`:''}</div>`;
+    LS.pics(m);const b=document.getElementById('dn'),mark=()=>{b.textContent=done.has(id)?t('أكملت هذا الدرس','Lesson completed'):t('أكملت الدرس','Mark as done');b.setAttribute('aria-pressed',done.has(id))},keep=()=>ls('done',JSON.stringify([...done]));
+    mark();b.onclick=()=>{done.has(id)?done.delete(id):done.add(id);keep();mark()};document.getElementById('nx')?.addEventListener('click',()=>{done.add(id);keep()});
+  }catch(e){console.error(e);if(me===run)fail()}
+}
+addEventListener('hashchange',go);go();
+}
+</script></body></html>

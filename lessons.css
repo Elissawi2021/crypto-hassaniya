@@ -1,0 +1,17 @@
+:root{--sky:#4b2d52;--bg:#2e1a34;--card:#40274a;--ink:#f9f0f3;--soft:#d3bdd1;--accent:#f4b98e;--dark:#2e1a34;--rule:#6d4b73}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.85 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+header{background:var(--sky);padding:14px max(4vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>a:first-child{font:700 26px/1.4 "Aref Ruqaa",serif;text-decoration:none;margin-inline-end:auto}
+main{max-width:760px;margin:auto;padding:28px max(4vw,16px) 110px}
+h1{font-size:clamp(27px,6vw,40px);line-height:1.35;margin:0 0 8px;font-weight:600}h2{font-size:22px;line-height:1.5;margin:32px 0 8px;font-weight:600}p{margin:0 0 16px}
+a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}.soft{color:var(--soft)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:0;border-radius:12px;background:var(--accent);color:var(--dark);font-size:16px;font-weight:600;text-decoration:none}
+.btn.line{background:none;border:1.5px solid currentColor;color:var(--ink)}.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tx{white-space:pre-line;overflow-wrap:anywhere}
+figure{margin:22px 0}figure img{display:block;width:100%;height:auto;border-radius:14px;background:var(--card)}figcaption{color:var(--soft);font-size:15px;margin-top:6px}
+.vid{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}.vid iframe{width:100%;height:100%;border:0}
+.les{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px;text-decoration:none}
+.les b{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#f3dcc8;color:var(--dark);font-size:20px}.les span{font-weight:600;line-height:1.5}.les small{display:block;color:var(--soft);font-weight:400;font-size:14px}.les i{font-style:normal;color:#a5e3b5;font-size:15px}
