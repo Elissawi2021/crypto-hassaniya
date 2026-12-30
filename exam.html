@@ -561,7 +561,7 @@ async function submit(){
   try{
     const place=await window.KH.finish(p); p.sent=true; ls.set(p);
     if(p.status==="cheat"){ $("join-h").textContent="نتيجتك تنتظر المؤسس"; $("join-p").textContent="أُلغي الامتحان بسبب مغادرة الصفحة، فلا تُضاف النجوم إلا بعد مراجعة المؤسس."; }
-    else{ $("join-h").textContent="أُضيف اسمك إلى ترتيب الطلاب"; $("join-p").textContent = place ? "ترتيبك الآن: "+place : ""; $("join-go").hidden=false; }
+    else{ $("join-h").textContent="أُضيف اسمك إلى ترتيب الطلاب"; $("join-p").textContent = (place ? "ترتيبك الآن: "+place+". " : "")+"وصلت نتيجتك إلى المؤسس، وتُفتح لك دردشة الطلاب حين يقبلها."; $("join-go").hidden=false; }
   }catch(e){ console.error(e); $("join-h").textContent="لم تُحفظ نتيجتك في الموقع بعد"; $("join-p").textContent="نتيجتك محفوظة في هذا الهاتف. تحقق من الإنترنت ثم أعد المحاولة."; $("join-again").hidden=false; }
 }
 $("join-again").addEventListener("click",submit);
@@ -714,7 +714,7 @@ applyWindow();
 })();
 </script>
 <script src="firebase.js"></script>
-<script src="tel.js"></script>
+<script src="tel.js?v=2"></script>
 <script type="module">
 const $=i=>document.getElementById(i),F=window.FB||{},msg=x=>$('gate-msg').textContent=x;
 if(!F.projectId||!F.apiKey)msg('الامتحان على الموقع يُفتح قريباً.');
@@ -732,6 +732,7 @@ window.KH={
     const old=await has('contacts',id);
     if(!old)b.set(ref('contacts',id),{phone:String(p.phone||'').slice(0,16),email:me.email||'',ans:Object.fromEntries(Object.entries(p.open||{}).map(([k,v])=>[k,String(v).slice(0,400)])),code:p.code,at});
     if(p.status==='cheat'){b.set(ref('members',id),{name:p.name,code:p.code,status:'pending',at});await b.commit();return 0}
+    if(!await has('members',id))b.set(ref('members',id),{name:p.name,code:p.code,status:'pending',at});
     if(!await has('students',id))b.set(ref('students',id),{n:p.name,s:r.level,c:r.correct,r:r.level*100+r.correct,at});
     await b.commit();localStorage.setItem('me',id);
     try{const h=await TEL.key(p.phone);if(h)await S.setDoc(ref('lookup',h),{i:id})}catch(e){console.warn('lookup',e?.code)}

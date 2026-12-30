@@ -43,7 +43,7 @@ def step(n,f):
     except Exception as e:rec(n,False,repr(e).replace('\n',' '))
 import sys;sys.path.insert(0,'/tmp')
 import hashlib;H=lambda d:hashlib.sha256(('crypto-hassaniya:'+d).encode()).hexdigest()
-for k,v in{'students/a':{'n':'أحمد سالم','s':3,'c':20,'r':320,'at':ts(1)},'students/b':{'n':'بلال','s':1,'c':8,'r':108,'at':ts(1)},'students/r-old1':{'n':'المحجوب','s':2,'c':26,'r':226,'at':ts(1)},'lookup/ready':{'i':'ready'},'lookup/'+H('22123456'):{'i':'r-old1'},
+for k,v in{'students/a':{'n':'أحمد سالم','s':3,'c':20,'r':320,'at':ts(1)},'students/b':{'n':'بلال','s':1,'c':8,'r':108,'at':ts(1)},'members/a':{'name':'أحمد سالم','code':'','status':'approved','at':ts(1)},'members/b':{'name':'بلال','code':'','status':'approved','at':ts(1)},'students/r-old2':{'n':'فاطمة','s':1,'c':9,'r':109,'at':ts(1)},'lookup/'+H('44556677'):{'i':'r-old2','lock':True},'students/r-old1':{'n':'المحجوب','s':2,'c':26,'r':226,'at':ts(1)},'lookup/ready':{'i':'ready'},'lookup/'+H('22123456'):{'i':'r-old1'},
  'private/results':{'json':json.dumps({'KH3-26-68543-2-OK-L1BCJE':{'n':'المحجوب','s':2,'c':26,'i':'r-old1'}}),'at':ts(1)},
  'site/content':{'json':json.dumps({'v':2,'menu':[{'k':'home'},{'k':'chat','off':True}]}),'at':ts(1)},'site/lessons':{'json':json.dumps([{'i':'k1','t':'ما هي العملات الرقمية؟','l':0},{'i':'k2','t':'المحفظة','l':0}]),'at':ts(1)},'site/lesson-k1':{'json':json.dumps({'t':'ما هي العملات الرقمية؟','l':0,'b':[{'k':'p','t':'نص الدرس هنا.'}]}),'at':ts(1)},'site/lesson-k2':{'json':json.dumps({'t':'المحفظة','l':0,'b':[]}),'at':ts(1)},
  'chat/oldm':{'u':'b','n':'بلال','s':1,'t':'قديمة جداً','at':ts(40)},'pics/oldp':{'u':'b','d':'AAAA','at':ts(9)}}.items():
@@ -95,13 +95,17 @@ def main(p):
     step('ban works at once',ban)
     step('sweep removed expired',lambda:(A.wait_for_timeout(4000),not any(d['name'].endswith(('/oldm','/oldp')) for d in ls('chat')+ls('pics')))[1])
     # ربط النتيجة بالرقم
-    def claim():
-        X.goto(U+'members.html#link');X.wait_for_selector('#nf:visible',timeout=20000);X.screenshot(path=OUT+'/7link.png');X.fill('#m-tel','99999999');X.click('#m-link');X.wait_for_function("document.querySelector('#msg').textContent.includes('ليس في قائمة')",timeout=9000);X.fill('#m-tel','+222 22 12 34 56');X.click('#m-link');X.wait_for_function("document.querySelector('#msg').textContent.includes('وصل طلبك')",timeout=9000);return True
-    step('claim by number',claim)
-    def appr():
-        O.goto(U+'members.html');O.wait_for_selector('[data-ok]',timeout=20000);O.screenshot(path=OUT+'/8req.png');s=O.inner_text('#reqs');O.click('[data-ok]');O.wait_for_timeout(2500);S=[d['name'].split('/')[-1] for d in ls('students')];return ('المحجوب' in s and 'x' in S and 'r-old1' not in S and [d['fields']['i']['stringValue'] for d in ls('lookup') if not d['name'].endswith('ready')]==['x']) or [s,S,O.inner_text('#msg')]
-    step('founder approves link',lambda:(lambda r:r is True or (_ for _ in()).throw(Exception(r)))(appr()))
-    step('linked student enters chat',lambda:(X.goto(U+'chat.html'),X.wait_for_selector('#room:visible',timeout=20000),until(X,'مرحباً بكم'))[2])
+    def direct():
+        X.goto(U+'chat.html');X.wait_for_selector('#lk:visible',timeout=20000);X.fill('#ln','99999999');X.click('#lb');X.wait_for_function("document.querySelector('#lo').textContent.includes('لست طالباً بعد')",timeout=9000);X.screenshot(path=OUT+'/7none.png');X.fill('#ln','+222 22 12 34 56');X.click('#lb');X.wait_for_selector('#room:visible',timeout=20000);until(X,'مرحباً بكم')
+        S=[d['name'].split('/')[-1] for d in ls('students')];return ('x' in S and 'r-old1' not in S) or S
+    step('old student enters at once by number',lambda:(lambda r:r is True or (_ for _ in()).throw(Exception(r)))(direct()))
+    step('and can write',lambda:(send(X,'أنا المحجوب'),until(B,'أنا المحجوب'))[1])
+    def panel():
+        O.goto(U+'members.html');O.wait_for_selector('#v-boss:visible',timeout=20000);O.wait_for_selector('#reqs summary',timeout=9000);O.click('#reqs summary');O.screenshot(path=OUT+'/8req.png');s=O.inner_text('#reqs');r=json.loads([d for d in ls('private')][0]['fields']['json']['stringValue']);return ('x@x.com' in s and '22123456' in s and list(r.values())[0]['i']=='x') or [s,r]
+    step('founder sees who linked, records follow',lambda:(lambda r:r is True or (_ for _ in()).throw(Exception(r)))(panel()))
+    def undo():
+        O.click('[data-un]');O.click('[data-un]');O.wait_for_function("document.querySelector('#msg').textContent.includes('رجعت النتيجة')",timeout=9000);X.goto(U+'chat.html');X.wait_for_selector('#lk:visible',timeout=20000);X.fill('#ln','22123456');X.click('#lb');X.wait_for_function("document.querySelector('#lo').textContent.includes('وصل طلبك')",timeout=9000);O.reload();O.wait_for_selector('[data-ok]',timeout=20000);O.click('[data-ok]');O.wait_for_timeout(2500);X.reload();X.wait_for_selector('#room:visible',timeout=20000);return True
+    step('unlink, then only by approval',undo)
     # أسئلة الدروس
     def asks():
         A.goto(U+'lessons.html#l-k1');A.wait_for_selector('#ask [data-k=open]',timeout=20000);A.click('#ask [data-k=open]');A.wait_for_selector('#ask .aw textarea',timeout=20000);A.fill('#ask .aw textarea','ما الفرق بين العملة والتوكن؟');A.wait_for_timeout(1500);A.click('#ask .aw form button');A.wait_for_selector('#ask .ag',timeout=9000);return len(ls('asks'))==1
@@ -126,6 +130,10 @@ def main(p):
         for i in range(40):Z.locator('.opt').nth(i%4).click();Z.click('#confirm')
         for v in('2021','3','التعلم','الشبكة نفسها','لأن القواعد ثابتة'):Z.wait_for_selector('#open-ans:visible');Z.fill('#open-ans',v);Z.click('#confirm')
         Z.wait_for_function("document.querySelector('#join-h').textContent.includes('أُضيف اسمك')",timeout=15000);Z.wait_for_timeout(1500);Z.screenshot(path=OUT+'/14result.png',full_page=True)
+        Z.goto(U+'chat.html');Z.wait_for_function("document.querySelector('#gate').textContent.includes('تنتظر قبول المؤسس')",timeout=20000);Z.screenshot(path=OUT+'/15wait.png')
+        O.goto(U+'members.html');O.wait_for_selector('[data-ok]',timeout=20000);O.click('#reqs .req summary');O.screenshot(path=OUT+'/16accept.png',full_page=True)
+        if 'زينب' not in O.inner_text('#reqs') or 'التعلم' not in O.inner_text('#reqs'):return O.inner_text('#reqs')
+        O.click('[data-ok]');O.wait_for_timeout(2000);Z.reload();Z.wait_for_selector('#room:visible',timeout=20000)
         return any(d['name'].endswith('students/z') for d in ls('students')) and any(d['name'].endswith(H('33445566')) for d in ls('lookup')) or Z.inner_text('#join-p')
     step('whole exam, ranked and searchable',lambda:(lambda r:r is True or (_ for _ in()).throw(Exception(r)))(exam()))
     def home():

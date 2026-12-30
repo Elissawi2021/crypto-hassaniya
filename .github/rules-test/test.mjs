@@ -13,8 +13,9 @@ const fake=E.authenticatedContext('f',{email:'boss@x.com',email_verified:false})
 const day=()=>Math.floor(Date.now()/864e5),ago=d=>Timestamp.fromMillis(Date.now()-d*864e5);
 const seed=(p,v)=>E.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),p),v));
 const st={a:{n:'أحمد',s:2,c:14,r:214},b:{n:'بلال',s:1,c:7,r:107}};
-const reset=async()=>{await E.clearFirestore();for(const k in st)await seed('students/'+k,{...st[k],at:ago(1)})};
+const reset=async()=>{await E.clearFirestore();for(const k in st){await seed('students/'+k,{...st[k],at:ago(1)});await seed('members/'+k,{name:st[k].n,code:'',status:k==='a'?'approved':'linked',at:ago(1)})}};
 let n=0;
+const H='0'.repeat(64),hx=async p=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('crypto-hassaniya:'+p)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const say=(db,u,x={},o={})=>{const id=o.id||'m'+(++n),b=writeBatch(db),c=o.c||'chat';b.set(doc(db,c,id),{u,n:st[u]?.n||'?',s:st[u]?.s||0,t:'السلام عليكم',at:now(),...x});if(o.pic)b.set(doc(db,'pics',id),{u,d:o.pic,at:now()});if(o.pace!==0)b.set(doc(db,'pace',u),{at:now(),d:day(),c:1,i:o.pic?1:0,...o.pace});return b.commit()};
 const each=async(n,f)=>{await reset();await T(n,f)};
 await each('student writes text',()=>ok(say(A,'a')));
@@ -65,9 +66,28 @@ await each('report ok, founder reads only',async()=>{await ok(rep('a_m1'));await
 await each('report false id / name -> no',async()=>{await no(rep('b_m1'));await no(rep('a_m1',{by:'x'}))});
 await each('erase my own messages',async()=>{await ok(say(A,'a'));await ok(getDocs(query(collection(A,'chat'),where('u','==','a'))))});
 await each('delete message whose picture already expired',async()=>{await seed('chat/1',{u:'a',at:ago(9),t:'x',p:'A'});const b=writeBatch(A);b.delete(doc(A,'chat/1'));b.delete(doc(A,'pics/1'));await ok(b.commit())});
+// الدخول المباشر بالرقم، وانتظار القبول بعد الامتحان
+const O={n:'المحجوب ',s:2,c:26,r:226},pr=async()=>{await reset();await seed('students/r-1',{...O,at:ago(3)});await seed('students/r-2',{n:'آخر',s:5,c:38,r:538,at:ago(3)});await seed('lookup/'+await hx('22123456'),{i:'r-1'});await seed('lookup/'+await hx('33333333'),{i:'r-2'})};
+const lk=async(db,u,{tel='22123456',old='r-1',m={},s={},hash,skip=''}={})=>{const b=writeBatch(db),o=old==='r-2'?{n:'آخر',s:5,c:38,r:538}:O;if(skip!=='m')b.set(doc(db,'members',u),{name:o.n,code:'TEL-'+tel,status:'linked',old,email:u+'@x.com',at:now(),...m});if(skip!=='s')b.set(doc(db,'students',u),{...o,at:now(),...s});if(skip!=='d')b.delete(doc(db,'students',old));if(skip!=='l')b.set(doc(db,'lookup',hash||await hx(tel)),{i:u});return b.commit()};
+const go=async(n,f)=>{await pr();await T(n,f)};
+await go('link by number: in at once, then chat',async()=>{await no(say(X,'x',{n:O.n,s:2}));await ok(lk(X,'x'));st.x=O;await ok(say(X,'x'));delete st.x;await no(lk(E.authenticatedContext('y',{email:'y@x.com'}).firestore(),'y'))});
+await go('link: guest -> no',()=>no(lk(G,'x')));
+await go('link: raise stars -> no',()=>no(lk(X,'x',{s:{s:5,c:40,r:540}})));
+await go('link: other name -> no',()=>no(lk(X,'x',{s:{n:'غيره'}})));
+await go('link: wrong number -> no',()=>no(lk(X,'x',{tel:'44444444'})));
+await go('link: my number but another result -> no',()=>no(lk(X,'x',{old:'r-2'})));
+await go('link: hash of another number -> no',async()=>no(lk(X,'x',{hash:await hx('33333333')})));
+await go('link: false email -> no',()=>no(lk(X,'x',{m:{email:'z@x.com'}})));
+await go('link: any part missing -> no',async()=>{for(const skip of['m','s','d','l'])await no(lk(X,'x',{skip}))});
+await go('link: someone who has a result -> no',()=>no(lk(A,'a')));
+await go('link: for another account -> no',()=>no(lk(X,'b')));
+await go('link: a linked student cannot be taken',async()=>{await seed('lookup/'+await hx('55555555'),{i:'a'});await no(lk(X,'x',{tel:'55555555',old:'a',s:st.a,m:{name:st.a.n}}))});
+await go('link: locked by founder -> no, request ok',async()=>{await seed('lookup/'+await hx('22123456'),{i:'r-1',lock:true});await no(lk(X,'x'));await ok(setDoc(doc(X,'members/x'),{name:'المحجوب',code:'TEL-22123456',status:'pending',at:now()}))});
+await go('cannot delete an old student alone, nor steal lookup',async()=>{await no(deleteDoc(doc(X,'students/r-1')));await no(setDoc(doc(X,'lookup',await hx('22123456')),{i:'x'}));await no(setDoc(doc(X,'members/x'),{name:O.n,code:'TEL-22123456',status:'linked',old:'r-1',email:'x@x.com',at:now()}));await no(setDoc(doc(X,'members/x'),{name:'xx',code:'',status:'approved',at:now()}))});
+await go('exam result waits, then accepted',async()=>{await seed('students/x',{n:'س س',s:1,c:9,r:109,at:ago(0)});await seed('members/x',{name:'س س',code:'KH4',status:'pending',at:ago(0)});st.x={n:'س س',s:1};await no(say(X,'x'));await no(LST(X));await no(say(X,'x',{l:'k',q:''},{c:'asks'}));await no(updateDoc(doc(X,'members/x'),{status:'approved'}));await ok(updateDoc(doc(boss,'members/x'),{status:'approved'}));await ok(say(X,'x'));await ok(LST(X));await ok(updateDoc(doc(boss,'members/x'),{status:'rejected'}));await no(LST(X));delete st.x});
+await go('linked then left: everything mine is deletable',async()=>{await ok(lk(X,'x'));await ok(deleteDoc(doc(X,'lookup',await hx('22123456'))));const b=writeBatch(X);b.delete(doc(X,'students/x'));b.delete(doc(X,'members/x'));await ok(b.commit())});
 // القواعد السابقة
 await each('lookup: get yes, list no',async()=>{await seed('lookup/ready',{i:'ready'});await ok(getDoc(doc(G,'lookup/ready')));await no(getDocs(collection(G,'lookup')));await no(getDocs(collection(A,'lookup')));await ok(getDocs(query(collection(A,'lookup'),where('i','==','a'))));await ok(getDocs(query(collection(boss,'lookup'),where('i','==','r-1'))))});
-const H='0'.repeat(64),hx=async p=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('crypto-hassaniya:'+p)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 await each('lookup: only the print of my own number',async()=>{for(const[u,p]of[['a','22222123456'],['b','33333333']])await seed('contacts/'+u,{phone:p,email:'x',ans:{},code:'c',at:ago(1)});const mine=await hx('22123456');await no(setDoc(doc(A,'lookup',H),{i:'a'}));await no(setDoc(doc(B,'lookup',mine),{i:'b'}));await no(setDoc(doc(A,'lookup',mine),{i:'b'}));await ok(setDoc(doc(A,'lookup',mine),{i:'a'}));await ok(setDoc(doc(B,'lookup',await hx('33333333')),{i:'b'}));await no(setDoc(doc(A,'lookup/ready'),{i:'a'}));await no(setDoc(doc(X,'lookup',await hx('1')),{i:'x'}));await ok(setDoc(doc(boss,'lookup',H),{i:'r-1'}))});
 const con={phone:'22222123456',email:'x@x.com',ans:{year:'2021',self:'3',goal:'تعلم',t1:'x',t2:'y'},code:'KH4',at:null};
 await each('contacts: own, right shape, small',async()=>{const w=x=>setDoc(doc(X,'contacts/x'),{...con,at:now(),...x});await no(w({phone:'abc'}));await no(w({ans:{...con.ans,t1:'x'.repeat(500)}}));await no(w({ans:{evil:'x'}}));await no(w({ans:{goal:['x']}}));await no(w({email:'other@x.com'}));await no(setDoc(doc(X,'contacts/a'),{...con,at:now()}));await ok(w({}));await no(getDoc(doc(A,'contacts/x')))});
@@ -77,7 +97,7 @@ const ad={k:'sell',q:100,p:40.5,m:'بنكيلي',w:'22222123456',n:'أحمد',ok
 await each('ads: student ok, approve founder only',async()=>{await ok(setDoc(doc(A,'ads/a'),{...ad,at:now()}));await no(getDoc(doc(G,'ads/a')));await no(updateDoc(doc(A,'ads/a'),{ok:true}));await ok(updateDoc(doc(boss,'ads/a'),{ok:true}));await ok(getDocs(query(collection(G,'ads'),where('ok','==',true))));await no(setDoc(doc(X,'ads/x'),{...ad,at:now()}))});
 await each('students: stars locked',async()=>{await no(updateDoc(doc(A,'students/a'),{s:5}));await no(setDoc(doc(X,'students/x'),{n:'xx',s:5,c:40,r:540,at:now()}));await seed('attempts/x',{n:'xx',at:ago(1)});await ok(setDoc(doc(X,'students/x'),{n:'xx',s:5,c:40,r:540,at:now()}))});
 await each('claim by number',async()=>{await ok(setDoc(doc(X,'members/x'),{name:'xx',code:'TEL-22123456',status:'pending',at:now()}));await no(setDoc(doc(X,'members/x'),{name:'xx',code:'TEL-1',status:'approved',at:now()}))});
-await each('rules version readable',async()=>{await ok(getDoc(doc(boss,'rules/v6')));await no(setDoc(doc(A,'rules/v6'),{}))});
+await each('rules version readable',async()=>{await ok(getDoc(doc(boss,'rules/v7')));await no(setDoc(doc(A,'rules/v7'),{}))});
 await each('private closed',async()=>{await no(getDoc(doc(A,'private/results')));await ok(getDoc(doc(boss,'private/results')));await no(getDoc(doc(A,'contacts/b')));await no(setDoc(doc(A,'site/content'),{json:'{}'}))});
 }catch(e){bad++;out.push('CRASH '+String(e.stack||e).slice(0,1500))}
 out.unshift(bad?`BAD ${bad}`:`ALL OK ${out.length}`);writeFileSync('rules.txt',out.join('\n'));console.log(out.join('\n'));await E?.cleanup();process.exit(bad?1:0);

@@ -64,7 +64,7 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <a class="btn" href="lesson-edit.html" style="margin-top:8px">أضف الدروس وعدّلها</a>
 <div class="tabs" role="tablist"><button role="tab" data-tab="req" aria-selected="true">الطلبات</button><button role="tab" data-tab="stu" aria-selected="false">الطلاب</button><button role="tab" data-tab="con" aria-selected="false">محتوى الموقع</button><button role="tab" data-tab="men" aria-selected="false">القائمة</button><button role="tab" data-tab="ads" aria-selected="false">الإعلانات</button><button role="tab" data-tab="tlk" aria-selected="false">الدردشة</button></div>
 <div id="newrules"></div>
-<div id="t-req"><p class="soft">من يكمل الامتحان يُضاف تلقائياً. هنا من أُلغي امتحانه بسبب مغادرة الصفحة، ومن أرسل نتيجة قديمة.</p><div id="reqs"></div></div>
+<div id="t-req"><p class="soft">من يكمل الامتحان يُضاف إلى الترتيب، ويظهر هنا حتى تقبله في الدردشة. وهنا أيضاً من أُلغي امتحانه بسبب مغادرة الصفحة.</p><div id="reqs"></div></div>
 <div id="t-stu" hidden>
 <div id="look"></div>
 <div class="box"><h2 style="margin-top:0">إضافة نتائج الامتحان دفعة واحدة</h2><p class="soft">من لوحة المدرب في صفحة الامتحان نزّل ملف النتائج (CSV) ثم اختره هنا. يُؤخذ منه الاسم والنجوم والرمز. وإن كان فيه عمود «واتساب» تُحفظ بصمة مشفرة للرقم ليجد الطالب نتيجته، ولا يُرفع الرقم نفسه ولا الإيميل.</p><label>ملف النتائج<input type="file" id="csv" accept=".csv,text/csv"></label></div>
@@ -82,7 +82,7 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <script src="data.js?v=2"></script>
 <script src="menu.js?v=3"></script>
 <script src="firebase.js"></script>
-<script src="tel.js"></script>
+<script src="tel.js?v=2"></script>
 <script type="module">
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
@@ -91,7 +91,7 @@ document.documentElement.lang=L;document.documentElement.dir=t('rtl','ltr');
 const starTxt=n=>n>0?'⭐'.repeat(n):'🌱',level=n=>n>0?t('المستوى ','Level ')+n:t('في بداية الطريق','Starting out');
 let timer;const say=(x,stay)=>{$('msg').textContent=x;$('msg').hidden=!x;clearTimeout(timer);if(!stay)timer=setTimeout(()=>$('msg').hidden=true,6000)};
 const view=v=>{for(const x of['load','in','me','boss'])$('v-'+x).hidden=x!==v};
-const TX={loading:t('جارٍ التحميل…','Loading…'),out:t('خروج','Sign out'),'in-h':t('ادخل إلى حسابك','Sign in'),'in-p':t('سجّل بحساب Google لتظهر نجومك في ترتيب الطلاب. يظهر للزوار الاسم الذي تكتبه ونجومك فقط، ولا يظهر بريدك.','Sign in with Google to appear in the student ranking. Visitors see only the name you type and your stars, never your email.'),go:t('الدخول بحساب Google','Sign in with Google'),'in-app':t('إن لم تفتح نافذة الدخول، فافتح هذه الصفحة في Chrome أو Safari بدل متصفح تيك توك أو فيسبوك.','If the sign-in window does not open, open this page in Chrome or Safari instead of the TikTok or Facebook browser.'),'l-n':t('الاسم الذي يظهر في الترتيب','Name shown in the ranking'),'l-c':t('الصق رسالة نتيجتك أو الرمز الذي يبدأ بـ KH4','Paste your result message, or the code that starts with KH4'),'in-pv':t('سياسة الخصوصية','Privacy policy'),'l-t':t('رقم الواتساب الذي كتبته في الامتحان','The WhatsApp number you typed in the test'),'m-link':t('اربط نتيجتي','Link my result'),'me-np':t('اكتب رقمك، وسيراسلك المؤسس عليه إن احتاج التأكد أنك صاحبه، ثم يربط نتيجتك بحسابك.','Type your number. The founder may message you on it to confirm it is yours, then links your result to this account.'),'me-cd':t('أو الصق رسالة نتيجتك القديمة','Or paste your old result message'),'m-send':t('أرسل للمؤسس','Send to the founder'),'m-leave':t('احذفني من الموقع','Remove me from the site')};
+const TX={loading:t('جارٍ التحميل…','Loading…'),out:t('خروج','Sign out'),'in-h':t('ادخل إلى حسابك','Sign in'),'in-p':t('سجّل بحساب Google لتظهر نجومك في ترتيب الطلاب. يظهر للزوار الاسم الذي تكتبه ونجومك فقط، ولا يظهر بريدك.','Sign in with Google to appear in the student ranking. Visitors see only the name you type and your stars, never your email.'),go:t('الدخول بحساب Google','Sign in with Google'),'in-app':t('إن لم تفتح نافذة الدخول، فافتح هذه الصفحة في Chrome أو Safari بدل متصفح تيك توك أو فيسبوك.','If the sign-in window does not open, open this page in Chrome or Safari instead of the TikTok or Facebook browser.'),'l-n':t('الاسم الذي يظهر في الترتيب','Name shown in the ranking'),'l-c':t('الصق رسالة نتيجتك أو الرمز الذي يبدأ بـ KH4','Paste your result message, or the code that starts with KH4'),'in-pv':t('سياسة الخصوصية','Privacy policy'),'l-t':t('رقم الواتساب الذي كتبته في الامتحان','The WhatsApp number you typed in the test'),'m-link':t('اربط نتيجتي','Link my result'),'me-np':t('اكتب رقمك، فإن كان مسجلاً رُبطت نتيجتك بهذا الحساب مباشرة وفُتحت لك الدردشة.','Type your number. If it is registered, your result is linked to this account right away and the chat opens.'),'me-cd':t('أو الصق رسالة نتيجتك القديمة','Or paste your old result message'),'m-send':t('أرسل للمؤسس','Send to the founder'),'m-leave':t('احذفني من الموقع','Remove me from the site')};
 for(const k in TX)$(k).textContent=TX[k];
 $('in-app').hidden=!/FBAN|FBAV|Instagram|TikTok|musical_ly|BytedanceWebview|; wv\)/i.test(navigator.userAgent);
 
@@ -135,18 +135,20 @@ async function openMe(){
   $('me-h').textContent=t('أهلاً ','Hello ')+(mine?.n||r?.name||me.displayName||'');
   let h='';
   if(mine){const col=S.collection(db,'students'),[k,o]=(await Promise.all([S.getCount(S.query(col,S.where('r','>',mine.r))),S.getCount(col)])).map((x,i)=>x.data().count+(i?0:1));h=`<p class="stars">${starTxt(mine.s)}</p><p>${level(mine.s)} · ${t('ترتيبك','Your rank')} ${k} ${t('من','of')} ${o}</p><a class="btn line" href="./#students">${t('شاهد الترتيب','See the ranking')}</a>`}
-  if(r?.status==='pending')h+=`<p>${t('طلبك وصل، وهو ينتظر موافقة المؤسس.','Your request has arrived and is waiting for the founder.')}</p>`;
-  if(r?.status==='rejected')h+=`<p>${t('لم يُقبل الطلب الأخير. تأكد من الرمز وأرسله من جديد.','The last request was not accepted. Check the code and send it again.')}</p>`;
+  if(r?.status==='pending'||mine&&!r)h+=`<p>${mine?t('وصلت نتيجتك إلى المؤسس. تُفتح لك الدردشة حين يقبلها.','Your result reached the founder. The chat opens when he accepts it.'):t('طلبك وصل، وهو ينتظر موافقة المؤسس.','Your request has arrived and is waiting for the founder.')}</p>`;
+  if(mine&&['approved','linked'].includes(r?.status))h+=`<p style="margin-top:12px"><a class="btn" href="chat.html">${t('ادخل دردشة الطلاب','Enter the student chat')}</a></p>`;
+  if(r?.status==='rejected'&&mine)h+=`<p>${t('لم يفتح لك المؤسس الدردشة. راسله على واتساب إن كان في الأمر خطأ.','The founder has not opened the chat for you. Message him on WhatsApp if this is a mistake.')}</p>`;
+  if(r?.status==='rejected'&&!mine)h+=`<p>${t('لم يُقبل الطلب الأخير. تأكد من الرمز وأرسله من جديد.','The last request was not accepted. Check the code and send it again.')}</p>`;
   $('me-state').innerHTML=h||`<p style="margin:0">${t('لم تدخل الامتحان بعد. ادخله وستُضاف نجومك تلقائياً.','You have not taken the test yet. Take it and your stars are added automatically.')}</p><p style="margin:14px 0 0"><a class="btn" href="exam.html">${t('ادخل الامتحان','Take the test')}</a></p>`;
   $('me-form').hidden=!!mine;$('me-f').textContent=t('امتحنت من قبل؟','Already took the test?');
   $('me-fp').textContent=t('الصق رسالة نتيجتك القديمة هنا، وسيضيف المؤسس نجومك بعد مراجعتها.','Paste your old result message here. The founder adds your stars after checking it.');
   $('m-name').value=mine?.n||r?.name||me.displayName?.slice(0,40)||'';$('m-leave').hidden=!mine&&!r;view('me');if(location.hash==='#link'&&!mine)$('me-f').scrollIntoView();await myAd(mine);
 }
 $('nf').onsubmit=e=>{e.preventDefault();const d=TEL.num($('m-tel').value);if(!d)return say(t('اكتب الرقم كاملاً، مثل 22123456.','Type the full number, like 22123456.'));
-  run($('m-link'),async()=>{const k=await S.getDoc(ref('lookup',await TEL.key(d))),st=k.exists()&&await S.getDoc(ref('students',k.data().i));
-    if(!st||!st.exists())return say(t('هذا الرقم ليس في قائمة الطلاب. جرّب الرقم الذي كتبته في الامتحان، أو ادخل الامتحان.','This number is not in the student list. Try the number you typed in the test, or take the test.'),true);
-    if(!k.data().i.startsWith('r-'))return say(t('هذا الرقم مربوط بحساب آخر. ادخل بحساب Google الذي امتحنت به، أو تواصل مع المؤسس.','This number is linked to another account. Use the Google account you took the test with, or contact the founder.'),true);
-    await S.setDoc(ref('members',me.uid),{name:st.data().n.slice(0,40),code:'TEL-'+d,status:'pending',at:S.serverTimestamp()});$('m-tel').value='';await openMe();say(t('وصل طلبك إلى المؤسس. تُفتح لك الدردشة بعد موافقته.','Your request reached the founder. The chat opens after he approves.'),true)})};
+  run($('m-link'),async()=>{const x=await TEL.link(S,db,me,d);
+    if(x==='none')return say(t('هذا الرقم ليس في قائمة الطلاب. جرّب الرقم الذي كتبته في الامتحان، أو ادخل الامتحان.','This number is not in the student list. Try the number you typed in the test, or take the test.'),true);
+    if(x==='taken')return say(t('هذا الرقم مربوط بحساب آخر. ادخل بحساب Google الذي امتحنت به، أو راسل المؤسس.','This number is linked to another account. Use the Google account you took the test with, or message the founder.'),true);
+    $('m-tel').value='';await openMe();say(x==='ok'?t('رُبطت نتيجتك بحسابك. الدردشة مفتوحة لك الآن.','Your result is linked. The chat is open to you now.'):t('وصل طلبك إلى المؤسس. تُفتح لك الدردشة بعد موافقته.','Your request reached the founder. The chat opens after he approves.'),true)})};
 $('m-code').oninput=()=>{const p=parse($('m-code').value);$('m-read').textContent=p?`${starTxt(p.stars)} ${level(p.stars)}`:$('m-code').value.trim()?t('لم أجد رمزاً صحيحاً بعد.','No valid code found yet.'):''};
 $('mf').onsubmit=e=>{e.preventDefault();const p=parse($('m-code').value),name=$('m-name').value.trim().replace(/\s+/g,' ');
   if(name.length<2)return say(t('اكتب اسمك.','Type your name.'));if(!p)return say(t('الصق رسالة النتيجة كما هي، فيها رمز يبدأ بـ KH4.','Paste the result message as it is. It holds a code that starts with KH4.'));
@@ -182,27 +184,43 @@ async function openBoss(){
   drawStu();drawCon(back?d0():undefined);drawMen();view('boss');bar();loadAds();loadLook();loadTalk();checkRules();
   if(back){document.querySelector(d0()?'[data-tab=con]':'[data-tab=men]').click();say('استرجعنا ما كتبته من قبل. اضغط «حفظ ونشر» ليظهر في الموقع.',true)}
 }
-async function loadReqs(){[reqs,tries]=await Promise.all([all(S.collection(db,'members'),S.where('status','==','pending')),all(S.collection(db,'attempts'))]);reqs=reqs.map(r=>({...r,id:r.i})).sort((a,b)=>(a.at?.seconds||0)-(b.at?.seconds||0));tries=tries.filter(x=>!board.some(b=>b.i===x.i)&&!reqs.some(q=>q.id===x.i));
+let links=[];
+async function loadReqs(){let mem;[mem,tries]=await Promise.all([all(S.collection(db,'members')),all(S.collection(db,'attempts'))]);reqs=mem.filter(x=>x.status==='pending');links=mem.filter(x=>x.status==='linked').sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0));
+  /* من امتحن ولم يصل له طلب (نسخة قديمة من الصفحة) يظهر هنا أيضاً */
+  for(const b of board)if(!b.i.startsWith('r-')&&!mem.some(m=>m.i===b.i))reqs.push({i:b.i,name:b.n,code:'',bare:true});
+  /* السجل يتبع من ارتبط وحده */
+  let moved=false;for(const m of links)for(const k in results)if(results[k].i===m.old){results[k].i=m.i;moved=true}if(moved){saved.res=clone(results);await writeJson('private','results',results).catch(e=>console.warn(e))}
+  reqs=reqs.map(r=>({...r,id:r.i})).sort((a,b)=>(a.at?.seconds||0)-(b.at?.seconds||0));tries=tries.filter(x=>!board.some(b=>b.i===x.i)&&!reqs.some(q=>q.id===x.i));
   for(const r of reqs)if(/^TEL-\d{8,15}$/.test(r.code))try{r.tel=r.code.slice(4);const d=await S.getDoc(ref('lookup',await TEL.key(r.tel)));r.old=d.exists()?d.data().i:''}catch{r.old=''}
+  await Promise.all(reqs.filter(r=>!r.tel).map(async r=>{try{const d=await S.getDoc(ref('contacts',r.id));if(d.exists())r.con=d.data()}catch{}}));
   drawReqs()}
+const conBox=c=>c?`<details><summary style="min-height:44px;padding:8px 0;cursor:pointer">الهاتف والإجابات</summary><p>واتساب: <a href="https://wa.me/${String(c.phone).length===8?'222':''}${esc(c.phone)}" target="_blank" rel="noopener"><bdi>${esc(c.phone)}</bdi></a><br>البريد: <bdi>${esc(c.email)}</bdi></p>${[['year','سنة الدخول'],['self','تقييمه لنفسه'],['goal','الهدف'],['t1','سؤال تقني 1'],['t2','سؤال تقني 2']].map(([k,q])=>`<p style="overflow-wrap:anywhere"><span class="soft">${q}</span><br>${esc(c.ans?.[k]||'لم يجب')}</p>`).join('')}</details>`:'';
 const opts=s=>[0,1,2,3,4,5].map(i=>`<option value="${i}" ${i===s?'selected':''}>${i?'⭐ '+i:'🌱 0'}</option>`).join('');
 function drawReqs(){
   document.querySelector('[data-tab=req]').textContent='الطلبات'+(reqs.length?` (${reqs.length})`:'');
   $('reqs').innerHTML=reqs.map((r,i)=>{
     if(r.tel){const o=board.find(x=>x.i===r.old),ok=o&&r.old.startsWith('r-');return`<div class="req"><b>طلب ربط برقم الواتساب</b><p style="margin:4px 0 12px">${ok?`الرقم مسجل باسم «${esc(o.n)}» ${o.s?'⭐'.repeat(o.s):'🌱'}. راسله لتتأكد أنه صاحب الطلب، ثم اقبل.`:'هذا الرقم ليس لطالب ينتظر الربط. ارفض الطلب أو راسل صاحبه.'}<br><a href="https://wa.me/${r.tel.length===8?'222':''}${esc(r.tel)}?text=${encodeURIComponent('السلام عليكم، وصلني طلب ربط نتيجتك بحسابك في موقع كريبتو حسانية. هل أنت من أرسله؟')}" target="_blank" rel="noopener">راسله على واتساب: <bdi>${esc(r.tel)}</bdi></a></p><div class="row">${ok?`<button class="btn" data-ok="${i}">اقبل</button>`:''}<button class="btn line" data-no="${i}">ارفض</button></div></div>`}
+    const mineS=board.find(x=>x.i===r.id);
+    if(mineS){const p=parse(r.code),odd=p&&(p.stars!==mineS.s||p.correct!==mineS.c);return`<div class="req"><b><bdi>${esc(mineS.n)}</bdi></b> ${mineS.s?'⭐'.repeat(mineS.s):'🌱'}<p style="margin:4px 0 8px">أكمل الامتحان: ${mineS.c} إجابة صحيحة من 40. إن قبلته فُتحت له الدردشة.${odd?' <b>انتبه: الرمز لا يوافق نجومه.</b>':''}</p>${conBox(r.con)}<div class="row"><button class="btn" data-ok="${i}">اقبل في الدردشة</button><button class="btn line" data-no="${i}">ارفض</button></div></div>`}
     const p=parse(r.code),k=p&&results[p.code],used=k&&k.i!==r.id&&!k.i.startsWith('r-')&&board.find(x=>x.i===k.i);
     const note=!p?'الرمز غير صالح.':p.cut&&!k?'':used?`انتبه: هذا الرمز استعمله «${esc(used.n)}» من قبل.`:k?`الرمز موجود في سجلك باسم «${esc(k.n)}».`:!p.sound?'أرقام الرمز غير متناسقة، لا تقبله قبل التحقق.':'الرمز ليس في السجل الذي رفعته. تحقق منه في لوحة المدرب بصفحة الامتحان.';
-    return`<div class="req"><div class="g2"><label>الاسم<input id="rn${i}" maxlength="40" value="${esc(r.name)}"></label><label>النجوم<select id="rs${i}">${opts(p?p.stars:0)}</select></label></div><p class="ltr soft">${esc(r.code)}</p><p>${note}${p?.cut?' الامتحان أُلغي بسبب مغادرة الصفحة.':''}</p><div class="row"><button class="btn" data-ok="${i}">اقبل</button><button class="btn line" data-no="${i}">ارفض</button></div></div>`}).join('')||'<p class="box">لا توجد طلبات جديدة.</p>';
+    return`<div class="req"><div class="g2"><label>الاسم<input id="rn${i}" maxlength="40" value="${esc(r.name)}"></label><label>النجوم<select id="rs${i}">${opts(p?p.stars:0)}</select></label></div><p class="ltr soft">${esc(r.code)}</p><p>${note}${p?.cut?' الامتحان أُلغي بسبب مغادرة الصفحة.':''}</p>${conBox(r.con)}<div class="row"><button class="btn" data-ok="${i}">اقبل</button><button class="btn line" data-no="${i}">ارفض</button></div></div>`}).join('')||'<p class="box">لا توجد طلبات جديدة.</p>';
+  if(links.length)$('reqs').innerHTML+=`<details class="sec" style="margin-top:24px"><summary>ارتبطوا بأرقامهم مباشرة<small>${links.length}</small></summary><p class="soft">دخل هؤلاء بمعرفة الرقم فقط. إن اشتكى طالب أن غيره أخذ نتيجته فاضغط «فك الربط»: ترجع النتيجة، ويصبح الرقم بحاجة إلى موافقتك.</p>${links.map(x=>`<div class="req"><b><bdi>${esc(x.name)}</bdi></b><p style="margin:4px 0 12px;overflow-wrap:anywhere">حساب Google: <bdi>${esc(x.email||'')}</bdi><br><a href="https://wa.me/${x.code.length===12?'222':''}${esc(x.code.slice(4))}" target="_blank" rel="noopener">واتساب: <bdi>${esc(x.code.slice(4))}</bdi></a></p><button class="btn line" data-un="${esc(x.i)}">فك الربط</button></div>`).join('')}</details>`;
   if(tries.length)$('reqs').innerHTML+=`<h2>محاولات لم تكتمل</h2><p class="soft">بدأ هؤلاء الامتحان ولم تصل نتيجتهم. اسمح بالإعادة إن انقطع الإنترنت عن أحدهم.</p>`+tries.map((x,i)=>`<div class="req row"><b style="margin-inline-end:auto">${esc(x.n)}</b><button class="btn line" data-re="${esc(x.i)}">اسمح بالإعادة</button></div>`).join('');
 }
 const retake=async id=>{const w=S.writeBatch(db);for(const c of['attempts','students','members','contacts'])w.delete(ref(c,id));await w.commit();board=board.filter(x=>x.i!==id);saved.stu=clone(board);drawStu();await loadReqs();say('يمكنه الآن إعادة الامتحان من جهازه.')};
 $('reqs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(dirty.stu)return say('احفظ تعديلات قائمة الطلاب أولاً.');
   if(b.dataset.re)return run(b,()=>retake(b.dataset.re));
+  if(b.dataset.un){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='اضغط مرة أخرى للتأكيد';return}
+    return run(b,async()=>{const m=links.find(x=>x.i===b.dataset.un),o=board.find(x=>x.i===m.i),w=S.writeBatch(db),h=await TEL.key(m.code.slice(4));w.set(ref('members',m.i),{name:m.name,code:m.code,status:'rejected',at:S.serverTimestamp()});
+      if(o){w.set(ref('students',m.old),{...ST(o),at:S.serverTimestamp()});w.delete(ref('students',m.i))}w.set(ref('lookup',h),{i:m.old,lock:true});for(const k in results)if(results[k].i===m.i)results[k].i=m.old;w.set(ref('private','results'),{json:JSON.stringify(results),at:S.serverTimestamp()});
+      await w.commit();if(o){board=board.filter(x=>x!==o);board.push({...o,i:m.old})}saved.stu=clone(board);saved.res=clone(results);drawStu();await loadReqs();say('رجعت النتيجة. من يطلب هذا الرقم الآن يحتاج موافقتك.',true)})}
   const i=+(b.dataset.ok??b.dataset.no),r=reqs[i];
   run(b,async()=>{
     if(b.dataset.ok!==undefined&&r.tel){const o=board.find(x=>x.i===r.old);if(!o||!r.old.startsWith('r-'))return say('لم يعد هذا الطالب في القائمة.');const x={...o,i:r.id},w=S.writeBatch(db),c=Object.keys(results).find(k=>results[k].i===r.old);
       w.set(ref('students',r.id),{...ST(x),at:S.serverTimestamp()});w.delete(ref('students',r.old));w.update(ref('members',r.id),{status:'approved'});if(c){results[c].i=r.id;w.set(ref('private','results'),{json:JSON.stringify(results),at:S.serverTimestamp()})}
       for(const l of await all(S.collection(db,'lookup'),S.where('i','==',r.old)))w.set(ref('lookup',l.k),{i:r.id});await w.commit();board=board.filter(v=>v.i!==r.old&&v.i!==r.id);board.push(x)}
+    else if(board.some(x=>x.i===r.id))await S.setDoc(ref('members',r.id),{name:r.name,code:r.code||'',status:b.dataset.ok!==undefined?'approved':'rejected',at:S.serverTimestamp()});
     else if(b.dataset.ok!==undefined){const p=parse(r.code),n=$('rn'+i).value.trim(),s=+$('rs'+i).value;if(n.length<2)return say('اكتب الاسم.');
       const k=p&&results[p.code],twin=k&&k.i.startsWith('r-')?k.i:null,x={i:r.id,n,s,c:p?p.correct:0},w=S.writeBatch(db);
       w.set(ref('students',r.id),{...ST(x),at:S.serverTimestamp()});if(twin)w.delete(ref('students',twin));w.update(ref('members',r.id),{status:'approved'});
@@ -253,7 +271,7 @@ function rulesBox(el,h,p,again){
   q('[data-rc]').onclick=async()=>{let x;try{x=await rules}catch{return say('تعذر تحميل القواعد. حدّث الصفحة.')}try{await navigator.clipboard.writeText(x);say('نُسخت القواعد. الصقها في Firebase مكان القديمة.',true)}catch{const a=q('textarea');a.hidden=false;a.value=x;a.select();say('انسخ النص الظاهر كله.',true)}};
   q('[data-rt]').onclick=()=>run(q('[data-rt]'),async()=>{await again();if(q('[data-rt]'))say('لم تُفتح بعد. تأكد أنك ضغطت Publish، وانتظر دقيقة.',true);else say('تم. القواعد الجديدة تعمل.')});
 }
-async function checkRules(){try{await S.getDoc(ref('rules','v6'));$('newrules').innerHTML=''}catch(e){if(e.code==='permission-denied'){rulesBox($('newrules'),'قواعد حماية أحدث جاهزة','تمنع حجز رقم طالب باسم غيره، والأسماء التي فيها روابط أو تنتحل صفة الإدارة، والبيانات الكبيرة. انشرها قبل إعلان الموقع.',checkRules);$('newrules').firstChild.style.marginBottom='16px'}}}
+async function checkRules(){try{await S.getDoc(ref('rules','v7'));$('newrules').innerHTML=''}catch(e){if(e.code==='permission-denied'){rulesBox($('newrules'),'قواعد حماية أحدث جاهزة','تُدخل من امتحن من قبل إلى الدردشة برقمه مباشرة، وتجعل من يمتحن الآن ينتظر قبولك. وتمنع حجز رقم طالب باسم غيره، والأسماء التي فيها روابط أو تنتحل صفة الإدارة، والبيانات الكبيرة. انشرها قبل إعلان الموقع.',checkRules);$('newrules').firstChild.style.marginBottom='16px'}}}
 /* البحث عن النتيجة برقم الواتساب */
 let tels=new Map();
 async function loadLook(){try{const d=await S.getDoc(ref('lookup','ready'));$('look').innerHTML=`<p class="box" style="margin-bottom:16px">${d.exists()?'البحث برقم الواتساب يعمل في صفحة الطلاب.':'بقيت خطوة ليعمل البحث برقم الواتساب: اختر ملف النتائج الذي فيه عمود «واتساب» ثم اضغط «حفظ ونشر».'}</p>`}
