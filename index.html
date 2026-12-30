@@ -55,16 +55,18 @@ html[lang=en] header>a:first-child{font:600 19px/1.4 "Readex Pro",sans-serif}
 #acc{padding:10px 8px;text-decoration:none;font-size:15px;white-space:nowrap}
 #lang{flex:none;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:12px;background:none;font-size:15px}
 /* القائمة الجانبية: يمين في العربية ويسار في الإنجليزية، لأن الشبكة تتبع اتجاه الصفحة */
-#app{display:grid;grid-template-columns:232px minmax(0,1fr);align-items:stretch}
-#side{background:var(--dark);border-inline-end:1px solid #6d4b73}
-#side nav{position:sticky;top:48px;max-height:calc(100dvh - 48px);overflow-y:auto;padding:14px 12px;display:grid;gap:4px;scrollbar-width:thin}
-#side a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;text-decoration:none;font-size:16px;line-height:1.35}
-#side a:hover{background:var(--card)}#side a[aria-current]{background:var(--accent);color:var(--dark);font-weight:600}
-main>section{scroll-margin-top:120px;display:none;min-height:calc(100dvh - 108px)}main>section.on{display:block}
+#app{display:grid;grid-template-columns:264px minmax(0,1fr);align-items:stretch}
+#side{background:linear-gradient(90deg,#f9cfa6,#eea285);color:var(--dark);position:relative;z-index:2;box-shadow:0 0 22px #170b1b99}
+#side nav{position:sticky;top:48px;height:calc(100dvh - 156px);overflow-y:auto;padding:14px 0 22px;padding-inline-start:14px;scrollbar-width:none;mask:linear-gradient(#000 calc(100% - 26px),#0000)}#side nav::-webkit-scrollbar{display:none}
+#side a{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 14px;margin-bottom:2px;text-decoration:none;font-size:19px;font-weight:500;line-height:1.3;border-start-start-radius:16px;border-end-start-radius:16px}
+#side svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#side a:hover{background:#ffffff59}#side a[aria-current]{background:var(--dark);color:#fbd9ba;font-weight:600}
+#side a.sep{margin-top:21px;position:relative}#side a.sep::before{content:"";position:absolute;inset:-12px 14px auto;border-top:1.5px solid #2e1a3455}
+main>section{scroll-margin-top:120px;display:none;min-height:calc(100dvh - 156px)}main>section.on{display:block}
 #home{background:var(--sky);text-align:center;overflow:hidden}#home.on{display:flex;flex-direction:column}#home svg{flex:1 0 auto}
 @media (max-width:760px){
-#app{grid-template-columns:94px minmax(0,1fr)}#side nav{padding:8px 5px}#side a{padding:6px 8px;font-size:14px;min-height:46px}
-main .band{padding:22px 14px 40px}main h2{font-size:25px}main .lead{font-size:15px;margin-bottom:18px}main h1{font-size:44px}html[lang=en] main h1{font-size:36px}
+#app{grid-template-columns:124px minmax(0,1fr)}#side nav{padding:10px 0 22px;padding-inline-start:6px}#side a{padding:5px 8px;gap:8px;font-size:16.5px;min-height:48px;border-start-start-radius:14px;border-end-start-radius:14px}#side svg{width:20px;height:20px}html[lang=en] #side a{font-size:15px;padding-inline:7px 4px;gap:7px}
+main .band{padding:22px 12px 40px}main h2{font-size:25px}main .lead{font-size:15px;margin-bottom:18px}main h1{font-size:44px}html[lang=en] main h1{font-size:36px}
 main .item{padding:14px;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}main .mark{width:44px;height:44px}main .out{padding:18px 16px}main .px{grid-template-columns:1fr}
 }
 .hero{padding:clamp(24px,4vw,48px) 16px 0}
@@ -77,19 +79,20 @@ html[lang=en] h1{font:600 clamp(38px,8vw,72px)/1.15 "Readex Pro",sans-serif}
 <header><a href="#home" data-en="Crypto Hassaniya">كريبتو حسانية</a><a href="members.html" id="acc" hidden data-en="Sign in">دخول</a><button id="lang" type="button" lang="en">English</button></header>
 <div id="app">
 <div id="side"><nav id="nav">
-<a href="#home" data-en="Home">الرئيسية</a>
-<a href="#prices" data-en="Prices">الأسعار</a>
-<a href="#find" data-en="Search a coin">ابحث عن عملة</a>
-<a href="#learn" data-en="Learn">تعلّم</a>
-<a href="lessons.html" data-en="Lessons">الدروس</a>
-<a href="#students" id="nst" hidden data-en="Students">الطلاب</a>
-<a href="#exchanges" data-en="Exchanges">المنصات</a>
-<a href="#cards" data-en="Cards">البطاقات</a>
-<a href="#tools" data-en="Useful sites">مواقع مفيدة</a>
-<a href="#calc" data-en="Calculator">الحاسبة</a>
-<a href="#dca" data-en="Average price">متوسط الشراء</a>
-<a href="#social" data-en="Accounts">حساباتي</a>
-<a href="#support" data-en="Support">ادعمني</a>
+<a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span data-en="Home">الرئيسية</span></a>
+<a href="#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 2M7.500 9h6M7.500 13h6"/></svg><span data-en="News">الأخبار</span></a>
+<a href="#learn" class=sep><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span data-en="Learn">تعلّم</span></a>
+<a href="lessons.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3.500 6h1M3.500 12h1M3.500 18h1"/></svg><span data-en="Lessons">الدروس</span></a>
+<a href="#students" id=nst hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v6M8 20h8"/></svg><span data-en="Students">الطلاب</span></a>
+<a href="#prices" class=sep><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-7 4 3 7-10M15 5h5v5"/></svg><span data-en="Prices">الأسعار</span></a>
+<a href="#find"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l5 5M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13z"/></svg><span data-en="Search a coin">ابحث عن عملة</span></a>
+<a href="#calc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span data-en="Calculator">الحاسبة</span></a>
+<a href="#dca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg><span data-en="Average price">متوسط الشراء</span></a>
+<a href="#exchanges" class=sep><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span data-en="Exchanges">المنصات</span></a>
+<a href="#cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h3"/></svg><span data-en="Cards">البطاقات</span></a>
+<a href="#tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span data-en="Useful sites">مواقع مفيدة</span></a>
+<a href="#social" class=sep><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 20c0-4 12-4 12 0M16 6a4 4 0 0 1 0 8M18 16c2 1 4 2 4 4"/></svg><span data-en="Accounts">حساباتي</span></a>
+<a href="#support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-6 0-5-5-2-4 2 1 2 4 2 4s0-3 2-4c3-1 4 4-2 4"/></svg><span data-en="Support">ادعمني</span></a>
 </nav></div>
 <main id="main">
 <section id="home">
@@ -131,6 +134,11 @@ html[lang=en] h1{font:600 clamp(38px,8vw,72px)/1.15 "Readex Pro",sans-serif}
 .px .up{color:#a5e3b5}.px .dn{color:#ffb0a6}
 #pxs{color:var(--soft);font-size:14px;margin-top:12px}
 </style>
+<section class="band" id="news"><div class="in">
+<h2 data-en="Latest news">آخر الأخبار</h2>
+<p class="lead" data-en="Hacks, partnerships, technology and major launches from the big crypto sites, updated about every half hour.">اختراقات وشراكات وتقنية وإطلاق مشاريع كبيرة من أشهر مواقع العملات الرقمية، تتجدد كل نصف ساعة تقريباً.</p>
+<div id="l-news"></div>
+</div></section>
 <section class="band" id="prices"><div class="in">
 <h2 data-en="Live prices">الأسعار الآن</h2>
 <p class="lead" data-en="Tap a coin to use its price as the entry price in the calculator.">اضغط على عملة ليصبح سعرها هو سعر الدخول في الحاسبة.</p>
@@ -519,12 +527,13 @@ function show(){
   document.documentElement.lang=L;document.documentElement.dir=t('rtl','ltr');
   for(const[e,a,b]of fixed)e.textContent=t(a,b);
   $('lang').textContent=t('English','العربية');$('lang').lang=t('en','ar');
-  lists();calc();prices();rows();dca();tape();hitsUI();coinUI();studUI();lsnUI();$('q').placeholder=t('مثال: BTC أو بيتكوين','Example: BTC or Bitcoin');$('q').setAttribute('aria-label',t('ابحث عن عملة','Search for a coin'));
+  lists();calc();prices();rows();dca();tape();hitsUI();coinUI();studUI();lsnUI();window.NEWS?.lang(L);$('q').placeholder=t('مثال: BTC أو بيتكوين','Example: BTC or Bitcoin');$('q').setAttribute('aria-label',t('ابحث عن عملة','Search for a coin'));
 }
 $('lang').addEventListener('click',()=>{L=t('en','ar');store('lang',L);show()});
 show();
 load().then(loadTape);open1('bitcoin',true);remote();setInterval(()=>{if(!document.hidden)load().then(loadTape)},60000);
 }
 </script>
+<script src="news.js"></script>
 </body>
 </html>
