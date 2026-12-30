@@ -39,7 +39,8 @@ def ctx(b,u,size,lang='ar'):
     g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:log.append(f'  ERR[{u}] {e}'));g.on('console',lambda m:log.append(f'  CON[{u}] {m.text[:300]}') if m.type in('error','warning') and 'Failed to load' not in m.text else 0)
     return g
 def step(n,f):
-    try:r=f();rec(n,r is not False,r)
+    t0=time.time()
+    try:r=f();rec(f'{n} [{time.time()-t0:.0f}s]',r is not False,r)
     except Exception as e:rec(n,False,repr(e).replace('\n',' '))
 import sys;sys.path.insert(0,'/tmp')
 import hashlib;H=lambda d:hashlib.sha256(('crypto-hassaniya:'+d).encode()).hexdigest()
