@@ -709,6 +709,7 @@ applyWindow();
 })();
 </script>
 <script src="firebase.js"></script>
+<script src="tel.js"></script>
 <script type="module">
 const $=i=>document.getElementById(i),F=window.FB||{},msg=x=>$('gate-msg').textContent=x;
 if(!F.projectId||!F.apiKey)msg('الامتحان على الموقع يُفتح قريباً.');
@@ -727,6 +728,7 @@ window.KH={
     if(p.status==='cheat'){b.set(ref('members',id),{name:p.name,code:p.code,status:'pending',at});await b.commit();return 0}
     if(!await has('students',id))b.set(ref('students',id),{n:p.name,s:r.level,c:r.correct,r:r.level*100+r.correct,at});
     await b.commit();localStorage.setItem('me',id);
+    try{const h=await TEL.key(p.phone);if(h)await S.setDoc(ref('lookup',h),{i:id})}catch(e){console.warn('lookup',e?.code)}
     try{return (await S.getCount(S.query(S.collection(db,'students'),S.where('r','>',r.level*100+r.correct)))).data().count+1}catch{return 0}
   }
 };

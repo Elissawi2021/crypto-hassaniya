@@ -64,7 +64,8 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <div class="tabs" role="tablist"><button role="tab" data-tab="req" aria-selected="true">الطلبات</button><button role="tab" data-tab="stu" aria-selected="false">الطلاب</button><button role="tab" data-tab="con" aria-selected="false">محتوى الموقع</button><button role="tab" data-tab="men" aria-selected="false">القائمة</button><button role="tab" data-tab="ads" aria-selected="false">الإعلانات</button></div>
 <div id="t-req"><p class="soft">من يكمل الامتحان يُضاف تلقائياً. هنا من أُلغي امتحانه بسبب مغادرة الصفحة، ومن أرسل نتيجة قديمة.</p><div id="reqs"></div></div>
 <div id="t-stu" hidden>
-<div class="box"><h2 style="margin-top:0">إضافة نتائج الامتحان دفعة واحدة</h2><p class="soft">من لوحة المدرب في صفحة الامتحان نزّل ملف النتائج (CSV) ثم اختره هنا. يُؤخذ منه الاسم والنجوم والرمز فقط، ولا تُرفع أرقام الهواتف ولا الإيميلات.</p><label>ملف النتائج<input type="file" id="csv" accept=".csv,text/csv"></label></div>
+<div id="look"></div>
+<div class="box"><h2 style="margin-top:0">إضافة نتائج الامتحان دفعة واحدة</h2><p class="soft">من لوحة المدرب في صفحة الامتحان نزّل ملف النتائج (CSV) ثم اختره هنا. يُؤخذ منه الاسم والنجوم والرمز. وإن كان فيه عمود «واتساب» تُحفظ بصمة مشفرة للرقم ليجد الطالب نتيجته، ولا يُرفع الرقم نفسه ولا الإيميل.</p><label>ملف النتائج<input type="file" id="csv" accept=".csv,text/csv"></label></div>
 <h2>قائمة الترتيب</h2><p class="soft">الأسماء هنا يراها كل زائر. غيّر الاسم أو النجوم ثم اضغط «حفظ ونشر».</p>
 <div class="row" style="margin-bottom:12px"><button class="btn line" id="s-add" type="button">أضف طالباً</button><input id="s-q" type="search" placeholder="ابحث عن اسم" aria-label="ابحث عن اسم" style="flex:1 1 200px;width:auto;margin:0"></div>
 <div id="stus"></div></div>
@@ -78,6 +79,7 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <script src="data.js?v=2"></script>
 <script src="menu.js"></script>
 <script src="firebase.js"></script>
+<script src="tel.js"></script>
 <script type="module">
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
@@ -97,7 +99,7 @@ else start().catch(e=>{console.error(e);view('load');$('loading').textContent=t(
 async function start(){
 const V='https://www.gstatic.com/firebasejs/10.14.1/';
 const[A,U,S]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore-lite.js')]);
-const ST=x=>({n:x.n,s:x.s,c:x.c,r:x.s*100+x.c}),all=async(...q)=>(await S.getDocs(q.length>1?S.query(...q):q[0])).docs.map(d=>({i:d.id,...d.data()}));
+const ST=x=>({n:x.n,s:x.s,c:x.c,r:x.s*100+x.c}),all=async(...q)=>(await S.getDocs(q.length>1?S.query(...q):q[0])).docs.map(d=>({i:d.id,k:d.id,...d.data()}));
 const app=A.initializeApp(F),auth=U.getAuth(app),db=S.getFirestore(app),ref=(c,i)=>S.doc(db,c,i);
 const readJson=async(c,i)=>{const d=await S.getDoc(ref(c,i));return d.exists()?JSON.parse(d.data().json):null};
 const writeJson=(c,i,v)=>S.setDoc(ref(c,i),{json:JSON.stringify(v),at:S.serverTimestamp()});
@@ -142,7 +144,7 @@ $('mf').onsubmit=e=>{e.preventDefault();const p=parse($('m-code').value),name=$(
   if(name.length<2)return say(t('اكتب اسمك.','Type your name.'));if(!p)return say(t('الصق رسالة النتيجة كما هي، فيها رمز يبدأ بـ KH4.','Paste the result message as it is. It holds a code that starts with KH4.'));
   run($('m-send'),async()=>{await S.setDoc(ref('members',me.uid),{name,code:p.code,status:'pending',at:S.serverTimestamp()});$('m-code').value='';$('m-read').textContent='';await openMe();say(t('وصل طلبك إلى المؤسس.','Your request reached the founder.'))})};
 $('m-leave').onclick=()=>{const b=$('m-leave');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t('اضغط مرة أخرى لتأكيد الحذف','Press again to confirm');return}
-  run(b,async()=>{const w=S.writeBatch(db);for(const c of['students','contacts','members'])w.delete(ref(c,me.uid));await w.commit();await S.deleteDoc(ref('ads',me.uid)).catch(()=>{});delete b.dataset.sure;b.textContent=TX['m-leave'];await openMe();say(t('حُذف اسمك ورقمك وإجاباتك من الموقع.','Your name, number and answers were removed.'))})};
+  run(b,async()=>{const w=S.writeBatch(db);for(const c of['students','contacts','members'])w.delete(ref(c,me.uid));await w.commit();await S.deleteDoc(ref('ads',me.uid)).catch(()=>{});try{for(const o of await all(S.collection(db,'lookup'),S.where('i','==',me.uid)))await S.deleteDoc(ref('lookup',o.k))}catch{}delete b.dataset.sure;b.textContent=TX['m-leave'];await openMe();say(t('حُذف اسمك ورقمك وإجاباتك من الموقع.','Your name, number and answers were removed.'))})};
 
 /* ---------- إعلان البيع والشراء ---------- */
 const dg=s=>String(s).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632),nu=s=>+dg(s).replace(/٫/g,'.').replace(/[,\s٬]/g,'');
@@ -168,7 +170,7 @@ async function openBoss(){
   for(const k in SCH)content[k]=Array.isArray(content[k])?content[k]:[];content.menu=MENU.fix(content.menu);
   saved={stu:clone(board),con:clone(content),res:clone(results)};await loadReqs();
   let back=false;try{const d=JSON.parse(ls('draft'));if(d?.con){window.addNew?.(d.con);d.con.menu=d.con.menu?MENU.fix(d.con.menu):clone(content.menu)}if(d?.con&&JSON.stringify(d.con)!==JSON.stringify(content)){for(const k in SCH)content[k]=Array.isArray(d.con[k])?d.con[k]:[];content.menu=d.con.menu;dirty.con=back=true}}catch{}
-  drawStu();drawCon(back?d0():undefined);drawMen();view('boss');bar();loadAds();
+  drawStu();drawCon(back?d0():undefined);drawMen();view('boss');bar();loadAds();loadLook();
   if(back){document.querySelector(d0()?'[data-tab=con]':'[data-tab=men]').click();say('استرجعنا ما كتبته من قبل. اضغط «حفظ ونشر» ليظهر في الموقع.',true)}
 }
 async function loadReqs(){[reqs,tries]=await Promise.all([all(S.collection(db,'members'),S.where('status','==','pending')),all(S.collection(db,'attempts'))]);reqs=reqs.map(r=>({...r,id:r.i})).sort((a,b)=>(a.at?.seconds||0)-(b.at?.seconds||0));tries=tries.filter(x=>!board.some(b=>b.i===x.i)&&!reqs.some(q=>q.id===x.i));drawReqs()}
@@ -190,7 +192,8 @@ $('reqs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(dirty.s
       const k=p&&results[p.code],twin=k&&k.i.startsWith('r-')?k.i:null,x={i:r.id,n,s,c:p?p.correct:0},w=S.writeBatch(db);
       w.set(ref('students',r.id),{...ST(x),at:S.serverTimestamp()});if(twin)w.delete(ref('students',twin));w.update(ref('members',r.id),{status:'approved'});
       if(p){results[p.code]={n:k?.n||n,s:p.stars,c:p.correct,i:r.id};w.set(ref('private','results'),{json:JSON.stringify(results),at:S.serverTimestamp()})}
-      await w.commit();board=board.filter(v=>v.i!==r.id&&v.i!==twin);board.push(x)}
+      await w.commit();board=board.filter(v=>v.i!==r.id&&v.i!==twin);board.push(x);
+      try{const c=await S.getDoc(ref('contacts',r.id)),h=c.exists()&&await TEL.key(c.data().phone);if(h)await S.setDoc(ref('lookup',h),{i:r.id});if(twin)for(const o of await all(S.collection(db,'lookup'),S.where('i','==',twin)))await S.setDoc(ref('lookup',o.k),{i:r.id})}catch(e){console.warn('lookup',e?.code)}}
     else await S.updateDoc(ref('members',r.id),{status:'rejected'});
     saved.stu=clone(board);saved.res=clone(results);drawStu();await loadReqs();say('تم.')})};
 
@@ -203,11 +206,11 @@ $('stus').onclick=e=>{const f=e.target.closest('[data-info]');if(f)return run(f,
 $('s-add').onclick=()=>{const i='r-'+Date.now().toString(36);board.push({i,n:'طالب جديد',s:0,c:0});$('s-q').value='';drawStu();touch('stu');const el=document.querySelector(`[data-i="${i}"] input`);el.focus();el.select()};
 function csv(x){const out=[];let r=[],c='',q=false;x=x.replace(/^\ufeff/,'');for(let i=0;i<x.length;i++){const h=x[i];if(q){if(h==='"'){if(x[i+1]==='"'){c+='"';i++}else q=false}else c+=h}else if(h==='"')q=true;else if(h===','){r.push(c);c=''}else if(h==='\n'){r.push(c);out.push(r);r=[];c=''}else if(h!=='\r')c+=h}if(c||r.length){r.push(c);out.push(r)}return out}
 $('csv').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{
-  const[h,...rows]=csv(await f.text()),at=k=>h.findIndex(x=>x.trim()===k),iN=at('الاسم'),iC=at('الرمز'),iS=at('الحالة');
+  const[h,...rows]=csv(await f.text()),at=k=>h.findIndex(x=>x.trim()===k),iN=at('الاسم'),iC=at('الرمز'),iS=at('الحالة'),iT=at('واتساب');
   if(iN<0||iC<0)return say('هذا ليس ملف نتائج الامتحان: لا يوجد فيه عمود «الاسم» أو «الرمز».');
-  let add=0,skip=0,old=0;for(const r of rows){const p=parse(r[iC]),n=(r[iN]||'').trim().slice(0,40);if(!p||n.length<2||(iS>=0&&!['مكتمل','مقبول'].includes((r[iS]||'').trim()))){skip++;continue}
-    const was=results[p.code];if(was&&board.some(x=>x.i===was.i)){old++;continue}const i='r-'+Math.random().toString(36).slice(2,11);results[p.code]={n,s:p.stars,c:p.correct,i};board.push({i,n,s:p.stars,c:p.correct});add++}
-  drawStu();drawReqs();touch('stu');say(`أُضيف ${add} طالباً${old?`، و${old} موجودون من قبل`:''}${skip?`، وتُرك ${skip} (ملغى أو ناقص)`:''}. راجع القائمة ثم اضغط «حفظ ونشر».`,true)}catch(x){console.error(x);say('تعذرت قراءة الملف.')}finally{e.target.value=''}};
+  let add=0,skip=0,old=0,tel=0;const link=async(r,i)=>{const h=iT<0?'':await TEL.key(r[iT]);if(h){tels.set(h,i);tel++}};for(const r of rows){const p=parse(r[iC]),n=(r[iN]||'').trim().slice(0,40);if(!p||n.length<2||(iS>=0&&!['مكتمل','مقبول'].includes((r[iS]||'').trim()))){skip++;continue}
+    const was=results[p.code];if(was&&board.some(x=>x.i===was.i)){old++;await link(r,was.i);continue}const i='r-'+Math.random().toString(36).slice(2,11);results[p.code]={n,s:p.stars,c:p.correct,i};board.push({i,n,s:p.stars,c:p.correct});add++;await link(r,i)}
+  drawStu();drawReqs();touch('stu');say(`أُضيف ${add} طالباً${old?`، و${old} موجودون من قبل`:''}${skip?`، وتُرك ${skip} (ملغى أو ناقص)`:''}${tel?`، وجُهز ${tel} رقماً للبحث`:''}. راجع القائمة ثم اضغط «حفظ ونشر».`,true)}catch(x){console.error(x);say('تعذرت قراءة الملف.')}finally{e.target.value=''}};
 
 const SCH={exchanges:['المنصات المركزية','name url code ar en'],cards:['بطاقات الشحن','name url code ar en'],tools:['مواقع مفيدة','name url ar en'],learn:['ابدأ التعلم','name name_en url ar en'],social:['حساباتي','ar en handle url'],wallets:['محافظ الدعم','coin net address'],coins:['الأسعار أعلى الصفحة','symbol gecko ar en']};
 const FL={name:'الاسم',name_en:'الاسم بالإنجليزية',url:'الرابط',code:'كود الإحالة',ar:'بالعربية',en:'بالإنجليزية',handle:'اسم الحساب',coin:'العملة',net:'الشبكة',address:'عنوان الاستقبال',symbol:'الرمز في Binance',gecko:'الاسم في رابط CoinGecko'};
@@ -227,15 +230,25 @@ $('menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('save'i
   touch('con');drawMen();if(b.dataset.m){const n=document.querySelector(`#menu [data-k="${k}"] [data-m="${b.dataset.m}"]`);(n.disabled?n.parentNode.querySelector('[data-m]:not(:disabled)'):n).focus()}};
 $('men-new').onclick=()=>{const k='x-'+Date.now().toString(36);content.menu.push({k,t:'',en:'',sep:false,off:false,ar:'',ear:'',url:'',btn:''});mOpen=k;touch('con');drawMen();document.querySelector(`#menu [data-k="${k}"] input`).focus()};
 
+/* خطوات نشر القواعد، لقسم الإعلانات وللبحث بالرقم */
+function rulesBox(el,h,p,again){
+  el.innerHTML=`<div class="box"><h2 style="margin-top:0">${h}</h2><p>${p}</p><p>1. اضغط «انسخ القواعد».</p><p>2. افتح صفحة القواعد في Firebase، وامسح كل ما في المربع، والصق مكانه، ثم اضغط Publish.</p><p>3. ارجع هنا واضغط «تحقق».</p><div class="row"><button class="btn" type="button" data-rc>انسخ القواعد</button><a class="btn line" href="https://console.firebase.google.com/project/${encodeURIComponent(F.projectId)}/firestore/rules" target="_blank" rel="noopener">افتح صفحة القواعد</a><button class="btn line" type="button" data-rt>تحقق</button></div><textarea class="ltr" readonly hidden style="margin-top:14px;min-height:200px;font-size:14px"></textarea></div>`;
+  const q=x=>el.querySelector(x),rules=fetch('firestore.rules',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(x=>x.replace('FOUNDER_EMAIL',me.email));rules.catch(()=>{});
+  q('[data-rc]').onclick=async()=>{let x;try{x=await rules}catch{return say('تعذر تحميل القواعد. حدّث الصفحة.')}try{await navigator.clipboard.writeText(x);say('نُسخت القواعد. الصقها في Firebase مكان القديمة.',true)}catch{const a=q('textarea');a.hidden=false;a.value=x;a.select();say('انسخ النص الظاهر كله.',true)}};
+  q('[data-rt]').onclick=()=>run(q('[data-rt]'),async()=>{await again();if(q('[data-rt]'))say('لم تُفتح بعد. تأكد أنك ضغطت Publish، وانتظر دقيقة.',true);else say('تم. القواعد الجديدة تعمل.')});
+}
+/* البحث عن النتيجة برقم الواتساب */
+let tels=new Map();
+async function loadLook(){try{const d=await S.getDoc(ref('lookup','ready'));$('look').innerHTML=`<p class="box" style="margin-bottom:16px">${d.exists()?'البحث برقم الواتساب يعمل في صفحة الطلاب.':'بقيت خطوة ليعمل البحث برقم الواتساب: اختر ملف النتائج الذي فيه عمود «واتساب» ثم اضغط «حفظ ونشر».'}</p>`}
+  catch(e){if(e.code==='permission-denied')rulesBox($('look'),'خطوة لفتح البحث برقم الواتساب','انشر القواعد الجديدة ليتمكن الطالب من كتابة رقمه ورؤية نتيجته.',loadLook);else console.error(e)}}
+async function saveTels(){if(!tels.size)return;const o=[...tels],now=new Set(board.map(x=>x.i));for(let i=0;i<o.length;i+=400){const w=S.writeBatch(db);for(const[h,id]of o.slice(i,i+400))if(now.has(id))w.set(ref('lookup',h),{i:id});await w.commit()}await S.setDoc(ref('lookup','ready'),{i:'ready'});tels=new Map();await loadLook()}
+
 /* إعلانات الطلاب */
 let adv=[],adNew=false;
 async function loadAds(){
   try{adv=(await all(S.collection(db,'ads'))).sort((x,y)=>x.ok-y.ok||(y.at?.seconds||0)-(x.at?.seconds||0));drawAds()}
   catch(e){if(e.code!=='permission-denied'){$('t-ads').innerHTML=`<p>${esc(why(e))}</p>`;return}
-    $('t-ads').innerHTML=`<div class="box"><h2 style="margin-top:0">خطوة واحدة لفتح قسم الإعلانات</h2><p>قاعدة البيانات تحتاج قواعد جديدة تسمح للطلاب بإرسال إعلاناتهم إليك، وتمنع ظهورها قبل موافقتك.</p><p>1. اضغط «انسخ القواعد».</p><p>2. افتح صفحة القواعد في Firebase، وامسح كل ما في المربع، والصق مكانه، ثم اضغط Publish.</p><p>3. ارجع هنا واضغط «تحقق».</p><div class="row"><button class="btn" type="button" id="r-copy">انسخ القواعد</button><a class="btn line" href="https://console.firebase.google.com/project/${encodeURIComponent(F.projectId)}/firestore/rules" target="_blank" rel="noopener">افتح صفحة القواعد</a><button class="btn line" type="button" id="r-try">تحقق</button></div><textarea id="r-txt" class="ltr" readonly hidden style="margin-top:14px;min-height:200px;font-size:14px"></textarea></div>`;
-    const rules=fetch('firestore.rules',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(x=>x.replace('FOUNDER_EMAIL',me.email));rules.catch(()=>{});
-    $('r-copy').onclick=async()=>{let x;try{x=await rules}catch{return say('تعذر تحميل القواعد. حدّث الصفحة.')}try{await navigator.clipboard.writeText(x);say('نُسخت القواعد. الصقها في Firebase مكان القديمة.',true)}catch{$('r-txt').hidden=false;$('r-txt').value=x;$('r-txt').select();say('انسخ النص الظاهر كله.',true)}};
-    $('r-try').onclick=()=>run($('r-try'),async()=>{await loadAds();if($('r-try'))say('لم تُفتح بعد. تأكد أنك ضغطت Publish، وانتظر دقيقة.',true)})}
+    rulesBox($('t-ads'),'خطوة واحدة لفتح قسم الإعلانات','قاعدة البيانات تحتاج قواعد جديدة تسمح للطلاب بإرسال إعلاناتهم إليك، وتمنع ظهورها قبل موافقتك.',loadAds)}
 }
 function drawAds(){
   const w=adv.filter(x=>!x.ok).length,m=content.menu.find(x=>x.k==='ads'),lim=Date.now()/1000-14*86400;
@@ -254,10 +267,10 @@ function clean(){const out={v:2};for(const[k,[n,fs]]of Object.entries(SCH)){out[
   out.menu=MENU.fix(content.menu);for(const m of out.menu){for(const f in m)if(typeof m[f]==='string'&&f!=='k')m[f]=m[f].trim();if(!MENU.def(m.k)){if(!m.t)throw'في القائمة عنوان جديد بلا اسم.';if(!m.off&&!m.ar&&!m.url)throw`اكتب نصاً أو رابطاً في «${m.t}».`;if(m.url){if(!/^https?:\/\//i.test(m.url))m.url='https://'+m.url;try{if(!new URL(m.url).hostname.includes('.'))throw 0}catch{throw`الرابط غير صحيح في «${m.t}».`}}}}return out}
 
 function bar(){$('bar').hidden=!dirtyAny();$('bar').firstElementChild.textContent='لم تُنشر تعديلاتك بعد'}
-$('undo').onclick=()=>{board=clone(saved.stu);results=clone(saved.res);content=clone(saved.con);dirty={stu:false,con:false};ls('draft',null);drawStu();drawCon();drawMen();if($('t-ads').querySelector('.soft'))drawAds();drawReqs();bar();say('أُلغيت التعديلات.')};
+$('undo').onclick=()=>{tels=new Map();board=clone(saved.stu);results=clone(saved.res);content=clone(saved.con);dirty={stu:false,con:false};ls('draft',null);drawStu();drawCon();drawMen();if($('t-ads').querySelector('.soft'))drawAds();drawReqs();bar();say('أُلغيت التعديلات.')};
 $('save').onclick=()=>{if(!dirtyAny())return say('لا توجد تعديلات جديدة، كل شيء محفوظ.');let c;try{if(dirty.con)c=clean();if(dirty.stu&&board.some(x=>x.n.trim().length<2))throw'يوجد طالب بلا اسم.'}catch(x){if(typeof x==='string')return say(x,true);throw x}
   run($('save'),async()=>{if(c){await writeJson('site','content',c);content=c;saved.con=clone(c);dirty.con=false;ls('draft',null);drawCon(document.querySelector('.sec[open]')?.dataset.k);drawMen()}
-    if(dirty.stu){board.forEach(x=>x.n=x.n.trim());await writeJson('private','results',results);const was=new Map(saved.stu.map(x=>[x.i,x])),now=new Set(board.map(x=>x.i)),ops=[...board.filter(x=>{const o=was.get(x.i);return!o||o.n!==x.n||o.s!==x.s}).map(x=>w=>w.set(ref('students',x.i),{...ST(x),at:S.serverTimestamp()})),...saved.stu.filter(x=>!now.has(x.i)).map(x=>w=>w.delete(ref('students',x.i)))];for(let i=0;i<ops.length;i+=400){const w=S.writeBatch(db);ops.slice(i,i+400).forEach(f=>f(w));await w.commit()}saved.stu=clone(board);saved.res=clone(results);dirty.stu=false;drawStu()}bar();say('تم الحفظ والنشر. حدّث صفحة الموقع لترى التغيير.')})};
+    if(dirty.stu){board.forEach(x=>x.n=x.n.trim());await writeJson('private','results',results);const was=new Map(saved.stu.map(x=>[x.i,x])),now=new Set(board.map(x=>x.i)),ops=[...board.filter(x=>{const o=was.get(x.i);return!o||o.n!==x.n||o.s!==x.s}).map(x=>w=>w.set(ref('students',x.i),{...ST(x),at:S.serverTimestamp()})),...saved.stu.filter(x=>!now.has(x.i)).map(x=>w=>w.delete(ref('students',x.i)))];for(let i=0;i<ops.length;i+=400){const w=S.writeBatch(db);ops.slice(i,i+400).forEach(f=>f(w));await w.commit()}saved.stu=clone(board);saved.res=clone(results);dirty.stu=false;drawStu();try{await saveTels()}catch(e){if(e.code!=='permission-denied')throw e;bar();await loadLook();return say('حُفظت القائمة، لكن البحث بالرقم يحتاج نشر القواعد أولاً. اتبع الخطوات أعلى تبويب «الطلاب» ثم اختر الملف مرة أخرى.',true)}}bar();say('تم الحفظ والنشر. حدّث صفحة الموقع لترى التغيير.')})};
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;for(const x of document.querySelectorAll('[data-tab]')){x.setAttribute('aria-selected',x===b);$('t-'+x.dataset.tab).hidden=x!==b}};
 }
 </script>
