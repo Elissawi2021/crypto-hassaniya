@@ -92,6 +92,104 @@ service cloud.firestore {
       allow update: if founder();
       allow delete: if founder() || (request.auth != null && resource.data.i == request.auth.uid);
     }
+    /* ===== الدردشة وأسئلة الدروس ===== */
+    function student(uid) {
+      return request.auth != null && request.auth.uid == uid && exists(/databases/$(database)/documents/students/$(uid));
+    }
+    function member() {
+      return founder() || (request.auth != null && exists(/databases/$(database)/documents/students/$(request.auth.uid)));
+    }
+    // علامة يضعها المؤسس: ban يمنع الكتابة، link يسمح بالروابط
+    function mark(uid) {
+      return exists(/databases/$(database)/documents/chatters/$(uid)) ? get(/databases/$(database)/documents/chatters/$(uid)).data.k : '';
+    }
+    function noLink(t) {
+      return !t.lower().matches('(?s)(.*(https?:|www[.]).*|.*[a-z0-9-][.](com|net|org|io|me|co|xyz|app|info|site|online|top|vip|link|ly|gg|cc|live|pro|club|shop|store|finance|exchange|fun|dev|ai|ru|tk|mr|fr|biz|page|web|cash|money)([^a-z0-9].*)?)');
+    }
+    // كل رسالة تُكتب مع عداد صاحبها في العملية نفسها
+    function paced(uid) {
+      return getAfter(/databases/$(database)/documents/pace/$(uid)).data.at == request.time;
+    }
+    function said(d, uid, most) {
+      return d.u == uid && d.at == request.time
+        && d.n == get(/databases/$(database)/documents/students/$(uid)).data.n
+        && d.s == get(/databases/$(database)/documents/students/$(uid)).data.s
+        && d.t is string && d.t.size() <= most
+        && mark(uid) != 'ban' && (mark(uid) == 'link' || noLink(d.t))
+        && paced(uid);
+    }
+    function goodQuote(d) {
+      return !('r' in d) || (d.r is map && d.r.keys().hasOnly(['n', 't'])
+        && d.r.n is string && d.r.n.size() <= 40 && d.r.t is string && d.r.t.size() <= 90 && noLink(d.r.t) && noLink(d.r.n));
+    }
+    // ثوانٍ بين الرسائل، و150 رسالة و10 صور في اليوم لكل طالب
+    match /pace/{uid} {
+      function day(d) {
+        return d.keys().hasOnly(['at', 'd', 'c', 'i']) && d.at == request.time
+          && d.d is int && d.d * 86400000 <= request.time.toMillis() && request.time.toMillis() < (d.d + 1) * 86400000
+          && d.c is int && d.i is int && d.c <= 150 && d.i <= 10;
+      }
+      allow read: if self(uid);
+      allow create: if student(uid) && day(request.resource.data) && request.resource.data.c == 1 && request.resource.data.i in [0, 1];
+      allow update: if student(uid) && day(request.resource.data)
+        && request.time > resource.data.at + duration.value(2, 's')
+        && (request.resource.data.d == resource.data.d
+          ? request.resource.data.c == resource.data.c + 1 && request.resource.data.i in [resource.data.i, resource.data.i + 1]
+          : request.resource.data.c == 1 && request.resource.data.i in [0, 1]);
+    }
+    match /chat/{id} {
+      function goodChat() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['u', 'n', 's', 't', 'at', 'r', 'v', 'p', 'a']) && said(d, request.auth.uid, 1000) && goodQuote(d)
+          && (d.t.size() > 0 || 'v' in d || 'p' in d)
+          && (!('v' in d) || (d.v is string && d.v.matches('^[A-Za-z0-9_-]{11}$')))
+          && (!('p' in d) || (d.p is string && d.p.size() <= 3000 && d.a is number && d.a > 0.1 && d.a < 10
+            && existsAfter(/databases/$(database)/documents/pics/$(id))));
+      }
+      allow read: if member();
+      allow create: if founder() || (student(request.auth.uid) && goodChat());
+      allow delete: if founder() || (member() && (resource.data.u == request.auth.uid || request.time > resource.data.at + duration.value(30, 'd')));
+    }
+    match /pics/{id} {
+      function goodPic(uid) {
+        let d = request.resource.data;
+        let now = getAfter(/databases/$(database)/documents/pace/$(uid)).data;
+        return d.keys().hasOnly(['u', 'd', 'at']) && d.u == uid && d.at == request.time
+          && d.d is string && d.d.size() > 100 && d.d.size() <= 140000
+          && getAfter(/databases/$(database)/documents/chat/$(id)).data.u == uid && !exists(/databases/$(database)/documents/chat/$(id))
+          && now.at == request.time && now.i > 0
+          && (!exists(/databases/$(database)/documents/pace/$(uid)) || now.d != get(/databases/$(database)/documents/pace/$(uid)).data.d
+            || now.i == get(/databases/$(database)/documents/pace/$(uid)).data.i + 1);
+      }
+      allow read: if member();
+      allow create: if founder() || (student(request.auth.uid) && goodPic(request.auth.uid));
+      allow delete: if founder() || (member() && (resource == null || resource.data.u == request.auth.uid || request.time > resource.data.at + duration.value(7, 'd')));
+    }
+    // أسئلة الدروس يقرؤها كل زائر، ويكتبها الطلاب
+    match /asks/{id} {
+      function goodAsk() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['u', 'n', 's', 't', 'at', 'l', 'q']) && said(d, request.auth.uid, 800) && d.t.size() >= 2
+          && d.l is string && d.l.size() > 0 && d.l.size() <= 60 && d.q is string && d.q.size() <= 40;
+      }
+      allow read: if true;
+      allow create: if founder() || (student(request.auth.uid) && goodAsk());
+      allow delete: if founder() || (request.auth != null && resource.data.u == request.auth.uid);
+    }
+    match /reports/{id} {
+      allow create: if student(request.auth.uid) && id == request.auth.uid + '_' + request.resource.data.m
+        && request.resource.data.keys().hasOnly(['m', 'c', 'u', 'n', 't', 'by', 'at'])
+        && request.resource.data.m is string && request.resource.data.m.size() <= 40 && request.resource.data.c in ['chat', 'asks']
+        && request.resource.data.u is string && request.resource.data.u.size() <= 128 && request.resource.data.n is string && request.resource.data.n.size() <= 40
+        && request.resource.data.t is string && request.resource.data.t.size() <= 300
+        && request.resource.data.by == get(/databases/$(database)/documents/students/$(request.auth.uid)).data.n
+        && request.resource.data.at == request.time && paced(request.auth.uid);
+      allow read, delete: if founder();
+    }
+    match /chatters/{uid} {
+      allow read: if founder() || self(uid);
+      allow write: if founder();
+    }
     match /private/{doc} {
       allow read, write: if founder();
     }

@@ -8,6 +8,7 @@ window.MENU = {
     ["learn", "تعلّم", "Learn", 1, "M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"],
     ["lessons", "الدروس", "Lessons", 0, "M9 6h12M9 12h12M9 18h12M3.500 6h1M3.500 12h1M3.500 18h1"],
     ["students", "الطلاب", "Students", 0, "M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v6M8 20h8"],
+    ["chat", "دردشة الطلاب", "Student chat", 0, "M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"],
     ["prices", "الأسعار", "Prices", 1, "M4 19l5-7 4 3 7-10M15 5h5v5"],
     ["find", "ابحث عن عملة", "Search a coin", 0, "M16 16l5 5M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13z"],
     ["exchanges", "المنصات", "Exchanges", 0, "M4 8h15l-4-4M20 16H5l4 4"],
@@ -23,7 +24,7 @@ window.MENU = {
   def(k) { return this.D.find(d => d[0] === k); },
   icon(k) { return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${(this.def(k) || [])[4] || this.X}"/></svg>`; },
   label(m, en) { const d = this.def(m.k); return en ? m.en || (d ? d[2] : m.t) || '' : m.t || (d ? d[1] : '') || ''; },
-  /* يقبل المحفوظ كما هو، ويضيف كل عنوان أساسي ناقص بعد جاره في الترتيب الأصلي. قسم الإعلانات مخفي حتى يفتحه المؤسس */
+  /* يقبل المحفوظ كما هو، ويضيف كل عنوان أساسي ناقص بعد جاره في الترتيب الأصلي. الإعلانات والدردشة مخفيتان حتى يفتحهما المؤسس */
   fix(a) {
     const s = x => typeof x === 'string' ? x : '', out = [], seen = new Set();
     for (const m of Array.isArray(a) ? a : []) {
@@ -32,7 +33,7 @@ window.MENU = {
       if (!this.def(k)) for (const f of ['ar', 'ear', 'url', 'btn']) o[f] = s(m[f]);
       out.push(o);
     }
-    this.D.forEach((d, i) => { if (seen.has(d[0])) return; const prev = this.D.slice(0, i).reverse().find(p => out.some(o => o.k === p[0])); out.splice(prev ? out.findIndex(o => o.k === prev[0]) + 1 : 0, 0, { k: d[0], t: '', en: '', sep: !!d[3] && !out.length || !!d[3] && !Array.isArray(a), off: d[0] === 'ads' }); });
+    this.D.forEach((d, i) => { if (seen.has(d[0])) return; const prev = this.D.slice(0, i).reverse().find(p => out.some(o => o.k === p[0])); out.splice(prev ? out.findIndex(o => o.k === prev[0]) + 1 : 0, 0, { k: d[0], t: '', en: '', sep: !!d[3] && !out.length || !!d[3] && !Array.isArray(a), off: ['ads', 'chat'].includes(d[0]) }); });
     return out;
   }
 };
