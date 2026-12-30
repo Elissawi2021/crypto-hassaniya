@@ -300,6 +300,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:11px 6px
 #support{background:var(--sky)}
 .wal{display:grid;gap:12px}
 .wal>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;background:var(--bg);border-radius:18px;padding:18px 20px}
+@media(max-width:700px){.wal>div{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}}
 .qr{grid-column:1/-1;justify-self:start;width:168px;background:#fff;border-radius:12px;margin-top:10px;overflow:hidden}.qr svg{display:block;width:100%;height:auto}
 .wal code{direction:ltr;overflow-wrap:anywhere;font-size:15px;color:var(--soft);display:block;text-align:start}
 footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--soft);font-size:14px}
@@ -371,7 +372,7 @@ function lists(){
   $('l-cards').innerHTML=DATA.cards.map(d=>item(d,t('سجّل الآن','Sign up'))).join('');
   $('l-tools').innerHTML=DATA.tools.map(d=>item(d,t('افتح الموقع','Open site'))).join('');
   $('l-soc').innerHTML=DATA.social.map(s=>{const b=`<b>${esc(s[L])}</b><span><bdi>${esc(s.handle)}</bdi>${s.url?'':t(' · الرابط قريباً',' · link coming soon')}</span>`;return s.url?`<a href="${esc(web(s.url))}" target="_blank" rel="noopener">${b}</a>`:`<div>${b}</div>`}).join('');
-  $('l-wal').innerHTML=DATA.wallets.map(w=>`<div><div><h3><bdi>${esc(w.coin)}</bdi></h3><p>${t('الشبكة','Network')}: <bdi>${esc(w.net)}</bdi></p>${w.address?`<code>${esc(w.address)}</code>`:''}</div>${w.address?`<button type="button" class="btn" data-copy="${esc(w.address)}">${t('نسخ العنوان','Copy address')}</button>`:`<span class="soon">${t('العنوان قريباً','Address coming soon')}</span>`}${qr(w.address)}</div>`).join('');
+  $('l-wal').innerHTML=DATA.wallets.filter(w=>w.address).map(w=>`<div><div><h3><bdi>${esc(w.coin)}</bdi></h3><p>${t('الشبكة','Network')}: <bdi>${esc(w.net)}</bdi></p>${w.address?`<code>${esc(w.address)}</code>`:''}</div>${w.address?`<button type="button" class="btn" data-copy="${esc(w.address)}">${t('نسخ العنوان','Copy address')}</button>`:`<span class="soon">${t('العنوان قريباً','Address coming soon')}</span>`}${qr(w.address)}</div>`).join('');
 }
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-copy]');if(!b||b.dataset.busy)return;
@@ -382,7 +383,7 @@ document.addEventListener('click',async e=>{
 });
 
 function qr(a){if(!a||!window.qrcode)return'';try{const q=qrcode(0,'M');q.addData(a);q.make();return`<div class="qr" role="img" aria-label="QR">${q.createSvgTag({cellSize:4,margin:16,scalable:true})}</div>`}catch{return''}}
-let qrOn=false;function needQr(){if(qrOn||!DATA.wallets.some(w=>w.address))return;qrOn=true;const q=document.createElement('script');q.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';q.onload=()=>lists();document.head.append(q)}
+let qrOn=false;function needQr(){if(qrOn||!DATA.wallets.some(w=>w.address))return;qrOn=true;const q=document.createElement('script');q.src='qrcode.js';q.onload=()=>lists();document.head.append(q)}
 needQr();
 
 const ids=['entry','amount','target','fee'],M=[2,3,5,10,20,50];
