@@ -162,10 +162,10 @@ def main(p):
         N.reload();N.wait_for_function("!document.querySelector('#nav a[href=\"#promo\"]')&&document.querySelector('#hp').hidden",timeout=9000);return True
     step('business ad and contact form',promo)
     def app():
-        N.goto(U);N.wait_for_selector('[data-app]:visible');N.evaluate('scrollTo(0,0)');N.wait_for_timeout(500);N.screenshot(path=OUT+'/24app.png');N.locator('[data-app]').first.click();N.wait_for_selector('#app-box[open]');N.screenshot(path=OUT+'/25help.png');N.click('#app-box button');assert not N.query_selector('#app-box');assert N.evaluate('document.documentElement.scrollWidth')==390
+        N.goto(U);N.wait_for_selector('[data-app]:visible');N.evaluate('scrollTo(0,0)');N.wait_for_timeout(500);N.screenshot(path=OUT+'/24app.png');N.locator('[data-app]').first.click();N.wait_for_selector('#app-box[open]');N.screenshot(path=OUT+'/25help.png');N.click('#app-box button');N.wait_for_selector('#app-box',state='detached',timeout=3000);assert N.evaluate('document.documentElement.scrollWidth')==390,'wide'
         c=br.new_context(viewport={'width':390,'height':780});g=c.new_page();g.goto(U);g.evaluate('navigator.serviceWorker.ready.then(()=>1)');g.wait_for_timeout(800)
         er=c.new_cdp_session(g).send('Page.getInstallabilityErrors');mf=c.new_cdp_session(g).send('Page.getAppManifest');assert not mf['errors'],mf['errors']
-        c.set_offline(True);g.goto(U+'lessons.html');assert 'لا يوجد إنترنت' in g.inner_text('h1');c.set_offline(False);g.goto(U+'lessons.html');assert 'لا يوجد' not in g.title();c.close();return 'install errors: '+str(er)
+        c.set_offline(True);g.goto(U+'lessons.html');assert 'لا يوجد إنترنت' in g.inner_text('h1'),g.title();c.set_offline(False);g.goto(U+'lessons.html');assert 'لا يوجد' not in g.title();c.close();return 'install errors: '+str(er)
     step('phone app',app)
     M=ctx(br,'b',sm,'en');M.goto(U+'chat.html');step('English',lambda:M.wait_for_selector('#room:visible',timeout=20000) is not None);M.wait_for_timeout(1500);M.screenshot(path=OUT+'/11en.png')
 try:
