@@ -1,4 +1,7 @@
-# يجمع عناوين الأخبار كل ربع ساعة (GitHub يتخطى بعض المواعيد عند الزحام) ويضعها في فرع news، فلا يعاد بناء الموقع كل مرة
+# يجمع عناوين الأخبار ويضعها في فرع news، فلا يعاد بناء الموقع كل مرة.
+# مواعيد GitHub (schedule) غير مضمونة، لذلك يحجز كل تشغيل التشغيل الذي بعده.
+# الانتظار بينهما من مؤقت البيئة news-wait: Settings ثم Environments ثم Wait timer = 20.
+# بلا مؤقت تتوقف السلسلة وحدها، فلا تدور بلا نهاية.
 name: news
 on:
   schedule:
@@ -9,19 +12,39 @@ on:
     paths: [".github/news.py", ".github/workflows/news.yml"]
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: news
   cancel-in-progress: true
 jobs:
+  wait:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: news-wait
+    timeout-minutes: 2
+    steps:
+      - run: echo "انتهى الانتظار"
   news:
+    needs: wait
+    if: ${{ !cancelled() && needs.wait.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      next: ${{ steps.age.outputs.next }}
     steps:
       - uses: actions/checkout@v4
       - name: Previous headlines
         run: |
           mkdir -p out
           git fetch --depth 1 origin news && git show FETCH_HEAD:news.json > out/news.json || rm -f out/news.json
+      - name: Guard
+        id: age
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          at=$(python3 -c "import json;print(json.load(open('out/news.json'))['at'])" 2>/dev/null || echo 0)
+          age=$(( $(date +%s) - at )); echo "age $age s"
+          if [ "$EVENT" = workflow_dispatch ] && [ $age -lt 480 ]; then echo "المؤقت غير مضبوط، تتوقف السلسلة"; echo "next=no" >> "$GITHUB_OUTPUT"; else echo "next=yes" >> "$GITHUB_OUTPUT"; fi
       - name: Collect
         run: python3 .github/news.py out
       - name: Publish
@@ -33,3 +56,12 @@ jobs:
           git add -A
           git -c user.name=news -c user.email=news@users.noreply.github.com commit -qm "news"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" news
+  next:
+    needs: news
+    if: ${{ !cancelled() && (needs.news.outputs.next == 'yes' || needs.news.result == 'failure' && github.event_name != 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run news.yml --repo "${{ github.repository }}" --ref main
