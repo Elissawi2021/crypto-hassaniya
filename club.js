@@ -25,12 +25,14 @@ export async function start(live,cb){
   U.onAuthStateChanged(auth,async x=>{me=null;if(!x)return cb(null);try{await load(x);cb(me)}catch(e){console.error(e);cb({err:e})}});
 }
 async function load(x){
-  const u=x.uid,[st,mk,bo]=await Promise.all([S.getDoc(ref('students',u)),S.getDoc(ref('chatters',u)),S.getDoc(ref('private','ping')).then(()=>true,e=>{if(e.code==='permission-denied')return false;throw e})]);
+  const u=x.uid,[st,mk,mb,bo]=await Promise.all([S.getDoc(ref('students',u)),S.getDoc(ref('chatters',u)),S.getDoc(ref('members',u)),S.getDoc(ref('private','ping')).then(()=>true,e=>{if(e.code==='permission-denied')return false;throw e})]);
   try{localStorage.setItem('me',u)}catch{}
   const d=st.exists()?st.data():null;pace=null;
-  me={u,boss:bo,ok:bo||!!d,n:bo?'ديدي العيساوي':d?.n||'',s:bo?0:d?.s||0,mark:mk.exists()?mk.data().k:'',x};
-  if(d&&!bo){const p=await S.getDoc(ref('pace',u));pace=p.exists()?p.data():null}
+  const ms=mb.exists()?mb.data().status:'';
+  me={u,boss:bo,ok:bo||!!d&&['approved','linked'].includes(ms),stu:!!d,no:ms==='rejected',wait:ms==='pending',n:bo?'ديدي العيساوي':d?.n||'',s:bo?0:d?.s||0,mark:mk.exists()?mk.data().k:'',x};
+  if(me.ok&&!bo){const p=await S.getDoc(ref('pace',u));pace=p.exists()?p.data():null}
 }
+export const link=n=>TEL.link(S,db,me.x,n);
 export const login=()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()),logout=()=>U.signOut(auth);
 export const why=e=>typeof e==='string'?e:({'resource-exhausted':t('وصلنا إلى حد اليوم المجاني. تعود الخدمة غداً.','The free daily limit is reached. It is back tomorrow.'),'permission-denied':t('لم يُقبل الإرسال. حدّث الصفحة، وتأكد أن ساعة هاتفك صحيحة.','It was not accepted. Refresh the page and check that your phone clock is right.'),'auth/popup-blocked':t('المتصفح منع نافذة الدخول. اسمح بها ثم حاول من جديد.','The browser blocked the sign-in window. Allow it and try again.'),'auth/popup-closed-by-user':t('أُغلقت نافذة الدخول قبل إكماله.','The sign-in window was closed early.'),'auth/cancelled-popup-request':''}[e?.code]??t('تعذر الاتصال. تحقق من الإنترنت ثم حاول من جديد.','Could not connect. Check your internet and try again.'));
 export function check(s){
