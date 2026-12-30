@@ -1,0 +1,40 @@
+/* الإعلانات التجارية و«اتصل بنا». كل ما فيهما في المستند site/promo، والصور في site/pic-… ولا تُحمَّل إلا حين يظهر الإعلان */
+window.PROMO=(()=>{
+  const WA='22248886188',$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  let D={ads:[]},L='ar',site=null,hero=null,seed=Math.random();const pics=new Map(),t=(a,e)=>L==='en'?e:a;
+  const good=u=>/^https?:\/\//i.test(u||'')?u:'',on=()=>(Array.isArray(D.ads)?D.ads:[]).filter(x=>x&&x.n&&x.to>Date.now());
+  /* الصورة تُنزَّل مرة واحدة وتبقى في الجهاز */
+  const pic=id=>{if(!pics.has(id))pics.set(id,(async()=>{const c=await caches.open('promo').catch(()=>null),k='/promo-pic/'+id,h=await c?.match(k);if(h)return h.text();const s=await site('pic-'+id);await c?.put(k,new Response(s)).catch(()=>{});return s})().then(s=>/^data:image\/(webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s)?s:'').catch(()=>{pics.delete(id);return''}));return pics.get(id)};
+  const fill=el=>{for(const i of el.querySelectorAll('img[data-p]'))pic(i.dataset.p).then(s=>{if(s)i.src=s;else i.remove()})};
+  const img=(x,c)=>x.pic?`<img class="${c}" data-p="${esc(x.pic)}" alt="" width="${+x.pw||16}" height="${+x.ph||9}">`:'';
+  function draw(){
+    const a=on(),wa=x=>`https://wa.me/${esc(x.w)}?text=${encodeURIComponent(t('السلام عليكم، رأيت إعلانك في موقع كريبتو حسانية: ','Hello, I saw your ad on Crypto Hassaniya: ')+x.n)}`;
+    $('l-promo').innerHTML=a.map(x=>`<div class="ad pr">${img(x,'pi')}<span class="k">${t('إعلان','Ad')}</span><b><bdi>${esc(x.n)}</bdi></b><p dir="auto">${esc(x.ar)}</p><div class="pb">${x.w?`<a class="btn" href="${wa(x)}" target="_blank" rel="noopener sponsored">${t('واتساب','WhatsApp')}</a>`:''}${good(x.url)?`<a class="btn ${x.w?'line':''}" href="${esc(x.url)}" target="_blank" rel="noopener sponsored">${t('افتح الرابط','Open link')}</a>`:''}</div></div>`).join('');fill($('l-promo'));
+    /* الرئيسية: إعلان واحد يتغير مع كل زيارة */
+    hero=a[Math.floor(seed*a.length)];const h=$('hp');h.hidden=!hero;if(hero){h.innerHTML=`${img(hero,'')}<span><small>${t('إعلان','Ad')}</small><b><bdi>${esc(hero.n)}</bdi></b><i dir="auto">${esc(hero.ar)}</i></span>`;fill(h)}
+    kind();
+  }
+  /* اتصل بنا: لا يُحفظ شيء، بل تُفتح رسالة واتساب جاهزة */
+  const now=()=>document.querySelector('#ct [name=ck]:checked').value;
+  function kind(){
+    const k=now(),li=x=>x.filter(Boolean).map(y=>`<li>${y}</li>`).join(''),pay=D.pay?`${t('طرق الدفع','Payment')}: <bdi>${esc(D.pay)}</bdi>`:'',price=p=>`<b>${t('السعر','Price')}: <bdi>${esc(p||t('عبر واتساب','on WhatsApp'))}</bdi></b>`;
+    $('cti').innerHTML=li(k==='s'?[t('درس خاص معي في العملات الرقمية: المحافظ، والمنصات، والحماية، وما يصعب عليك.','A private lesson with me: wallets, exchanges, safety and whatever you find hard.'),price(D.price),pay,t('نتفق على الموعد أولاً، ثم تدفع، ثم تبدأ الجلسة.','We agree on a time first, then you pay, then the session starts.'),t('الجلسة تعليمية. لا أنصح فيها بشراء عملة أو بيعها، ولا أعد بربح.','The session is educational. I do not tell you what to buy or sell and I promise no profit.')]
+      :k==='a'?[t('بطاقة فيها صورة بضاعتك واسمها وزر واتساب، في قسم الإعلانات والصفحة الرئيسية.','A card with your picture, name and WhatsApp button, in the ads section and on the home page.'),price(D.adp),pay,t('لا نقبل: العملات الجديدة، ووعود الربح، والقمار، وبيع الحسابات.','Not accepted: new coins, profit promises, gambling and account sales.')]
+      :[t('مجاني: سؤال عن الموقع، أو مشكلة، أو بلاغ عن محتال، أو طلب حذف بياناتك.','Free: a question about the site, a problem, a scam report or a request to delete your data.')]);
+    $('ctl').textContent=k==='s'?t('ماذا تريد أن تتعلم؟','What do you want to learn?'):k==='a'?t('ما بضاعتك أو خدمتك؟','What do you sell or offer?'):t('رسالتك','Your message');
+    $('ctw').hidden=k!=='s';$('ctd').hidden=k!=='a';
+  }
+  $('ct').addEventListener('change',kind);
+  $('ct').addEventListener('submit',e=>{e.preventDefault();const k=now(),v=i=>$(i).value.trim(),m=v('ctm');if(m.length<3){$('cte').textContent=t('اكتب رسالتك أولاً.','Write your message first.');return $('ctm').focus()}$('cte').textContent='';
+    const o=[k==='s'?t('طلب جلسة تعليمية خاصة','Private lesson request'):k==='a'?t('طلب إعلان في الموقع','Ad request'):t('رسالة من الموقع','Message from the site')];
+    if(v('ctn'))o.push(t('الاسم: ','Name: ')+v('ctn'));if(k==='s'&&v('cth'))o.push(t('الوقت المناسب: ','Preferred time: ')+v('cth'));if(k==='a')o.push(t('المدة: ','Duration: ')+$('ctu').selectedOptions[0].textContent);o.push('',m);
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(o.join('\n'))}`,'_blank','noopener')});
+  document.addEventListener('click',e=>{if(e.target.closest('[data-adme]')){$('ct').querySelector('[value=a]').checked=true;kind()}});
+  const take=j=>{if(j&&typeof j==='object')D=j};
+  return{
+    get n(){return on().length},
+    lang(l){L=l;draw()},
+    async load(get,done){site=get;try{take(JSON.parse(localStorage.getItem('promo')));done()}catch{}
+      try{take(await get('promo'));try{localStorage.setItem('promo',JSON.stringify(D))}catch{}done()}catch{}}
+  };
+})();

@@ -62,7 +62,7 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <section id="v-boss" hidden>
 <h1>لوحة المؤسس</h1>
 <a class="btn" href="lesson-edit.html" style="margin-top:8px">أضف الدروس وعدّلها</a>
-<div class="tabs" role="tablist"><button role="tab" data-tab="req" aria-selected="true">الطلبات</button><button role="tab" data-tab="stu" aria-selected="false">الطلاب</button><button role="tab" data-tab="con" aria-selected="false">محتوى الموقع</button><button role="tab" data-tab="men" aria-selected="false">القائمة</button><button role="tab" data-tab="ads" aria-selected="false">الإعلانات</button><button role="tab" data-tab="tlk" aria-selected="false">الدردشة</button></div>
+<div class="tabs" role="tablist"><button role="tab" data-tab="req" aria-selected="true">الطلبات</button><button role="tab" data-tab="stu" aria-selected="false">الطلاب</button><button role="tab" data-tab="con" aria-selected="false">محتوى الموقع</button><button role="tab" data-tab="men" aria-selected="false">القائمة</button><button role="tab" data-tab="pro" aria-selected="false">إعلانات تجارية</button><button role="tab" data-tab="ads" aria-selected="false">إعلانات USDT</button><button role="tab" data-tab="tlk" aria-selected="false">الدردشة</button></div>
 <div id="newrules"></div>
 <div id="t-req"><p class="soft">من يكمل الامتحان يُضاف إلى الترتيب، ويظهر هنا حتى تقبله في الدردشة. وهنا أيضاً من أُلغي امتحانه بسبب مغادرة الصفحة.</p><div id="reqs"></div></div>
 <div id="t-stu" hidden>
@@ -75,12 +75,13 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <div id="t-men" hidden><p class="soft">رتّب العناوين بالسهمين، وغيّر أسماءها أو أخفها من «تعديل». ثم اضغط «حفظ ونشر».</p><div id="menu"></div><button class="btn" id="men-new" type="button" style="width:100%;margin-top:16px">أضف عنواناً جديداً</button></div>
 <div id="t-tlk" hidden></div>
 <div id="t-ads" hidden></div>
+<div id="t-pro" hidden></div>
 </section>
 </main>
 <div id="bar" hidden><span></span><button class="btn line" id="undo" type="button">تراجع</button><button class="btn" id="save" type="button">حفظ ونشر</button></div>
 
 <script src="data.js?v=2"></script>
-<script src="menu.js?v=3"></script>
+<script src="menu.js?v=4"></script>
 <script src="firebase.js"></script>
 <script src="tel.js?v=3"></script>
 <script src="agree.js?v=1"></script>
@@ -183,7 +184,7 @@ async function openBoss(){
   for(const k in SCH)content[k]=Array.isArray(content[k])?content[k]:[];content.menu=MENU.fix(content.menu);
   saved={stu:clone(board),con:clone(content),res:clone(results)};await loadReqs();
   let back=false;try{const d=JSON.parse(ls('draft'));if(d?.con){window.addNew?.(d.con);d.con.menu=d.con.menu?MENU.fix(d.con.menu):clone(content.menu)}if(d?.con&&JSON.stringify(d.con)!==JSON.stringify(content)){for(const k in SCH)content[k]=Array.isArray(d.con[k])?d.con[k]:[];content.menu=d.con.menu;dirty.con=back=true}}catch{}
-  drawStu();drawCon(back?d0():undefined);drawMen();view('boss');bar();loadAds();loadLook();loadTalk();checkRules();
+  drawStu();drawCon(back?d0():undefined);drawMen();view('boss');bar();loadAds();loadPro();loadLook();loadTalk();checkRules();
   if(back){document.querySelector(d0()?'[data-tab=con]':'[data-tab=men]').click();say('استرجعنا ما كتبته من قبل. اضغط «حفظ ونشر» ليظهر في الموقع.',true)}
 }
 let links=[];
@@ -304,6 +305,27 @@ $('t-tlk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   run(b,async()=>{if(a==='rm'){await S.deleteDoc(ref(x.c,x.m));if(x.c==='chat')await S.deleteDoc(ref('pics',x.m))}
     if(a==='ban')await S.setDoc(ref('chatters',x.u),{k:'ban',n:x.n});if(a==='free')await S.deleteDoc(ref('chatters',i));else if(a!=='ban')await S.deleteDoc(ref('reports',i));await loadTalk();say(a==='ban'?'أوقفت كتابته. بقي البلاغ لتحذف الرسالة إن أردت.':'تم.')})});
 
+/* الإعلانات التجارية وأسعار «اتصل بنا»: تُنشر مباشرة، منفصلة عن بقية المحتوى */
+let pro={ads:[]},pEd=null,pPic=null;const DAY=864e5,left=x=>Math.ceil((x.to-Date.now())/DAY),stripe=x=>x>0?'منشور، ويبقى '+(x===1?'يوم واحد':x===2?'يومان':x<=10?x+' أيام':x+' يوماً'):'انتهت مدته';
+async function loadPro(){try{const d=await readJson('site','promo');if(d)pro=d;pro.ads=Array.isArray(pro.ads)?pro.ads:[];drawPro()}catch(e){$('t-pro').innerHTML=`<p>${esc(why(e))}</p>`}}
+const savePro=async x=>{await writeJson('site','promo',x);pro=x;pEd=pPic=null;drawPro()};
+function proForm(x){return`<form class="box" id="pf" style="margin-bottom:16px"><h2 style="margin-top:0">${x.i?'تعديل الإعلان':'إعلان جديد'}</h2><label>اسم المحل أو البضاعة<input data-p="n" maxlength="40" value="${esc(x.n)}"></label><label>سطر يصفها<textarea data-p="ar" maxlength="160" style="min-height:80px">${esc(x.ar)}</textarea></label><div class="f"><label>رقم واتساب المعلن<input data-p="w" class="ltr" inputmode="tel" maxlength="22" value="${esc(x.w)}"></label><label>رابط، اختياري<input data-p="url" class="ltr" value="${esc(x.url)}"></label></div>${x.i?'':`<label>المدة<select data-p="d"><option value="7">أسبوع</option><option value="14">أسبوعان</option><option value="30">شهر</option><option value="90">ثلاثة أشهر</option></select></label>`}<label>الصورة${x.pic?' (اختر أخرى لتغييرها)':'، اختيارية'}<input type="file" accept="image/*" id="pfi"></label><p class="soft">لا تنشر إعلاناً عن عملة جديدة أو ربح مضمون أو قمار أو بيع حسابات. وتأكد أن الرقم لصاحبه.</p><div class="row"><button class="btn" id="pfs">${x.i?'احفظ وانشر':'انشر الإعلان'}</button><button class="btn line" type="button" data-pc>ألغِ</button></div></form>`}
+function drawPro(){const a=[...pro.ads].sort((x,y)=>y.to-x.to);$('t-pro').innerHTML=`${pEd?proForm(pEd):'<button class="btn" type="button" data-pn style="width:100%;margin-bottom:16px">أضف إعلاناً</button>'}${a.map(x=>`<div class="req" data-i="${esc(x.i)}"><b><bdi>${esc(x.n)}</bdi></b><p style="margin:4px 0 12px;overflow-wrap:anywhere">${esc(x.ar)}<br>${x.w?`<a href="https://wa.me/${esc(x.w)}" target="_blank" rel="noopener"><bdi>+${esc(x.w)}</bdi></a><br>`:''}<span class="soft">${stripe(left(x))}</span></p><div class="row"><button class="btn line" type="button" data-pe>عدّل</button><button class="btn line" type="button" data-pr="7">زد أسبوعاً</button><button class="btn line" type="button" data-pr="30">زد شهراً</button><button class="btn line" type="button" data-pd>احذف</button></div></div>`).join('')||'<p class="box">لا توجد إعلانات بعد. يظهر القسم في الموقع وحده عند نشر أول إعلان.</p>'}
+<form class="box" id="pp" style="margin-top:24px"><h2 style="margin-top:0">الأسعار في «اتصل بنا»</h2><p class="soft">اترك الخانة فارغة لتظهر «السعر عبر واتساب».</p><label>سعر الجلسة الخاصة ومدتها<input data-p="price" maxlength="80" value="${esc(pro.price)}" placeholder="مثال: … أوقية لمدة 30 دقيقة"></label><label>سعر الإعلان<input data-p="adp" maxlength="80" value="${esc(pro.adp)}" placeholder="مثال: … أوقية للأسبوع"></label><label>طرق الدفع<input data-p="pay" maxlength="80" value="${esc(pro.pay)}" placeholder="مثال: بنكيلي، USDT"></label><button class="btn">احفظ وانشر</button></form>`}
+async function proPic(f){const im=await createImageBitmap(f);let o;for(const[m,q]of[[1000,.8],[900,.65],[800,.5],[600,.4]]){const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);let d=c.toDataURL('image/webp',q);if(!d.startsWith('data:image/webp'))d=c.toDataURL('image/jpeg',q);o={d,w:c.width,h:c.height};if(d.length<130000)break}return o}
+$('t-pro').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=k=>f.querySelector(`[data-p=${k}]`)?.value.trim()||'',b=f.querySelector('.btn');
+  if(f.id==='pp')return run(b,async()=>{if(pEd)return say('أكمل الإعلان المفتوح أو ألغه أولاً.');await savePro({...pro,price:v('price'),adp:v('adp'),pay:v('pay')});say('نُشرت الأسعار.')});
+  let w=TEL.num(v('w')),url=v('url');if(v('n').length<2)return say('اكتب اسم المحل أو البضاعة.');if(v('w')&&!w)return say('رقم واتساب غير مكتمل.');if(w.length===8)w='222'+w;
+  if(url){if(!/^https?:\/\//i.test(url))url='https://'+url;try{if(!new URL(url).hostname.includes('.'))throw 0}catch{return say('الرابط غير صحيح.')}}if(!w&&!url)return say('اكتب رقم واتساب أو رابطاً ليصل الزائر إلى المعلن.');
+  run(b,async()=>{const o=pEd,x={i:o.i||Date.now().toString(36),n:v('n'),ar:v('ar'),w,url,to:o.i?o.to:Date.now()+v('d')*DAY,pic:o.pic||'',pw:o.pw||0,ph:o.ph||0},file=f.querySelector('#pfi').files[0];
+    if(file){let p;try{p=await proPic(file)}catch{return say('لا يفهم المتصفح هذه الصورة. جرّب صورة JPG أو لقطة شاشة.',true)}x.pic='ad-'+Date.now().toString(36);x.pw=p.w;x.ph=p.h;await writeJson('site','pic-'+x.pic,p.d)}
+    await savePro({...pro,ads:o.i?pro.ads.map(y=>y.i===o.i?x:y):[...pro.ads,x]});if(o.pic&&o.pic!==x.pic)await S.deleteDoc(ref('site','pic-'+o.pic)).catch(()=>{});say('نُشر الإعلان. يظهر في الموقع عند تحديث الصفحة.')})});
+$('t-pro').addEventListener('click',e=>{const b=e.target.closest('button[type=button]');if(!b)return;const x=pro.ads.find(y=>y.i===b.closest('.req')?.dataset.i),D=b.dataset;
+  if('pn'in D||'pe'in D){pEd=x||{};drawPro();$('pf').scrollIntoView({block:'start'});$('pf').querySelector('input').focus();return}if('pc'in D){pEd=null;return drawPro()}if(pEd)return say('أكمل الإعلان المفتوح أو ألغه أولاً.');
+  if('pd'in D&&D.sure!=='1'){D.sure='1';b.textContent='اضغط مرة أخرى للحذف';return}
+  run(b,async()=>{if('pr'in D){await savePro({...pro,ads:pro.ads.map(y=>y===x?{...x,to:Math.max(Date.now(),x.to)+D.pr*DAY}:y)});say('مُددت مدة الإعلان.')}
+    else if('pd'in D){await savePro({...pro,ads:pro.ads.filter(y=>y!==x)});if(x.pic)await S.deleteDoc(ref('site','pic-'+x.pic)).catch(()=>{});say('حُذف الإعلان.')}})});
+
 /* إعلانات الطلاب */
 let adv=[],adNew=false;
 async function loadAds(){
@@ -313,7 +335,7 @@ async function loadAds(){
 }
 function drawAds(){
   const w=adv.filter(x=>!x.ok).length,m=content.menu.find(x=>x.k==='ads'),lim=Date.now()/1000-14*86400;
-  document.querySelector('[data-tab=ads]').textContent='الإعلانات'+(w?` (${w})`:'');
+  document.querySelector('[data-tab=ads]').textContent='إعلانات USDT'+(w?` (${w})`:'');
   $('t-ads').innerHTML=(m.off?`<div class="box" style="margin-bottom:16px"><p>القسم جاهز لكنه مخفي عن الزوار.</p><button class="btn" type="button" data-show>أظهره في القائمة</button></div>`:'')+`<p class="soft">لا يظهر أي إعلان قبل قبولك، ويختفي وحده بعد 14 يوماً. تحقق أن الرقم لصاحبه قبل القبول.</p>`+(adv.map(x=>`<div class="req" data-i="${esc(x.i)}"><b>${x.k==='buy'?'يشتري':'يبيع'} <bdi>${esc(x.q)} USDT</bdi> بسعر <bdi>${esc(x.p)}</bdi> أوقية</b><p style="margin:4px 0 12px">${esc(x.m)}<br><bdi>${esc(x.n)}</bdi> · <a href="https://wa.me/${esc(x.w)}" target="_blank" rel="noopener"><bdi>+${esc(x.w)}</bdi></a><br><span class="soft">${!x.ok?'ينتظر موافقتك':x.at?.seconds<lim?'انتهت مدته':'منشور'}</span></p><div class="row">${x.ok&&!(x.at?.seconds<lim)?'':`<button class="btn" type="button" data-yes>${x.ok?'جدّده':'اقبل وانشر'}</button>`}<button class="btn line" type="button" data-del>احذف</button></div></div>`).join('')||'<p class="box">لا توجد إعلانات بعد.</p>')+(adNew?`<form class="box" id="an"><label>الاسم<input data-a="n" maxlength="40"></label>${adForm({k:'sell',q:'',p:'',m:'',w:''},'<button class="btn">انشر الإعلان</button>')}</form>`:'<button class="btn line" type="button" data-add>أضف إعلاناً بنفسك</button>');
   if(adNew)$('an').onsubmit=e=>{e.preventDefault();let v;try{v=readAd($('an'));v.n=$('an').querySelector('[data-a=n]').value.trim();if(v.n.length<2)throw'اكتب الاسم.'}catch(x){return say(x)}run($('an').querySelector('.btn'),async()=>{await S.setDoc(ref('ads','r-'+Date.now().toString(36)),{...v,ok:true,at:S.serverTimestamp()});adNew=false;await loadAds();say('نُشر الإعلان.')})};
 }
