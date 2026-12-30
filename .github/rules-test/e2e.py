@@ -110,7 +110,7 @@ def main(p):
         O.goto(U+'members.html');O.wait_for_selector('#v-boss:visible');O.click('[data-tab=tlk]');O.wait_for_selector('#t-tlk a[href*=lessons]',timeout=9000);O.screenshot(path=OUT+'/9panel.png',full_page=True);O.click('#t-tlk a[href*=lessons]');O.wait_for_selector('#ask .ag [data-k=re]',timeout=20000);O.wait_for_selector('#ask .aw textarea',timeout=20000);O.click('[data-k=re]');O.fill('#ask .ar textarea','العملة لها شبكتها، والتوكن على شبكة غيره.');O.click('#ask .ar form button');O.wait_for_selector('#ask .ar .fo',timeout=9000);return len(ls('asks'))==2
     step('founder answers from the panel link',ans)
     def guest():
-        N.goto(U+'lessons.html#l-k1');N.click('#ask [data-k=open]',timeout=20000);N.wait_for_selector('#ask .ar .fo',timeout=9000);N.locator('#ask').screenshot(path=OUT+'/10asks.png');N.evaluate("location.hash='#l-k2'");N.wait_for_function("document.querySelector('h1').textContent.includes('المحفظة')");return N.locator('#ask .ag').count()==0
+        N.goto(U+'lessons.html#l-k1');N.click('#ask [data-k=open]',timeout=20000);N.wait_for_selector('#ask .ar .fo',timeout=9000);N.locator('#ask').screenshot(path=OUT+'/10asks.png');N.evaluate("location.hash='#l-k2'");N.wait_for_function("document.querySelector('h1')?.textContent.includes('المحفظة')");return N.locator('#ask .ag').count()==0
     step('guest reads answers',guest)
     def leave():
         A.goto(U+'members.html');A.wait_for_selector('#m-leave:visible',timeout=20000);A.click('#m-leave');A.click('#m-leave');A.wait_for_function("document.querySelector('#msg').textContent.includes('حُذف اسمك')",timeout=15000);return not any(d['fields'].get('u',{}).get('stringValue')=='a' for c in('chat','asks') for d in ls(c))

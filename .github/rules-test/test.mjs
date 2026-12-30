@@ -64,6 +64,7 @@ const rep=(id,x={})=>{const b=writeBatch(A);b.set(doc(A,'reports',id),{m:'m1',c:
 await each('report ok, founder reads only',async()=>{await ok(rep('a_m1'));await ok(getDocs(collection(boss,'reports')));await no(getDocs(collection(A,'reports')))});
 await each('report false id / name -> no',async()=>{await no(rep('b_m1'));await no(rep('a_m1',{by:'x'}))});
 await each('erase my own messages',async()=>{await ok(say(A,'a'));await ok(getDocs(query(collection(A,'chat'),where('u','==','a'))))});
+await each('delete message whose picture already expired',async()=>{await seed('chat/1',{u:'a',at:ago(9),t:'x',p:'A'});const b=writeBatch(A);b.delete(doc(A,'chat/1'));b.delete(doc(A,'pics/1'));await ok(b.commit())});
 // القواعد السابقة
 await each('lookup: get yes, list no',async()=>{await seed('lookup/ready',{i:'ready'});await ok(getDoc(doc(G,'lookup/ready')));await no(getDocs(collection(G,'lookup')));await no(getDocs(collection(A,'lookup')));await ok(getDocs(query(collection(A,'lookup'),where('i','==','a'))));await ok(getDocs(query(collection(boss,'lookup'),where('i','==','r-1'))))});
 const H='0'.repeat(64);

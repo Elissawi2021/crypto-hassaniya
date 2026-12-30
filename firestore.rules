@@ -163,7 +163,7 @@ service cloud.firestore {
       }
       allow read: if member();
       allow create: if founder() || (student(request.auth.uid) && goodPic(request.auth.uid));
-      allow delete: if founder() || (member() && (resource.data.u == request.auth.uid || request.time > resource.data.at + duration.value(7, 'd')));
+      allow delete: if founder() || (member() && (resource == null || resource.data.u == request.auth.uid || request.time > resource.data.at + duration.value(7, 'd')));
     }
     // أسئلة الدروس يقرؤها كل زائر، ويكتبها الطلاب
     match /asks/{id} {
