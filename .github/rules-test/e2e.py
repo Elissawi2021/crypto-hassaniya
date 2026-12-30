@@ -30,7 +30,7 @@ def ctx(b,u,size,lang='ar'):
     c.route(re.compile('firebase\\.js'),lambda r:r.fulfill(body='window.FB={apiKey:"k",projectId:"demo-ch",authDomain:"a",appId:"1:1:web:1"}',content_type='text/javascript'))
     c.route(G+'firebase-auth.js',lambda r:r.fulfill(body=AUTH.replace('WHO[u]',json.dumps(who)+'[u]').replace('TOK[u]','('+json.dumps(TOK)+')[u]'),content_type='text/javascript',headers={'access-control-allow-origin':'*'}))
     for f in('firebase-firestore.js','firebase-firestore-lite.js'):
-        c.route(G+f,lambda r,f=f:r.fulfill(body=wrap(f),content_type='text/javascript',headers={'access-control-allow-origin':'*'}))
+        c.route(G+f,lambda r:r.fulfill(body=wrap(r.request.url.split('/')[-1]),content_type='text/javascript',headers={'access-control-allow-origin':'*'}))
     def rest(r):
         q=r.request;h={'authorization':q.headers['authorization']} if 'authorization' in q.headers else {}
         if q.method=='OPTIONS':return r.fulfill(status=200,headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'})
