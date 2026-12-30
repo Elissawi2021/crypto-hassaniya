@@ -407,7 +407,7 @@ const web=u=>/^https?:\/\//i.test(u)?u:'https://'+u;
 const link=(u,x)=>`<a class="btn" href="${esc(web(u))}" target="_blank" rel="noopener">${x}</a>`;
 const nm=d=>L==="en"&&d.name_en||d.name;
 /* الشعار: ما رفعه المؤسس، وإلا الأيقونة الرسمية لموقع الرابط، وإلا الحرف الأول */
-const OWN={'ogx-ex.com':'https://ogx-ex.com/icons/icon-192.png'};
+const OWN={'ogx-ex.com':'https://ogx-ex.com/icons/icon-192.png','whatsapp.com':'https://www.google.com/s2/favicons?domain=business.whatsapp.com&sz=128'};
 const logo=d=>{if(/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(d.logo||''))return d.logo;try{const h=new URL(web(d.url)).hostname.split('.').slice(-2).join('.').replace(/^(t|telegram)\.me$/,'telegram.org').replace(/^youtu\.be$/,'youtube.com').replace(/^(wa\.me|fb\.com)$/,x=>x==='wa.me'?'whatsapp.com':'facebook.com');return !d.url||h==='kiffaa.com'?'':OWN[h]||`https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=128`}catch{return''}};
 const okLogo=e=>{const i=e.target;if(i.matches?.('.mark img'))i.naturalWidth>=32?i.classList.add('ok'):i.remove()};
 document.addEventListener('load',okLogo,true);document.addEventListener('error',okLogo,true);
