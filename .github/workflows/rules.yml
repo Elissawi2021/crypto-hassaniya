@@ -3,6 +3,9 @@ name: rules
 on:
   push:
     paths: ["firestore.rules", "chat.html", "club.js", "asks.js", "members.html", ".github/rules-test/**", ".github/workflows/rules.yml"]
+concurrency:
+  group: rules
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -28,4 +31,4 @@ jobs:
         if: always()
         run: |
           git config user.name rules && git config user.email rules@users.noreply.github.com
-          git checkout --orphan checks && git rm -rfq . && cp -r /tmp/r/rules.txt /tmp/r/e2e.txt /tmp/r/shots . 2>/dev/null || true; git add rules.txt e2e.txt shots || git add . && git commit -qm "نتيجة اختبار القواعد" && git push -fq origin checks
+          git checkout --orphan checks && git rm -rfq . && cp -r /tmp/r/rules.txt /tmp/r/e2e.txt /tmp/r/shots . 2>/dev/null || true; git add rules.txt e2e.txt shots || git add . && git commit -qm "$GITHUB_SHA" && git push -fq origin checks

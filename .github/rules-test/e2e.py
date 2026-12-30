@@ -28,7 +28,7 @@ def ctx(b,u,size,lang='ar'):
     c=b.new_context(viewport={'width':size[0],'height':size[1]},accept_downloads=True)
     c.add_init_script(f"if(location.port==='8123'&&!localStorage.i){{localStorage.i=1;localStorage.lang='{lang}';localStorage.next='{u or 'x'}';{'localStorage.U='+json.dumps(u) if u else ''}}}")
     c.route(re.compile('firebase\\.js'),lambda r:r.fulfill(body='window.FB={apiKey:"k",projectId:"demo-ch",authDomain:"a",appId:"1:1:web:1"}',content_type='text/javascript'))
-    c.route(G+'firebase-auth.js',lambda r:r.fulfill(body=AUTH.replace('WHO[u]',json.dumps(who)+'[u]').replace('TOK[u]',json.dumps(TOK)+'[u]'),content_type='text/javascript',headers={'access-control-allow-origin':'*'}))
+    c.route(G+'firebase-auth.js',lambda r:r.fulfill(body=AUTH.replace('WHO[u]',json.dumps(who)+'[u]').replace('TOK[u]','('+json.dumps(TOK)+')[u]'),content_type='text/javascript',headers={'access-control-allow-origin':'*'}))
     for f in('firebase-firestore.js','firebase-firestore-lite.js'):
         c.route(G+f,lambda r,f=f:r.fulfill(body=wrap(f),content_type='text/javascript',headers={'access-control-allow-origin':'*'}))
     def rest(r):
@@ -36,7 +36,7 @@ def ctx(b,u,size,lang='ar'):
         if q.method=='OPTIONS':return r.fulfill(status=200,headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'})
         s,b=rq(q.method,q.url.split('/v1/')[1].split('?')[0],q.post_data_buffer,h);r.fulfill(status=s,body=b,content_type='application/json',headers={'access-control-allow-origin':'*'})
     c.route(re.compile(r'https://firestore\.googleapis\.com/v1/'),rest)
-    g=c.new_page();g.on('pageerror',lambda e:log.append(f'  ERR[{u}] {e}'));g.on('console',lambda m:log.append(f'  CON[{u}] {m.text[:300]}') if m.type in('error','warning') and 'Failed to load' not in m.text else 0)
+    g=c.new_page();g.set_default_timeout(9000);g.on('pageerror',lambda e:log.append(f'  ERR[{u}] {e}'));g.on('console',lambda m:log.append(f'  CON[{u}] {m.text[:300]}') if m.type in('error','warning') and 'Failed to load' not in m.text else 0)
     return g
 def step(n,f):
     try:r=f();rec(n,r is not False,r)
