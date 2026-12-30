@@ -2,7 +2,7 @@
 name: rules
 on:
   push:
-    paths: ["firestore.rules", ".github/rules-test/**", ".github/workflows/rules.yml"]
+    paths: ["firestore.rules", "chat.html", "club.js", "asks.js", "members.html", ".github/rules-test/**", ".github/workflows/rules.yml"]
 permissions:
   contents: write
 jobs:
@@ -19,8 +19,13 @@ jobs:
           echo '{"firestore":{"rules":"firestore.rules"},"emulators":{"firestore":{"port":8080}}}' > firebase.json
           npm init -y >/dev/null && npm i firebase@10.14.1 @firebase/rules-unit-testing@3 firebase-tools@13 > npm.txt 2>&1 || { tail -30 npm.txt > rules.txt; exit 1; }
           npx firebase emulators:exec --only firestore --project demo-ch "node test.mjs" > log.txt 2>&1 || { [ -f rules.txt ] || tail -60 log.txt > rules.txt; exit 1; }
+      - name: e2e
+        run: |
+          cd /tmp/r && cp "$GITHUB_WORKSPACE/.github/rules-test/e2e.py" . && sed -i 's/FOUNDER_EMAIL/boss@x.com/' firestore.rules
+          pip install -q playwright pillow && playwright install --with-deps chromium > /dev/null 2>&1
+          SITE="$GITHUB_WORKSPACE" npx firebase emulators:exec --only firestore --project demo-ch "python3 e2e.py" > e2elog.txt 2>&1 || tail -40 e2elog.txt >> e2e.txt
       - name: save
         if: always()
         run: |
           git config user.name rules && git config user.email rules@users.noreply.github.com
-          git checkout --orphan checks && git rm -rfq . && cp /tmp/r/rules.txt . && git add rules.txt && git commit -qm "نتيجة اختبار القواعد" && git push -fq origin checks
+          git checkout --orphan checks && git rm -rfq . && cp -r /tmp/r/rules.txt /tmp/r/e2e.txt /tmp/r/shots . 2>/dev/null || true; git add rules.txt e2e.txt shots || git add . && git commit -qm "نتيجة اختبار القواعد" && git push -fq origin checks

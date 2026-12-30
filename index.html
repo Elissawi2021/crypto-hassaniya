@@ -314,7 +314,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--soft);font-
 <footer><p data-en="Prepared and presented by Didi Issawi. Educational content, not financial advice.">إعداد وتقديم: ديدي العيساوي. محتوى تعليمي وليس نصيحة مالية.</p></footer>
 
 <script src="data.js?v=2"></script>
-<script src="menu.js"></script>
+<script src="menu.js?v=2"></script>
 <script src="firebase.js"></script>
 <script src="tel.js"></script>
 <script>
@@ -326,7 +326,7 @@ let L=store('lang')==='en'?'en':'ar';
 const t=(a,e)=>L==='ar'?a:e;
 /* كل عنوان في القائمة يعرض قسمه وحده في الوسط */
 let menu=MENU.fix(),noPx=false;
-const shown=()=>menu.filter(m=>!m.off&&(live||!['students','ads'].includes(m.k))&&!(noPx&&m.k==='prices'));
+const shown=()=>menu.filter(m=>!m.off&&(live||!['students','ads','chat'].includes(m.k))&&!(noPx&&m.k==='prices'));
 function open(keep){
   const h=location.hash.slice(1),ok=k=>shown().some(m=>m.k===k),id=h&&h!=='lessons'&&ok(h)&&$(h)?h:'home';
   for(const x of document.querySelectorAll('#main>section'))x.classList.toggle('on',x.id===id);
@@ -338,7 +338,7 @@ const view=id=>{if(location.hash==='#'+id)scrollTo(0,0);else location.hash=id};
 addEventListener('hashchange',()=>open());
 let navWas='';
 function navUI(){
-  const h=shown().map(m=>`<a href="${m.k==='lessons'?'lessons.html':'#'+m.k}"${m.sep?' class="sep"':''}>${MENU.icon(m.k)}<span>${esc(MENU.label(m,L==='en'))}</span></a>`).join('');if(h!==navWas){$('nav').innerHTML=h;navWas=h}
+  const h=shown().map(m=>`<a href="${['lessons','chat'].includes(m.k)?m.k+'.html':'#'+m.k}"${m.sep?' class="sep"':''}>${MENU.icon(m.k)}<span>${esc(MENU.label(m,L==='en'))}</span></a>`).join('');if(h!==navWas){$('nav').innerHTML=h;navWas=h}
   for(const e of document.querySelectorAll('#main>section[id^="x-"]'))if(!menu.some(m=>m.k===e.id))e.remove();
   for(const m of menu)if(!MENU.def(m.k)){let e=$(m.k);if(!e){e=document.createElement('section');e.id=m.k;e.className='band';$('main').append(e)}
     const tx=L==='en'&&m.ear||m.ar,b=m.url&&/^https?:/i.test(m.url);

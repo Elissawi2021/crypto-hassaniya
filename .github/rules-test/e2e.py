@@ -1,0 +1,122 @@
+# تجربة الدردشة والأسئلة ولوحة المؤسس بمكتبة Firebase الحقيقية على المحاكي، بحسابات وهمية
+import json,base64,threading,http.server,urllib.request,time,os,re,traceback
+from playwright.sync_api import sync_playwright as P
+ROOT=os.environ['SITE'];OUT='/tmp/r/shots';os.makedirs(OUT,exist_ok=True);log=[];bad=0
+def rec(n,ok,x=''):
+    global bad;bad+=not ok;log.append(('OK   ' if ok else 'FAIL ')+n+(' :: '+str(x)[:400] if not ok or x and x!=True else ''))
+class Q(http.server.SimpleHTTPRequestHandler):
+    def __init__(s,*a):super().__init__(*a,directory=ROOT)
+    def log_message(s,*a):pass
+threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1',8123),Q).serve_forever,daemon=True).start()
+U='http://127.0.0.1:8123/';E='http://127.0.0.1:8080/v1/';D='projects/demo-ch/databases/(default)/documents'
+def rq(m,p,b=None,h={'authorization':'Bearer owner'}):
+    r=urllib.request.Request(E+p,method=m,data=b if isinstance(b,(bytes,type(None))) else json.dumps(b).encode(),headers={'content-type':'application/json',**h})
+    try:
+        with urllib.request.urlopen(r) as x:return x.status,x.read()
+    except urllib.error.HTTPError as e:return e.code,e.read()
+val=lambda v:{'booleanValue':v} if isinstance(v,bool) else {'integerValue':str(v)} if isinstance(v,int) else {'timestampValue':v['ts']} if isinstance(v,dict) else {'stringValue':v}
+put=lambda p,o:rq('PATCH',D+'/'+p,{'fields':{k:val(v) for k,v in o.items()}})
+ts=lambda d:{'ts':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(time.time()-d*86400))}
+ls=lambda c:json.loads(rq('GET',D+'/'+c+'?pageSize=300')[1]).get('documents',[])
+who={'boss':'boss@x.com','a':'a@x.com','b':'b@x.com','x':'x@x.com'}
+b64=lambda o:base64.urlsafe_b64encode(json.dumps(o).encode()).decode().rstrip('=')
+G='https://www.gstatic.com/firebasejs/10.14.1/'
+AUTH="""let cb;const mk=u=>u&&{uid:u,displayName:u,email:WHO[u],getIdToken:async()=>TOK[u]};export const getAuth=()=>({});export class GoogleAuthProvider{};export const onAuthStateChanged=(a,f)=>{cb=f;setTimeout(()=>f(mk(localStorage.U||null)))};export const signInWithPopup=async()=>{localStorage.U=localStorage.next;location.reload()};export const signOut=async()=>{delete localStorage.U;location.reload()};"""
+TOK={u:b64({'alg':'none','type':'JWT'})+'.'+b64({'iss':'https://securetoken.google.com/demo-ch','aud':'demo-ch','iat':0,'exp':9999999999,'auth_time':0,'sub':u,'user_id':u,'email':m,'email_verified':True,'firebase':{'sign_in_provider':'custom','identities':{}}})+'.' for u,m in who.items()}
+def wrap(f):return f"import*as R from'{G}{f}?real';export*from'{G}{f}?real';const W={json.dumps(who)};export const getFirestore=a=>{{const d=R.getFirestore(a),u=localStorage.U;R.connectFirestoreEmulator(d,'127.0.0.1',8080,u?{{mockUserToken:{{sub:u,email:W[u],email_verified:true}}}}:undefined);return d}};"
+def ctx(b,u,size,lang='ar'):
+    c=b.new_context(viewport={'width':size[0],'height':size[1]},accept_downloads=True)
+    c.add_init_script(f"if(location.port==='8123'&&!localStorage.i){{localStorage.i=1;localStorage.lang='{lang}';localStorage.next='{u or 'x'}';{'localStorage.U='+json.dumps(u) if u else ''}}}")
+    c.route(re.compile('firebase\\.js'),lambda r:r.fulfill(body='window.FB={apiKey:"k",projectId:"demo-ch",authDomain:"a",appId:"1:1:web:1"}',content_type='text/javascript'))
+    c.route(G+'firebase-auth.js',lambda r:r.fulfill(body=AUTH.replace('WHO[u]',json.dumps(who)+'[u]').replace('TOK[u]',json.dumps(TOK)+'[u]'),content_type='text/javascript',headers={'access-control-allow-origin':'*'}))
+    for f in('firebase-firestore.js','firebase-firestore-lite.js'):
+        c.route(G+f,lambda r,f=f:r.fulfill(body=wrap(f),content_type='text/javascript',headers={'access-control-allow-origin':'*'}))
+    def rest(r):
+        q=r.request;h={'authorization':q.headers['authorization']} if 'authorization' in q.headers else {}
+        if q.method=='OPTIONS':return r.fulfill(status=200,headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'})
+        s,b=rq(q.method,q.url.split('/v1/')[1].split('?')[0],q.post_data_buffer,h);r.fulfill(status=s,body=b,content_type='application/json',headers={'access-control-allow-origin':'*'})
+    c.route(re.compile(r'https://firestore\.googleapis\.com/v1/'),rest)
+    g=c.new_page();g.on('pageerror',lambda e:log.append(f'  ERR[{u}] {e}'));g.on('console',lambda m:log.append(f'  CON[{u}] {m.text[:200]}') if m.type=='error' and 'Failed to load' not in m.text else 0)
+    return g
+def step(n,f):
+    try:r=f();rec(n,r is not False,r)
+    except Exception as e:rec(n,False,repr(e).replace('\n',' '))
+import sys;sys.path.insert(0,'/tmp')
+import hashlib;H=lambda d:hashlib.sha256(('crypto-hassaniya:'+d).encode()).hexdigest()
+for k,v in{'students/a':{'n':'أحمد سالم','s':3,'c':20,'r':320,'at':ts(1)},'students/b':{'n':'بلال','s':1,'c':8,'r':108,'at':ts(1)},'students/r-old1':{'n':'المحجوب','s':2,'c':26,'r':226,'at':ts(1)},'lookup/ready':{'i':'ready'},'lookup/'+H('22123456'):{'i':'r-old1'},
+ 'private/results':{'json':json.dumps({'KH3-26-68543-2-OK-L1BCJE':{'n':'المحجوب','s':2,'c':26,'i':'r-old1'}}),'at':ts(1)},
+ 'site/lessons':{'json':json.dumps([{'i':'k1','t':'ما هي العملات الرقمية؟','l':0},{'i':'k2','t':'المحفظة','l':0}]),'at':ts(1)},'site/lesson-k1':{'json':json.dumps({'t':'ما هي العملات الرقمية؟','l':0,'b':[{'k':'p','t':'نص الدرس هنا.'}]}),'at':ts(1)},'site/lesson-k2':{'json':json.dumps({'t':'المحفظة','l':0,'b':[]}),'at':ts(1)},
+ 'chat/oldm':{'u':'b','n':'بلال','s':1,'t':'قديمة جداً','at':ts(40)},'pics/oldp':{'u':'b','d':'AAAA','at':ts(9)}}.items():
+    assert put(k,v)[0]==200,put(k,v)
+with P() as p:
+    br=p.chromium.launch();sm=(390,780);bg=(1360,800)
+    A=ctx(br,'a',sm);B=ctx(br,'b',bg);X=ctx(br,'x',sm);O=ctx(br,'boss',bg);N=ctx(br,None,sm)
+    N.goto(U+'chat.html');step('guest sees sign-in',lambda:N.wait_for_selector('#in',timeout=20000) and N.inner_text('#gate')[:60]);N.screenshot(path=OUT+'/1guest.png')
+    X.goto(U+'chat.html');step('non-student sees link/exam',lambda:X.wait_for_selector('#so',timeout=20000) and True);X.screenshot(path=OUT+'/2nonstudent.png')
+    for g in(A,B):g.goto(U+'chat.html');g.wait_for_selector('#room:visible',timeout=20000)
+    def send(g,t):g.fill('#tx',t);g.click('#go')
+    txt=lambda g:g.inner_text('#ls')
+    def until(g,s,ms=9000):g.wait_for_function('s=>document.querySelector("#ls").innerText.includes(s)',arg=s,timeout=ms);return True
+    step('a sends, b sees live',lambda:(send(A,'السلام عليكم يا شباب'),until(B,'السلام عليكم يا شباب'))[1])
+    step('two quick messages both land',lambda:(send(A,'أولى'),send(A,'ثانية'),until(B,'ثانية',12000))[2])
+    def reply():
+        B.locator('.mo').first.click();B.click('[data-a=re]');B.fill('#tx','وعليكم السلام\nأهلاً');B.keyboard.press('Enter');until(A,'أهلاً');return A.locator('.q').count()==1
+    step('reply with quote',reply)
+    msg=lambda g:g.inner_text('#msg')
+    def block(t,w):n=A.locator('.m').count();send(A,t);A.wait_for_timeout(400);ok=w in msg(A) and A.locator('.m').count()==n;A.fill('#tx','');return ok or msg(A)
+    step('link blocked',lambda:block('ادخل هنا t.me/abc','الروابط ممنوعة') is True)
+    step('seed blocked',lambda:block('apple river table garden winter school yellow bridge candle forest simple ocean','كلمات استرداد') is True)
+    step('numbered seed blocked',lambda:block('1. apple 2. river 3. table 4. garden 5. winter 6. school 7. yellow 8. bridge 9. candle 10. forest 11. simple 12. ocean','كلمات استرداد') is True)
+    step('normal English passes',lambda:(send(A,'I think the price of bitcoin will go up after the next halving because the supply is lower and demand stays strong'),until(B,'halving'))[1])
+    step('youtube',lambda:(send(A,'شاهدوا https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=3'),B.wait_for_selector('[data-yt]',timeout=9000))[1] is not None)
+    from PIL import Image,ImageDraw;import random
+    im=Image.effect_noise((3000,2000),60).convert('RGB');ImageDraw.Draw(im).ellipse((600,300,2200,1700),fill=(240,150,60));im.save('/tmp/big.jpg',quality=95)
+    def pic():
+        A.set_input_files('#fi','/tmp/big.jpg');A.wait_for_selector('#pp:visible',timeout=15000);s=A.inner_text('#pp');A.fill('#tx','هذه صورة المحفظة');A.click('#go');until(B,'صورة المحفظة',12000);B.click('.pc');B.wait_for_selector('.pc:not(.lo)',timeout=9000);B.click('.pc');B.wait_for_selector('#view[open] img');w=B.evaluate("document.querySelector('#view img').naturalWidth")
+        B.screenshot(path=OUT+'/5view.png');B.click('#view button');return s+' w='+str(w)+' size='+str(len(ls('pics')[0]['fields'].get('d',{}).get('stringValue','')))
+    step('picture sent, loaded, enlarged',pic)
+    def cached():
+        for d in ls('pics'):
+            rq('DELETE',d['name'])
+        B.reload();B.wait_for_selector('#room:visible');B.wait_for_selector('.pc:not(.lo)',timeout=9000);return True
+    step('picture stays on phone after deletion from db',cached)
+    A.wait_for_timeout(300);A.screenshot(path=OUT+'/3phone.png');B.screenshot(path=OUT+'/4desk.png')
+    step('no overflow',lambda:A.evaluate('document.documentElement.scrollWidth')==390)
+    O.goto(U+'members.html');O.wait_for_selector('#v-boss:visible',timeout=20000);O.click('[data-tab=tlk]');step('panel tab loads',lambda:O.wait_for_selector('#t-tlk [data-show]',timeout=9000) is not None)
+    def rpt():B.locator('.m:not(.me) .mo').first.click();B.click('[data-a=rp]');B.click('[data-a=rp]');B.wait_for_function("document.querySelector('#msg').textContent.includes('بلاغك')",timeout=9000);return len(ls('reports'))==1
+    step('report',rpt)
+    def own():n=len(ls('chat'));A.locator('.m.me .mo').nth(1).click();A.click('[data-a=rm]');A.click('[data-a=rm]');A.wait_for_timeout(1500);return len(ls('chat'))==n-1 and 'أولى' not in txt(B) or txt(B)
+    step('delete own message, gone for all',lambda:own() is True)
+    def foun():
+        O.goto(U+'chat.html');O.wait_for_selector('#room:visible',timeout=20000);send(O,'مرحباً بكم https://crypto.kiffaa.com');until(A,'مرحباً بكم');O.screenshot(path=OUT+'/6boss.png');return A.locator('.fd').count()==1 and A.locator('.tx a').count()==1
+    step('founder message, badge and link',foun)
+    def ban():
+        b=O.locator('.m',has_text='وعليكم السلام').first.locator('.mo');b.click();O.click('[data-a=ban]');O.click('[data-a=ban]');O.wait_for_timeout(1000);send(B,'هل أكتب؟');B.wait_for_function("document.querySelector('#msg').textContent.includes('أوقف')",timeout=12000);return not any('هل أكتب' in json.dumps(d,ensure_ascii=False) for d in ls('chat'))
+    step('ban works at once',ban)
+    step('sweep removed expired',lambda:(A.wait_for_timeout(4000),not any(d['name'].endswith(('/oldm','/oldp')) for d in ls('chat')+ls('pics')))[1])
+    # ربط النتيجة بالرقم
+    def claim():
+        X.goto(U+'members.html#link');X.wait_for_selector('#nf:visible',timeout=20000);X.screenshot(path=OUT+'/7link.png');X.fill('#m-tel','99999999');X.click('#m-link');X.wait_for_function("document.querySelector('#msg').textContent.includes('ليس في قائمة')",timeout=9000);X.fill('#m-tel','+222 22 12 34 56');X.click('#m-link');X.wait_for_function("document.querySelector('#msg').textContent.includes('وصل طلبك')",timeout=9000);return True
+    step('claim by number',claim)
+    def appr():
+        O.goto(U+'members.html');O.wait_for_selector('[data-ok]',timeout=20000);O.screenshot(path=OUT+'/8req.png');s=O.inner_text('#reqs');O.click('[data-ok]');O.wait_for_timeout(2500);S=[d['name'].split('/')[-1] for d in ls('students')];return ('المحجوب' in s and 'x' in S and 'r-old1' not in S and [d['fields']['i']['stringValue'] for d in ls('lookup') if not d['name'].endswith('ready')]==['x']) or [s,S,O.inner_text('#msg')]
+    step('founder approves link',lambda:(lambda r:r is True or (_ for _ in()).throw(Exception(r)))(appr()))
+    step('linked student enters chat',lambda:(X.goto(U+'chat.html'),X.wait_for_selector('#room:visible',timeout=20000),until(X,'مرحباً بكم'))[2])
+    # أسئلة الدروس
+    def asks():
+        A.goto(U+'lessons.html#l-k1');A.wait_for_selector('#ask [data-k=open]',timeout=20000);A.click('#ask [data-k=open]');A.wait_for_selector('#ask .aw textarea',timeout=20000);A.fill('#ask .aw textarea','ما الفرق بين العملة والتوكن؟');A.wait_for_timeout(1500);A.click('#ask .aw form button');A.wait_for_selector('#ask .ag',timeout=9000);return len(ls('asks'))==1
+    step('ask a question',asks)
+    def ans():
+        O.goto(U+'members.html');O.wait_for_selector('#v-boss:visible');O.click('[data-tab=tlk]');O.wait_for_selector('#t-tlk a[href*=lessons]',timeout=9000);O.screenshot(path=OUT+'/9panel.png',full_page=True);O.click('#t-tlk a[href*=lessons]');O.wait_for_selector('#ask .ag [data-k=re]',timeout=20000);O.wait_for_selector('#ask .aw textarea',timeout=20000);O.click('[data-k=re]');O.fill('#ask .ar textarea','العملة لها شبكتها، والتوكن على شبكة غيره.');O.click('#ask .ar form button');O.wait_for_selector('#ask .ar .fo',timeout=9000);return len(ls('asks'))==2
+    step('founder answers from the panel link',ans)
+    def guest():
+        N.goto(U+'lessons.html#l-k1');N.click('#ask [data-k=open]',timeout=20000);N.wait_for_selector('#ask .ar .fo',timeout=9000);N.locator('#ask').screenshot(path=OUT+'/10asks.png');N.evaluate("location.hash='#l-k2'");N.wait_for_function("document.querySelector('h1').textContent.includes('المحفظة')");return N.locator('#ask .ag').count()==0
+    step('guest reads answers',guest)
+    def leave():
+        A.goto(U+'members.html');A.wait_for_selector('#m-leave:visible',timeout=20000);A.click('#m-leave');A.click('#m-leave');A.wait_for_function("document.querySelector('#msg').textContent.includes('حُذف اسمك')",timeout=15000);return not any(d['fields'].get('u',{}).get('stringValue')=='a' for c in('chat','asks') for d in ls(c))
+    step('leaving erases my messages',leave)
+    def show():
+        O.goto(U+'members.html');O.wait_for_selector('#v-boss:visible');O.click('[data-tab=tlk]');O.click('#t-tlk [data-show]');O.wait_for_timeout(1500);N.goto(U);N.wait_for_selector('#nav a[href="chat.html"]',timeout=9000);N.goto('about:blank');return True
+    step('founder shows it in the menu',show)
+    M=ctx(br,'b',sm,'en');M.goto(U+'chat.html');step('English',lambda:M.wait_for_selector('#room:visible',timeout=20000) is not None);M.wait_for_timeout(1500);M.screenshot(path=OUT+'/11en.png')
+log.insert(0,f'E2E {"BAD "+str(bad) if bad else "ALL OK"}');open('/tmp/r/e2e.txt','w').write('\n'.join(log))

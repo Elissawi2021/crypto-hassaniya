@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><title>دروس كريبتو حسانية</title>
 <meta name="description" content="دروس العملات الرقمية بالتسلسل من الدرس الأول، كتابة وصور وفيديو.">
 <meta property="og:title" content="دروس كريبتو حسانية"><meta property="og:description" content="تعلّم العملات الرقمية بالتسلسل من الدرس الأول."><meta property="og:image" content="https://crypto.kiffaa.com/og.png">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4b2d52"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;500;600&display=swap"><link rel="stylesheet" href="lessons.css?v=4"></head><body>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4b2d52"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;500;600&display=swap"><link rel="stylesheet" href="lessons.css?v=5"></head><body>
 <header><a href="./">كريبتو حسانية</a><a class="btn line" id="all" href="./"></a></header>
 <div id="app"><div id="side"><nav id="nav"></nav></div><button id="sc" type="button" tabindex="-1" aria-hidden="true"></button><main id="m"><p class="soft">جارٍ تحميل الدروس…</p></main></div>
 <script src="firebase.js"></script><script src="lessons.js?v=2"></script>
@@ -31,11 +31,11 @@ async function go(){
     if(d&&en){d.t=LS.tr(d.t);for(const b of d.b)b.t=LS.tr(b.t)}
     if(!d){m.innerHTML=`<h1>${t('هذا الدرس غير متاح','This lesson is not available')}</h1><a class="btn" href="#l-${esc(list[0].i)}">${t('افتح الدرس الأول','Open lesson 1')}</a>`;return}
     const p=list[n-1],q=list[n+1];document.title=d.t;
-    m.innerHTML=`<p class="soft" style="margin:0">${LS.nth(n,en)} · ${en?LS.LVE[d.l]:LS.LV[d.l]}</p><h1>${esc(d.t)}</h1>${LS.html(d.b,en)}<div class="row" style="margin-top:36px"><button class="btn line" id="dn"></button>${q?`<a class="btn" id="nx" href="#l-${esc(q.i)}">${t('الدرس التالي','Next lesson')}</a>`:`<a class="btn" href="exam.html">${t('اختبر مستواك','Test your level (in Arabic)')}</a>`}${p?`<a class="btn line" href="#l-${esc(p.i)}">${t('الدرس السابق','Previous')}</a>`:''}</div>`;
+    m.innerHTML=`<p class="soft" style="margin:0">${LS.nth(n,en)} · ${en?LS.LVE[d.l]:LS.LV[d.l]}</p><h1>${esc(d.t)}</h1>${LS.html(d.b,en)}<div class="row" style="margin-top:36px"><button class="btn line" id="dn"></button>${q?`<a class="btn" id="nx" href="#l-${esc(q.i)}">${t('الدرس التالي','Next lesson')}</a>`:`<a class="btn" href="exam.html">${t('اختبر مستواك','Test your level (in Arabic)')}</a>`}${p?`<a class="btn line" href="#l-${esc(p.i)}">${t('الدرس السابق','Previous')}</a>`:''}</div><section id="ask"></section>`;dispatchEvent(new CustomEvent('lesson',{detail:id}));
     LS.pics(m);const b=document.getElementById('dn'),mark=()=>{b.textContent=done.has(id)?t('أكملت هذا الدرس','Lesson completed'):t('أكملت الدرس','Mark as done');b.setAttribute('aria-pressed',done.has(id))},keep=()=>ls('done',JSON.stringify([...done]));
     mark();b.onclick=()=>{done.has(id)?done.delete(id):done.add(id);keep();mark();side(id)};document.getElementById('nx')?.addEventListener('click',()=>{done.add(id);keep()});
   }catch(e){console.error(e);if(me===run)fail()}
 }
 addEventListener('hashchange',go);go();
 }
-</script><script src="news.js"></script></body></html>
+</script><script type="module" src="asks.js?v=1"></script><script src="news.js"></script></body></html>
