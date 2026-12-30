@@ -36,7 +36,7 @@ def ctx(b,u,size,lang='ar'):
         if q.method=='OPTIONS':return r.fulfill(status=200,headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'})
         s,b=rq(q.method,q.url.split('/v1/')[1].split('?')[0],q.post_data_buffer,h);r.fulfill(status=s,body=b,content_type='application/json',headers={'access-control-allow-origin':'*'})
     c.route(re.compile(r'https://firestore\.googleapis\.com/v1/'),rest)
-    g=c.new_page();g.on('pageerror',lambda e:log.append(f'  ERR[{u}] {e}'));g.on('console',lambda m:log.append(f'  CON[{u}] {m.text[:200]}') if m.type=='error' and 'Failed to load' not in m.text else 0)
+    g=c.new_page();g.on('pageerror',lambda e:log.append(f'  ERR[{u}] {e}'));g.on('console',lambda m:log.append(f'  CON[{u}] {m.text[:300]}') if m.type in('error','warning') and 'Failed to load' not in m.text else 0)
     return g
 def step(n,f):
     try:r=f();rec(n,r is not False,r)
@@ -48,12 +48,12 @@ for k,v in{'students/a':{'n':'أحمد سالم','s':3,'c':20,'r':320,'at':ts(1)
  'site/lessons':{'json':json.dumps([{'i':'k1','t':'ما هي العملات الرقمية؟','l':0},{'i':'k2','t':'المحفظة','l':0}]),'at':ts(1)},'site/lesson-k1':{'json':json.dumps({'t':'ما هي العملات الرقمية؟','l':0,'b':[{'k':'p','t':'نص الدرس هنا.'}]}),'at':ts(1)},'site/lesson-k2':{'json':json.dumps({'t':'المحفظة','l':0,'b':[]}),'at':ts(1)},
  'chat/oldm':{'u':'b','n':'بلال','s':1,'t':'قديمة جداً','at':ts(40)},'pics/oldp':{'u':'b','d':'AAAA','at':ts(9)}}.items():
     assert put(k,v)[0]==200,put(k,v)
-with P() as p:
+def main(p):
     br=p.chromium.launch();sm=(390,780);bg=(1360,800)
     A=ctx(br,'a',sm);B=ctx(br,'b',bg);X=ctx(br,'x',sm);O=ctx(br,'boss',bg);N=ctx(br,None,sm)
     N.goto(U+'chat.html');step('guest sees sign-in',lambda:N.wait_for_selector('#in',timeout=20000) and N.inner_text('#gate')[:60]);N.screenshot(path=OUT+'/1guest.png')
     X.goto(U+'chat.html');step('non-student sees link/exam',lambda:X.wait_for_selector('#so',timeout=20000) and True);X.screenshot(path=OUT+'/2nonstudent.png')
-    for g in(A,B):g.goto(U+'chat.html');g.wait_for_selector('#room:visible',timeout=20000)
+    for g in(A,B):g.goto(U+'chat.html');step('student enters',lambda:g.wait_for_selector('#room:visible',timeout=20000) is not None);log.append('  gate: '+g.inner_text('#gate')[:200].replace('\n',' '));g.screenshot(path=OUT+'/0.png')
     def send(g,t):g.fill('#tx',t);g.click('#go')
     txt=lambda g:g.inner_text('#ls')
     def until(g,s,ms=9000):g.wait_for_function('s=>document.querySelector("#ls").innerText.includes(s)',arg=s,timeout=ms);return True
@@ -119,4 +119,7 @@ with P() as p:
         O.goto(U+'members.html');O.wait_for_selector('#v-boss:visible');O.click('[data-tab=tlk]');O.click('#t-tlk [data-show]');O.wait_for_timeout(1500);N.goto(U);N.wait_for_selector('#nav a[href="chat.html"]',timeout=9000);N.goto('about:blank');return True
     step('founder shows it in the menu',show)
     M=ctx(br,'b',sm,'en');M.goto(U+'chat.html');step('English',lambda:M.wait_for_selector('#room:visible',timeout=20000) is not None);M.wait_for_timeout(1500);M.screenshot(path=OUT+'/11en.png')
+try:
+    with P() as p:main(p)
+except Exception as e:rec('crash',False,repr(e))
 log.insert(0,f'E2E {"BAD "+str(bad) if bad else "ALL OK"}');open('/tmp/r/e2e.txt','w').write('\n'.join(log))
