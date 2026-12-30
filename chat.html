@@ -62,9 +62,7 @@ $('tx').placeholder=t('اكتب رسالة','Write a message');$('tx').setAttrib
 $('older').textContent=t('أظهر رسائل أقدم','Show older messages');$('new').textContent=t('رسائل جديدة','New messages');
 let tm;const say=(x,stay)=>{$('msg').textContent=x;$('msg').hidden=!x;clearTimeout(tm);if(x&&!stay)tm=setTimeout(()=>$('msg').hidden=true,7000)};
 const gate=h=>{stop();$('room').hidden=true;$('gate').hidden=false;$('gate').innerHTML=h};
-const LD=`<p>${t('جارٍ التحميل…','Loading…')}</p>`;gate(LD);
-C.start(true,enter).catch(e=>{console.error(e);gate(e.message==='off'?`<h2>${t('الدردشة تُفتح قريباً.','The chat opens soon.')}</h2>`:`<h2>${esc(C.why(e))}</h2><button class="btn" onclick="location.reload()">${t('أعد المحاولة','Try again')}</button>`)});
-let me=null;
+const LD=`<p>${t('جارٍ التحميل…','Loading…')}</p>`;let me=null;
 function enter(x){
   me=x;$('sub').textContent='';
   if(x?.err){return gate(x.err.code==='permission-denied'?`<h2>${t('الدردشة تُفتح قريباً.','The chat opens soon.')}</h2><a class="btn" href="./">${t('ارجع إلى الموقع','Back to the site')}</a>`:`<h2>${esc(C.why(x.err))}</h2><button class="btn" onclick="location.reload()">${t('أعد المحاولة','Try again')}</button>`)}
@@ -140,6 +138,8 @@ $('f').onsubmit=async e=>{e.preventDefault();let x=$('tx').value.trim();if(!x&&!
   o.t=x;const p=pic,r0=rep,id=C.code(),raw=$('tx').value;if(p){o.p=p.p;o.a=p.a;src.set(id,p.d)}
   $('tx').value='';pic=rep=null;pre();grow();say('');$('tx').focus();
   try{await C.say(id,o,p?.d);if(p)C.keepPic(id,p.d)}catch(m){console.error(m);src.delete(id);say(C.why(m),true);if(!$('tx').value){$('tx').value=raw;pic=p;rep=r0;pre();grow()}}};
+gate(LD);
+C.start(true,enter).catch(e=>{console.error(e);gate(e.message==='off'?`<h2>${t('الدردشة تُفتح قريباً.','The chat opens soon.')}</h2>`:`<h2>${esc(C.why(e))}</h2><button class="btn" onclick="location.reload()">${t('أعد المحاولة','Try again')}</button>`)});
 </script>
 </body>
 </html>
