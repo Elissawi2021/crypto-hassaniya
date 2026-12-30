@@ -8,7 +8,7 @@ const T=async(n,p)=>{try{await p();out.push('OK   '+n)}catch(e){bad++;out.push('
 let E;
 try{
 E=await init({projectId:'demo-ch',firestore:{rules:readFileSync('firestore.rules','utf8').replace('FOUNDER_EMAIL','boss@x.com')}});
-const boss=E.authenticatedContext('boss',{email:'boss@x.com',email_verified:true}).firestore(),A=E.authenticatedContext('a',{email:'a@x.com',email_verified:true}).firestore(),B=E.authenticatedContext('b',{email:'b@x.com'}).firestore(),X=E.authenticatedContext('x',{email:'x@x.com'}).firestore(),G=E.unauthenticatedContext().firestore();
+const boss=E.authenticatedContext('boss',{email:'boss@x.com',email_verified:true}).firestore(),A=E.authenticatedContext('a',{email:'a@x.com',email_verified:true}).firestore(),B=E.authenticatedContext('b',{email:'b@x.com'}).firestore(),X=E.authenticatedContext('x',{email:'x@x.com',email_verified:true}).firestore(),G=E.unauthenticatedContext().firestore();
 const fake=E.authenticatedContext('f',{email:'boss@x.com',email_verified:false}).firestore();
 const day=()=>Math.floor(Date.now()/864e5),ago=d=>Timestamp.fromMillis(Date.now()-d*864e5);
 const seed=(p,v)=>E.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),p),v));
@@ -67,10 +67,15 @@ await each('report false id / name -> no',async()=>{await no(rep('b_m1'));await 
 await each('erase my own messages',async()=>{await ok(say(A,'a'));await ok(getDocs(query(collection(A,'chat'),where('u','==','a'))))});
 await each('delete message whose picture already expired',async()=>{await seed('chat/1',{u:'a',at:ago(9),t:'x',p:'A'});const b=writeBatch(A);b.delete(doc(A,'chat/1'));b.delete(doc(A,'pics/1'));await ok(b.commit())});
 // الدخول المباشر بالرقم، وانتظار القبول بعد الامتحان
-const O={n:'المحجوب ',s:2,c:26,r:226},pr=async()=>{await reset();await seed('students/r-1',{...O,at:ago(3)});await seed('students/r-2',{n:'آخر',s:5,c:38,r:538,at:ago(3)});await seed('lookup/'+await hx('22123456'),{i:'r-1'});await seed('lookup/'+await hx('33333333'),{i:'r-2'})};
+const O={n:'المحجوب ',s:2,c:26,r:226},pr=async()=>{await reset();await seed('students/r-1',{...O,at:ago(3)});await seed('students/r-2',{n:'آخر',s:5,c:38,r:538,at:ago(3)});await seed('lookup/'+await hx('22123456'),{i:'r-1'});await seed('lookup/'+await hx('33333333'),{i:'r-2'});await seed('mails/r-1',{h:await hx('x@x.com')});await seed('mails/r-2',{h:await hx('x@x.com')})};
 const lk=async(db,u,{tel='22123456',old='r-1',m={},s={},hash,skip=''}={})=>{const b=writeBatch(db),o=old==='r-2'?{n:'آخر',s:5,c:38,r:538}:O;if(skip!=='m')b.set(doc(db,'members',u),{name:o.n,code:'TEL-'+tel,status:'linked',old,email:u+'@x.com',at:now(),...m});if(skip!=='s')b.set(doc(db,'students',u),{...o,at:now(),...s});if(skip!=='d')b.delete(doc(db,'students',old));if(skip!=='l')b.set(doc(db,'lookup',hash||await hx(tel)),{i:u});return b.commit()};
 const go=async(n,f)=>{await pr();await T(n,f)};
 await go('link by number: in at once, then chat',async()=>{await no(say(X,'x',{n:O.n,s:2}));await ok(lk(X,'x'));st.x=O;await ok(say(X,'x'));delete st.x;await no(lk(E.authenticatedContext('y',{email:'y@x.com'}).firestore(),'y'))});
+await go('link: right number, other email -> no, request ok',async()=>{await seed('mails/r-1',{h:await hx('other@gmail.com')});await no(lk(X,'x'));await ok(setDoc(doc(X,'members/x'),{name:'المحجوب',code:'TEL-22123456',status:'pending',email:'x@x.com',at:now()}));await no(setDoc(doc(X,'members/x'),{name:'المحجوب',code:'TEL-22123456',status:'pending',email:'other@gmail.com',at:now()}))});
+await go('link: gmail dots and capitals do not matter',async()=>{await seed('mails/r-1',{h:await hx('medahmed@gmail.com')});const Y=E.authenticatedContext('y',{email:'Med.Ahmed@gmail.com',email_verified:true}).firestore();await ok(lk(Y,'y',{m:{email:'Med.Ahmed@gmail.com'}}))});
+await go('link: unverified email -> no',async()=>no(lk(E.authenticatedContext('x',{email:'x@x.com',email_verified:false}).firestore(),'x')));
+await go('link: no email on record -> no',async()=>{await E.withSecurityRulesDisabled(c=>deleteDoc(doc(c.firestore(),'mails/r-1')));await no(lk(X,'x'))});
+await go('mails: founder only',async()=>{await no(getDoc(doc(X,'mails/r-1')));await no(getDoc(doc(G,'mails/r-1')));await no(setDoc(doc(X,'mails/r-1'),{h:'x'}));await ok(getDoc(doc(boss,'mails/r-1')));await ok(setDoc(doc(boss,'mails/r-1'),{h:'x'}))});
 await go('link: guest -> no',()=>no(lk(G,'x')));
 await go('link: raise stars -> no',()=>no(lk(X,'x',{s:{s:5,c:40,r:540}})));
 await go('link: other name -> no',()=>no(lk(X,'x',{s:{n:'غيره'}})));
@@ -97,7 +102,7 @@ const ad={k:'sell',q:100,p:40.5,m:'بنكيلي',w:'22222123456',n:'أحمد',ok
 await each('ads: student ok, approve founder only',async()=>{await ok(setDoc(doc(A,'ads/a'),{...ad,at:now()}));await no(getDoc(doc(G,'ads/a')));await no(updateDoc(doc(A,'ads/a'),{ok:true}));await ok(updateDoc(doc(boss,'ads/a'),{ok:true}));await ok(getDocs(query(collection(G,'ads'),where('ok','==',true))));await no(setDoc(doc(X,'ads/x'),{...ad,at:now()}))});
 await each('students: stars locked',async()=>{await no(updateDoc(doc(A,'students/a'),{s:5}));await no(setDoc(doc(X,'students/x'),{n:'xx',s:5,c:40,r:540,at:now()}));await seed('attempts/x',{n:'xx',at:ago(1)});await ok(setDoc(doc(X,'students/x'),{n:'xx',s:5,c:40,r:540,at:now()}))});
 await each('claim by number',async()=>{await ok(setDoc(doc(X,'members/x'),{name:'xx',code:'TEL-22123456',status:'pending',at:now()}));await no(setDoc(doc(X,'members/x'),{name:'xx',code:'TEL-1',status:'approved',at:now()}))});
-await each('rules version readable',async()=>{await ok(getDoc(doc(boss,'rules/v7')));await no(setDoc(doc(A,'rules/v7'),{}))});
+await each('rules version readable',async()=>{await ok(getDoc(doc(boss,'rules/v8')));await no(setDoc(doc(A,'rules/v8'),{}))});
 await each('private closed',async()=>{await no(getDoc(doc(A,'private/results')));await ok(getDoc(doc(boss,'private/results')));await no(getDoc(doc(A,'contacts/b')));await no(setDoc(doc(A,'site/content'),{json:'{}'}))});
 }catch(e){bad++;out.push('CRASH '+String(e.stack||e).slice(0,1500))}
 out.unshift(bad?`BAD ${bad}`:`ALL OK ${out.length}`);writeFileSync('rules.txt',out.join('\n'));console.log(out.join('\n'));await E?.cleanup();process.exit(bad?1:0);

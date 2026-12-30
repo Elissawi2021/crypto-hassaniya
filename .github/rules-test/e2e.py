@@ -95,8 +95,17 @@ def main(p):
     step('ban works at once',ban)
     step('sweep removed expired',lambda:(A.wait_for_timeout(4000),not any(d['name'].endswith(('/oldm','/oldp')) for d in ls('chat')+ls('pics')))[1])
     # ربط النتيجة بالرقم
+    N0=len(ls('students'))
     def direct():
-        X.goto(U+'chat.html');X.wait_for_selector('#lk:visible',timeout=20000);X.fill('#ln','99999999');X.click('#lb');X.wait_for_function("document.querySelector('#lo').textContent.includes('لست طالباً بعد')",timeout=9000);X.screenshot(path=OUT+'/7none.png');X.fill('#ln','+222 22 12 34 56');X.click('#lb');X.wait_for_selector('#room:visible',timeout=20000);until(X,'مرحباً بكم')
+        X.goto(U+'chat.html');X.wait_for_selector('#lk:visible',timeout=20000);X.fill('#ln','99999999');X.click('#lb');X.wait_for_function("document.querySelector('#lo').textContent.includes('لست طالباً بعد')",timeout=9000);X.screenshot(path=OUT+'/7none.png');X.fill('#ln','+222 22 12 34 56');X.click('#lb');X.wait_for_function("document.querySelector('#lo').textContent.includes('ليس الذي كتبته')",timeout=9000);X.screenshot(path=OUT+'/7mail.png')
+        open('/tmp/m.csv','w',encoding='utf-8-sig').write('"الاسم","الحالة","الرمز","واتساب","الإيميل"\n"المحجوب","مكتمل","KH3-26-68543-2-OK-L1BCJE","22222123456"," X@X.com "\n')
+        O.goto(U+'members.html');O.wait_for_selector('#v-boss:visible',timeout=20000);O.wait_for_timeout(1200)
+        if 'ليس البريد' not in O.inner_text('#reqs') or 'x@x.com' not in O.inner_text('#reqs'):return O.inner_text('#reqs')
+        O.click('[data-tab=stu]')
+        if 'بقيت خطوة ليدخل' not in O.inner_text('#look'):return O.inner_text('#look')
+        O.set_input_files('#csv','/tmp/m.csv');O.wait_for_timeout(600);O.click('#save');O.wait_for_function("document.querySelector('#look').textContent.includes('طابق رقمه وبريده')",timeout=9000)
+        if len(ls('students'))!=N0:return ['dup',len(ls('students'))]
+        X.reload();X.wait_for_selector('#lk:visible',timeout=20000);X.fill('#ln','22123456');X.click('#lb');X.wait_for_selector('#room:visible',timeout=20000);until(X,'مرحباً بكم')
         S=[d['name'].split('/')[-1] for d in ls('students')];return ('x' in S and 'r-old1' not in S) or S
     step('old student enters at once by number',lambda:(lambda r:r is True or (_ for _ in()).throw(Exception(r)))(direct()))
     step('and can write',lambda:(send(X,'أنا المحجوب'),until(B,'أنا المحجوب'))[1])
