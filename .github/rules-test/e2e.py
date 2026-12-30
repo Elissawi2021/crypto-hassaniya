@@ -139,7 +139,7 @@ def main(p):
         for i in range(40):Z.locator('.opt').nth(i%4).click();Z.click('#confirm')
         for v in('2021','3','التعلم','الشبكة نفسها','لأن القواعد ثابتة'):Z.wait_for_selector('#open-ans:visible');Z.fill('#open-ans',v);Z.click('#confirm')
         Z.wait_for_function("document.querySelector('#join-h').textContent.includes('أُضيف اسمك')",timeout=15000);Z.wait_for_timeout(1500);Z.screenshot(path=OUT+'/14result.png',full_page=True)
-        Z.goto(U+'chat.html');Z.wait_for_function("document.querySelector('#gate').textContent.includes('تنتظر قبول المؤسس')",timeout=20000);Z.screenshot(path=OUT+'/15wait.png')
+        Z.goto(U+'chat.html');Z.wait_for_function("document.querySelector('#gate').textContent.includes('تنتظر قبول المؤسس')",timeout=20000);Z.screenshot(path=OUT+'/15wait.png');assert 'زينب' in urllib.request.unquote(Z.get_attribute('#gate a[href*="wa.me"]','href'));Z.goto(U+'members.html');Z.wait_for_selector('.lvb',timeout=20000);assert Z.locator('.lvb').count()==5 and Z.is_visible('#tellf');Z.screenshot(path=OUT+'/28levels.png',full_page=True);Z.goto(U+'chat.html')
         O.goto(U+'members.html');O.wait_for_selector('[data-ok]',timeout=20000);O.click('#reqs .req summary');O.screenshot(path=OUT+'/16accept.png',full_page=True)
         if 'زينب' not in O.inner_text('#reqs') or 'التعلم' not in O.inner_text('#reqs'):return O.inner_text('#reqs')
         O.click('[data-ok]');O.wait_for_timeout(2000);Z.reload();Z.wait_for_selector('#room:visible',timeout=20000)
@@ -173,6 +173,22 @@ def main(p):
         N.goto('about:blank');N.goto(U+'#exchanges');N.wait_for_selector('#l-ex .mark img.ok[src^=data]',timeout=9000)
         O.locator('[data-k=exchanges] .it>summary').first.click();O.click('[data-k=exchanges] [data-lx]');O.click('#save');O.wait_for_timeout(1500);N.reload();N.wait_for_function("(document.querySelector('#l-ex .mark img')?.src||'').includes('domain=example.com')||!document.querySelector('#l-ex .mark img')",timeout=9000);return True
     step('logos',logos)
+    def bak():
+        O.goto(U+'members.html');O.wait_for_selector('#bknote [data-go]',timeout=20000);O.click('#bknote [data-go]')
+        with O.expect_download() as d:O.click('[data-bk]')
+        assert re.match(r'crypto-hassaniya-\d{4}-\d\d-\d\d-\d{4}\.json$',d.value.suggested_filename),d.value.suggested_filename
+        d.value.save_as('/tmp/bk.json');J=json.load(open('/tmp/bk.json'));O.wait_for_function("!document.querySelector('#bknote [data-go]')",timeout=9000)
+        O.set_input_files('[data-bf]','/tmp/bk.json');O.wait_for_function("document.querySelector('[data-bp]').textContent.includes('لا ينقص شيء')",timeout=9000)
+        n0=len(ls('students'));c0=json.dumps([d for d in ls('contacts') if d['name'].endswith('/z')][0]['fields'],sort_keys=True)
+        for c in('students','members','contacts','attempts'):rq('DELETE',D+'/'+c+'/z')
+        rq('DELETE',D+'/lookup/'+H('33445566'));rq('DELETE',D+'/site/lesson-k1');put('students/b',{'n':'بلال تغير','s':1,'c':8,'r':108,'at':ts(0)})
+        O.set_input_files('[data-bf]',[]);O.set_input_files('[data-bf]','/tmp/bk.json');O.wait_for_selector('[data-rs]',timeout=9000);O.screenshot(path=OUT+'/29restore.png',full_page=True);x=O.inner_text('[data-bp]')
+        assert 'زينب' in x and 'درس: ما هي' in x and 'بلال تغير' in x and 'فاطمة' not in x and O.locator('[data-r=u]').count()==1,x
+        O.click('[data-rs]');O.click('[data-rs]');O.wait_for_function("document.querySelector('[data-bp]').textContent.includes('تم الاسترجاع')",timeout=15000);assert 'لم ترجع' not in O.inner_text('[data-bp]')
+        S=[d['name'].split('/')[-1] for d in ls('students')];assert 'z' in S and len(S)==n0;assert json.dumps([d for d in ls('contacts') if d['name'].endswith('/z')][0]['fields'],sort_keys=True)==c0
+        z=[d for d in ls('members') if d['name'].endswith('/z')][0]['fields'];assert 'timestampValue' in z['at'] and any(d['name'].endswith('/lesson-k1') for d in ls('site')) and any(d['name'].endswith(H('33445566')) for d in ls('lookup'))
+        assert any('تغير' in json.dumps(d,ensure_ascii=False) for d in ls('students'));assert rq('GET',D+'/private/backup',None,{})[0]==403;return True
+    step('backup and restore',bak)
     def soc():
         N.goto('about:blank');put('site/content',{'json':json.dumps({'v':2,'social':[{'ar':'تيليغرام','en':'Telegram','handle':'كريبتو حسانية','url':'https://t.me/x'},{'ar':'واتساب','en':'WhatsApp','handle':'Crypto_El Hassaniya','url':'https://chat.whatsapp.com/x'}]}),'at':ts(0)});N.goto(U+'#social');N.wait_for_function("document.querySelectorAll('#l-soc>*').length===2",timeout=9000);N.wait_for_timeout(1500);N.screenshot(path=OUT+'/27soc.png');return N.evaluate("document.documentElement.scrollWidth")==390
     step('social logos',soc)

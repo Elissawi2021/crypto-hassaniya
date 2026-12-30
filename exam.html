@@ -234,6 +234,7 @@ td .stars{font-size:15px;margin-left:6px;vertical-align:-1px}
       <div class="score"><b id="res-20">0</b><span class="muted">/ 20</span></div>
       <div id="res-stars"></div>
       <p id="res-line"></p>
+      <p class="muted" id="res-why"></p>
     </div>
     <div class="panel" id="join-panel">
       <h2 id="join-h">جارٍ حفظ نتيجتك…</h2>
@@ -243,6 +244,7 @@ td .stars{font-size:15px;margin-left:6px;vertical-align:-1px}
     <div class="panel" id="advice-panel" hidden>
       <h2>خطوتك التالية</h2>
       <p id="advice"></p>
+      <a class="btn" href="lessons.html">افتح الدروس</a>
     </div>
     <div class="panel" id="cert-panel" hidden>
       <h2>شهادتك</h2>
@@ -580,6 +582,8 @@ function renderResult(name, r, status, reason, code, wa){
   const se=starsEl(r.level); se.classList.add("big"); $("res-stars").innerHTML=""; $("res-stars").appendChild(se);
   if(status!=="cheat"){ showCert(name, r, code, $("cert-img")).then(()=>{ $("cert-panel").hidden=false; }); }
   $("res-line").textContent = (r.level ? "مستواك: المستوى "+r.level+" · "+LEVEL_NAMES[r.level-1] : "مستواك: في بداية الطريق 🌱")+" — "+r.correct+" إجابة صحيحة من "+TOTAL;
+  const fl=r.per.findIndex(n=>n<PASS), nd=fl<0?0:PASS-r.per[fl];
+  $("res-why").textContent = status==="cheat"?"":fl<0?"اجتزت المستويات الخمسة كلها.":"النجوم تُحسب بالترتيب، ولكل مستوى 6 إجابات صحيحة على الأقل. توقفت نجومك عند المستوى "+(fl+1)+"، وينقصك فيه "+(nd===1?"إجابة واحدة":nd===2?"إجابتان":nd+" إجابات")+".";
   const tb=$("res-table"); tb.innerHTML="";
   r.per.forEach((n,L)=>{
     const tr=document.createElement("tr");
@@ -714,7 +718,7 @@ applyWindow();
 })();
 </script>
 <script src="firebase.js"></script>
-<script src="tel.js?v=3"></script><script src="agree.js?v=1"></script>
+<script src="tel.js?v=4"></script><script src="agree.js?v=1"></script>
 <script type="module">
 const $=i=>document.getElementById(i),F=window.FB||{},msg=x=>$('gate-msg').textContent=x;
 if(!F.projectId||!F.apiKey)msg('الامتحان على الموقع يُفتح قريباً.');

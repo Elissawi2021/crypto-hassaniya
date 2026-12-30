@@ -80,7 +80,7 @@ service cloud.firestore {
     // محاولة واحدة لكل حساب
     match /attempts/{uid} {
       allow read: if founder() || self(uid);
-      allow create: if self(uid) && request.resource.data.keys().hasOnly(['n', 'at'])
+      allow create: if founder() || self(uid) && request.resource.data.keys().hasOnly(['n', 'at'])
         && plainName(request.resource.data.n) && request.resource.data.at == request.time;
       allow delete: if founder();
     }
@@ -93,7 +93,7 @@ service cloud.firestore {
           && a.get('t2', '') is string && a.get('t2', '').size() <= 400;
       }
       allow read, delete: if founder() || self(uid);
-      allow create: if self(uid)
+      allow create: if founder() || self(uid)
         && request.resource.data.keys().hasOnly(['phone', 'email', 'ans', 'code', 'at'])
         && request.resource.data.phone is string && request.resource.data.phone.matches('^[0-9]{8,16}$')
         && request.resource.data.email == request.auth.token.email

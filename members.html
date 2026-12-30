@@ -24,6 +24,7 @@ input,textarea,select{display:block;width:100%;min-height:46px;margin-top:3px;pa
 textarea{min-height:110px;resize:vertical}
 .box{background:var(--card);border-radius:20px;padding:22px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lvb{display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr) 44px;gap:12px;align-items:center;margin-bottom:8px}.lvb i{height:12px;border-radius:6px;background:linear-gradient(var(--c,#d3a5a0),var(--c,#d3a5a0)) no-repeat var(--bg);background-size:var(--w) 100%}.lvb i[data-ok]{--c:#a5e3b5}[dir=rtl] .lvb i{background-position:right}.lvb bdi{white-space:nowrap}
 .stars{font-size:28px;line-height:1.4}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}.tabs button{flex:none;min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:var(--card)}.tabs button[aria-selected=true]{background:var(--accent);color:var(--dark);font-weight:600}
 .req{background:var(--card);border-radius:16px;padding:18px;margin-bottom:12px}.g2{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px}
@@ -62,8 +63,8 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <section id="v-boss" hidden>
 <h1>لوحة المؤسس</h1>
 <a class="btn" href="lesson-edit.html" style="margin-top:8px">أضف الدروس وعدّلها</a>
-<div class="tabs" role="tablist"><button role="tab" data-tab="req" aria-selected="true">الطلبات</button><button role="tab" data-tab="stu" aria-selected="false">الطلاب</button><button role="tab" data-tab="con" aria-selected="false">محتوى الموقع</button><button role="tab" data-tab="men" aria-selected="false">القائمة</button><button role="tab" data-tab="pro" aria-selected="false">إعلانات تجارية</button><button role="tab" data-tab="ads" aria-selected="false">إعلانات USDT</button><button role="tab" data-tab="tlk" aria-selected="false">الدردشة</button></div>
-<div id="newrules"></div>
+<div class="tabs" role="tablist"><button role="tab" data-tab="req" aria-selected="true">الطلبات</button><button role="tab" data-tab="stu" aria-selected="false">الطلاب</button><button role="tab" data-tab="con" aria-selected="false">محتوى الموقع</button><button role="tab" data-tab="men" aria-selected="false">القائمة</button><button role="tab" data-tab="pro" aria-selected="false">إعلانات تجارية</button><button role="tab" data-tab="ads" aria-selected="false">إعلانات USDT</button><button role="tab" data-tab="bak" aria-selected="false">نسخة احتياطية</button><button role="tab" data-tab="tlk" aria-selected="false">الدردشة</button></div>
+<div id="newrules"></div><div id="bknote"></div>
 <div id="t-req"><p class="soft">من يكمل الامتحان يُضاف إلى الترتيب، ويظهر هنا حتى تقبله في الدردشة. وهنا أيضاً من أُلغي امتحانه بسبب مغادرة الصفحة.</p><div id="reqs"></div></div>
 <div id="t-stu" hidden>
 <div id="look"></div>
@@ -76,6 +77,7 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <div id="t-tlk" hidden></div>
 <div id="t-ads" hidden></div>
 <div id="t-pro" hidden></div>
+<div id="t-bak" hidden></div>
 </section>
 </main>
 <div id="bar" hidden><span></span><button class="btn line" id="undo" type="button">تراجع</button><button class="btn" id="save" type="button">حفظ ونشر</button></div>
@@ -83,8 +85,9 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <script src="data.js?v=2"></script>
 <script src="menu.js?v=4"></script>
 <script src="firebase.js"></script>
-<script src="tel.js?v=3"></script>
+<script src="tel.js?v=4"></script>
 <script src="agree.js?v=1"></script>
+<script src="backup.js?v=1"></script>
 <script type="module">
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
@@ -131,14 +134,16 @@ U.onAuthStateChanged(auth,async u=>{
 
 /* ---------- العضو ---------- */
 const CODE=/KH[34]-(\d{1,2})-(\d{5})-([0-5])-(OK|X)-[0-9A-Z]{6}/;
-const parse=x=>{const m=String(x).toUpperCase().match(CODE);return m&&{code:m[0],correct:+m[1],stars:+m[3],cut:m[4]==='X',sound:[...m[2]].reduce((a,b)=>a+ +b,0)===+m[1]}};
+const parse=x=>{const m=String(x).toUpperCase().match(CODE);return m&&{code:m[0],correct:+m[1],per:[...m[2]].map(Number),stars:+m[3],cut:m[4]==='X',sound:[...m[2]].reduce((a,b)=>a+ +b,0)===+m[1]}};
 const order=b=>[...b].sort((x,y)=>y.s-x.s||y.c-x.c||x.n.localeCompare(y.n,'ar'));
 async function openMe(){
   const[d,g]=await Promise.all([S.getDoc(ref('members',me.uid)),S.getDoc(ref('students',me.uid))]),r=d.exists()?d.data():null,mine=g.exists()?g.data():null;
   $('me-h').textContent=t('أهلاً ','Hello ')+(mine?.n||r?.name||me.displayName||'');
   let h='';
   if(mine){const col=S.collection(db,'students'),[k,o]=(await Promise.all([S.getCount(S.query(col,S.where('r','>',mine.r))),S.getCount(col)])).map((x,i)=>x.data().count+(i?0:1));h=`<p class="stars">${starTxt(mine.s)}</p><p>${level(mine.s)} · ${t('ترتيبك','Your rank')} ${k} ${t('من','of')} ${o}</p><a class="btn line" href="./#students">${t('شاهد الترتيب','See the ranking')}</a>`}
-  if(r?.status==='pending'||mine&&!r)h+=`<p>${mine?t('وصلت نتيجتك إلى المؤسس. تُفتح لك الدردشة حين يقبلها.','Your result reached the founder. The chat opens when he accepts it.'):t('طلبك وصل، وهو ينتظر موافقة المؤسس.','Your request has arrived and is waiting for the founder.')}</p>`;
+  const pr=parse(r?.code);if(mine&&pr&&!pr.cut&&pr.correct===mine.c){const LN=t(['مبتدئ','أساسي','متوسط','متقدم','خبير'],['Beginner','Basic','Intermediate','Advanced','Expert']),f=pr.per.findIndex(x=>x<6);
+    h+=`<h2>${t('نتيجتك في كل مستوى','Your result by level')}</h2>${pr.per.map((x,i)=>`<div class="lvb"><span>${i+1}. ${LN[i]}</span><i style="--w:${x/8*100}%" ${x>=6?'data-ok':''}></i><bdi>${x} / 8</bdi></div>`).join('')}<p style="margin-top:12px">${f<0?t('اجتزت المستويات الخمسة كلها.','You passed all five levels.'):t(`النجوم تُحسب بالترتيب، ولكل مستوى 6 إجابات صحيحة على الأقل. توقفت نجومك عند المستوى ${f+1}، وينقصك فيه ${pr.per[f]===5?'إجابة واحدة':pr.per[f]===4?'إجابتان':(6-pr.per[f])+' إجابات'}.`,`Stars count in order, and each level needs at least 6 correct answers. Yours stopped at level ${f+1}, where you need ${6-pr.per[f]} more.`)}</p>${f<0?'':`<a class="btn" href="lessons.html" style="margin-bottom:12px">${t('راجع الدروس','Review the lessons')}</a>`}`}
+  if(r?.status==='pending'||mine&&!r)h+=`<p>${mine?t('وصلت نتيجتك إلى المؤسس. تُفتح لك الدردشة حين يقبلها.','Your result reached the founder. The chat opens when he accepts it.'):t('طلبك وصل، وهو ينتظر موافقة المؤسس.','Your request has arrived and is waiting for the founder.')}</p><a class="btn line" id="tellf" target="_blank" rel="noopener" href="${TEL.tell(mine?.n||r?.name||'',mine?.c)}">${t('نبّه المؤسس على واتساب','Tell the founder on WhatsApp')}</a>`;
   if(mine&&['approved','linked'].includes(r?.status))h+=`<p style="margin-top:12px"><a class="btn" href="chat.html">${t('ادخل دردشة الطلاب','Enter the student chat')}</a></p>`;
   if(r?.status==='rejected'&&mine)h+=`<p>${t('لم يفتح لك المؤسس الدردشة. راسله على واتساب إن كان في الأمر خطأ.','The founder has not opened the chat for you. Message him on WhatsApp if this is a mistake.')}</p>`;
   if(r?.status==='rejected'&&!mine)h+=`<p>${t('لم يُقبل الطلب الأخير. تأكد من الرمز وأرسله من جديد.','The last request was not accepted. Check the code and send it again.')}</p>`;
@@ -184,7 +189,7 @@ async function openBoss(){
   for(const k in SCH)content[k]=Array.isArray(content[k])?content[k]:[];content.menu=MENU.fix(content.menu);
   saved={stu:clone(board),con:clone(content),res:clone(results)};await loadReqs();
   let back=false;try{const d=JSON.parse(ls('draft'));if(d?.con){window.addNew?.(d.con);d.con.menu=d.con.menu?MENU.fix(d.con.menu):clone(content.menu)}if(d?.con&&JSON.stringify(d.con)!==JSON.stringify(content)){for(const k in SCH)content[k]=Array.isArray(d.con[k])?d.con[k]:[];content.menu=d.con.menu;dirty.con=back=true}}catch{}
-  drawStu();drawCon(back?d0():undefined);drawMen();view('boss');bar();loadAds();loadPro();loadLook();loadTalk();checkRules();
+  drawStu();drawCon(back?d0():undefined);drawMen();view('boss');bar();loadAds();loadPro();BACKUP({S,db,el:$('t-bak'),note:$('bknote'),say,run:(b,f)=>dirtyAny()?say('احفظ تعديلاتك أو تراجع عنها أولاً.'):run(b,f),esc}).load();loadLook();loadTalk();checkRules();
   if(back){document.querySelector(d0()?'[data-tab=con]':'[data-tab=men]').click();say('استرجعنا ما كتبته من قبل. اضغط «حفظ ونشر» ليظهر في الموقع.',true)}
 }
 let links=[];
@@ -204,7 +209,7 @@ function drawReqs(){
   $('reqs').innerHTML=reqs.map((r,i)=>{
     if(r.tel){const o=board.find(x=>x.i===r.old),ok=o&&r.old.startsWith('r-');return`<div class="req"><b>طلب ربط برقم الواتساب</b><p style="margin:4px 0 12px">${ok?`الرقم مسجل باسم «${esc(o.n)}» ${o.s?'⭐'.repeat(o.s):'🌱'}. لكن بريد الطلب ليس البريد الذي في الامتحان. راسله لتتأكد أنه هو، ثم اقبل.`:'هذا الرقم ليس لطالب ينتظر الربط. ارفض الطلب أو راسل صاحبه.'}<br>${r.email?`بريد الطلب: <bdi>${esc(r.email)}</bdi><br>`:''}<a href="https://wa.me/${r.tel.length===8?'222':''}${esc(r.tel)}?text=${encodeURIComponent('السلام عليكم، وصلني طلب ربط نتيجتك بحسابك في موقع كريبتو حسانية. هل أنت من أرسله؟')}" target="_blank" rel="noopener">راسله على واتساب: <bdi>${esc(r.tel)}</bdi></a></p><div class="row">${ok?`<button class="btn" data-ok="${i}">اقبل</button>`:''}<button class="btn line" data-no="${i}">ارفض</button></div></div>`}
     const mineS=board.find(x=>x.i===r.id);
-    if(mineS){const p=parse(r.code),odd=p&&(p.stars!==mineS.s||p.correct!==mineS.c);return`<div class="req"><b><bdi>${esc(mineS.n)}</bdi></b> ${mineS.s?'⭐'.repeat(mineS.s):'🌱'}<p style="margin:4px 0 8px">أكمل الامتحان: ${mineS.c} إجابة صحيحة من 40. إن قبلته فُتحت له الدردشة.${odd?' <b>انتبه: الرمز لا يوافق نجومه.</b>':''}</p>${conBox(r.con)}<div class="row"><button class="btn" data-ok="${i}">اقبل في الدردشة</button><button class="btn line" data-no="${i}">ارفض</button></div></div>`}
+    if(mineS){const p=parse(r.code),odd=p&&(p.stars!==mineS.s||p.correct!==mineS.c);return`<div class="req"><b><bdi>${esc(mineS.n)}</bdi></b> ${mineS.s?'⭐'.repeat(mineS.s):'🌱'}<p style="margin:4px 0 8px">أكمل الامتحان: ${mineS.c} إجابة صحيحة من 40. إن قبلته فُتحت له الدردشة.${p?`<br><span class="soft">الصحيح في كل مستوى من 8: <bdi>${p.per.join(' · ')}</bdi></span>`:''}${odd?' <b>انتبه: الرمز لا يوافق نجومه.</b>':''}</p>${conBox(r.con)}<div class="row"><button class="btn" data-ok="${i}">اقبل في الدردشة</button><button class="btn line" data-no="${i}">ارفض</button></div></div>`}
     const p=parse(r.code),k=p&&results[p.code],used=k&&k.i!==r.id&&!k.i.startsWith('r-')&&board.find(x=>x.i===k.i);
     const note=!p?'الرمز غير صالح.':p.cut&&!k?'':used?`انتبه: هذا الرمز استعمله «${esc(used.n)}» من قبل.`:k?`الرمز موجود في سجلك باسم «${esc(k.n)}».`:!p.sound?'أرقام الرمز غير متناسقة، لا تقبله قبل التحقق.':'الرمز ليس في السجل الذي رفعته. تحقق منه في لوحة المدرب بصفحة الامتحان.';
     return`<div class="req"><div class="g2"><label>الاسم<input id="rn${i}" maxlength="40" value="${esc(r.name)}"></label><label>النجوم<select id="rs${i}">${opts(p?p.stars:0)}</select></label></div><p class="ltr soft">${esc(r.code)}</p><p>${note}${p?.cut?' الامتحان أُلغي بسبب مغادرة الصفحة.':''}</p>${conBox(r.con)}<div class="row"><button class="btn" data-ok="${i}">اقبل</button><button class="btn line" data-no="${i}">ارفض</button></div></div>`}).join('')||'<p class="box">لا توجد طلبات جديدة.</p>';

@@ -1,6 +1,8 @@
 /* رقم الواتساب يتحول إلى بصمة قبل أن يخرج من الجهاز، فلا يُخزَّن الرقم نفسه في سجل البحث */
 window.TEL={
   num(x){let d=String(x??'').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/\D/g,'').replace(/^00/,'');if(d.length===11&&d.startsWith('222'))d=d.slice(3);return d.length>=8&&d.length<=15?d:''},
+  /* رسالة واتساب جاهزة إلى المؤسس */
+  tell(n,c){return'https://wa.me/22248886188?text='+encodeURIComponent('السلام عليكم، '+(c==null?'أرسلت طلباً':'أكملت الامتحان')+' في موقع كريبتو حسانية'+(n?' باسم: '+n:'')+(c==null?'':' ('+c+' من 40)')+'. أرجو قبولي في الدردشة.')},
   async key(x){const d=this.num(x);if(!d)return'';return this.print(d)},
   /* بصمة البريد. نقاط Gmail لا تفرّق، وgmail.con خطأ كتابة شائع */
   async mail(x){let e=String(x??'').trim().toLowerCase().replace(/@gmail\.(con|cm|co|om)$/,'@gmail.com');if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e))return'';if(e.endsWith('@gmail.com'))e=e.split('@')[0].replace(/\./g,'')+'@gmail.com';return this.print(e)},

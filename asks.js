@@ -1,5 +1,5 @@
 /* أسئلة كل درس: يقرؤها كل زائر عند فتحها فقط، ويكتب فيها الطلاب */
-import * as C from './club.js?v=3';
+import * as C from './club.js?v=4';
 const{t,esc}=C,F=window.FB||{},$=i=>document.getElementById(i);
 let L='',list=null,opened=false,me=null,ready=null,to='',txt={},note='',busy=false;
 const f=o=>new Intl.RelativeTimeFormat(t('ar-u-nu-latn','en'),{numeric:'auto'}).format(...o),ago=ms=>{const m=Math.max(1,Math.round((Date.now()-ms)/6e4));return m<60?f([-m,'minute']):m<1440?f([-Math.round(m/60),'hour']):f([-Math.round(m/1440),'day'])};
