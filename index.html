@@ -19,7 +19,6 @@
 <style>
 :root{--sky:#4b2d52;--bg:#2e1a34;--card:#40274a;--ink:#f9f0f3;--soft:#d3bdd1;--sand:#f3dcc8;--accent:#f4b98e;--dark:#2e1a34}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
 body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.7 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
 .band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
 h1,h2,h3,p{margin:0}h2{font-size:clamp(28px,5vw,40px);line-height:1.25;font-weight:600}h3{font-size:18px;font-weight:600}
@@ -30,7 +29,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
 .btn.line{background:none;border:1.5px solid currentColor;color:var(--ink)}
 .soon{display:inline-flex;align-items:center;min-height:46px;color:var(--soft);font-size:15px}
 bdi,.num{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -44,29 +43,56 @@ bdi,.num{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .up{color:#a5e3b5}.dn{color:#ffb0a6}
 #tkp{flex:none;width:48px;height:100%;border:0;background:var(--sky);display:grid;place-items:center}#tkp svg{width:18px;fill:currentColor}
 #tkm{padding:0 14px;font-size:14px;color:var(--soft);line-height:47px;white-space:nowrap}
-html{scroll-padding-top:56px}
 @keyframes tk{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){#tkw{overflow-x:auto}#tkp{display:none}}
 </style>
 <div id="tk"><button type="button" id="tkp"></button><div id="tkw"><div id="tkt"></div><div id="tkm" lang="ar" dir="rtl"></div></div></div>
 
 <style>
-header{background:var(--sky);text-align:center;overflow:hidden}
-nav{display:flex;align-items:center;gap:8px;padding:12px max(5vw,16px)}
-nav div{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
-nav a{flex:none;padding:10px;text-decoration:none;font-size:15px}
-#lang{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:12px;background:none}
+header{display:flex;align-items:center;gap:8px;height:60px;padding:0 16px;background:var(--sky)}
+header>a:first-child{font:700 26px/1.4 "Aref Ruqaa",serif;text-decoration:none;margin-inline-end:auto;white-space:nowrap}
+html[lang=en] header>a:first-child{font:600 19px/1.4 "Readex Pro",sans-serif}
+#acc{padding:10px 8px;text-decoration:none;font-size:15px;white-space:nowrap}
+#lang{flex:none;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:12px;background:none;font-size:15px}
+/* القائمة الجانبية: يمين في العربية ويسار في الإنجليزية، لأن الشبكة تتبع اتجاه الصفحة */
+#app{display:grid;grid-template-columns:232px minmax(0,1fr);align-items:stretch}
+#side{background:var(--dark);border-inline-end:1px solid #6d4b73}
+#side nav{position:sticky;top:48px;max-height:calc(100dvh - 48px);overflow-y:auto;padding:14px 12px;display:grid;gap:4px;scrollbar-width:thin}
+#side a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;text-decoration:none;font-size:16px;line-height:1.35}
+#side a:hover{background:var(--card)}#side a[aria-current]{background:var(--accent);color:var(--dark);font-weight:600}
+main>section{display:none;min-height:calc(100dvh - 108px)}main>section.on{display:block}
+#home{background:var(--sky);text-align:center;overflow:hidden}#home.on{display:flex;flex-direction:column}#home svg{flex:1 0 auto}
+@media (max-width:760px){
+#app{grid-template-columns:94px minmax(0,1fr)}#side nav{padding:8px 5px}#side a{padding:6px 8px;font-size:14px;min-height:46px}
+main .band{padding:22px 14px 40px}main h2{font-size:25px}main .lead{font-size:15px;margin-bottom:18px}main h1{font-size:44px}html[lang=en] main h1{font-size:36px}
+main .item{padding:14px;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}main .mark{width:44px;height:44px}main .out{padding:18px 16px}main .px{grid-template-columns:1fr}
+}
 .hero{padding:clamp(24px,4vw,48px) 16px 0}
 h1{font:700 clamp(46px,11vw,92px)/1.25 "Aref Ruqaa","Readex Pro",serif}
 html[lang=en] h1{font:600 clamp(38px,8vw,72px)/1.15 "Readex Pro",sans-serif}
 .hero p{font-size:clamp(17px,2.6vw,21px);margin:8px 0 22px}
 .hero .go{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-header svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4px}
+#home svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4px}
 </style>
-<header>
-<nav><div>
-<a href="#prices" data-en="Prices">الأسعار</a><a href="#find" data-en="Search a coin">ابحث عن عملة</a><a href="#learn" data-en="Learn">تعلّم</a><a href="#students" id="nst" hidden data-en="Students">الطلاب</a><a href="#exchanges" data-en="Exchanges">المنصات</a><a href="#cards" data-en="Cards">البطاقات</a><a href="#tools" data-en="Useful sites">مواقع مفيدة</a><a href="#calc" data-en="Calculator">الحاسبة</a><a href="#dca" data-en="Average price">متوسط الشراء</a><a href="#social" data-en="Accounts">حساباتي</a><a href="#support" data-en="Support">ادعمني</a>
-</div><a href="members.html" id="acc" hidden data-en="Sign in">دخول</a><button id="lang" type="button" lang="en">English</button></nav>
+<header><a href="#home" data-en="Crypto Hassaniya">كريبتو حسانية</a><a href="members.html" id="acc" hidden data-en="Sign in">دخول</a><button id="lang" type="button" lang="en">English</button></header>
+<div id="app">
+<div id="side"><nav id="nav">
+<a href="#home" data-en="Home">الرئيسية</a>
+<a href="#prices" data-en="Prices">الأسعار</a>
+<a href="#find" data-en="Search a coin">ابحث عن عملة</a>
+<a href="#learn" data-en="Learn">تعلّم</a>
+<a href="lessons.html" data-en="Lessons">الدروس</a>
+<a href="#students" id="nst" hidden data-en="Students">الطلاب</a>
+<a href="#exchanges" data-en="Exchanges">المنصات</a>
+<a href="#cards" data-en="Cards">البطاقات</a>
+<a href="#tools" data-en="Useful sites">مواقع مفيدة</a>
+<a href="#calc" data-en="Calculator">الحاسبة</a>
+<a href="#dca" data-en="Average price">متوسط الشراء</a>
+<a href="#social" data-en="Accounts">حساباتي</a>
+<a href="#support" data-en="Support">ادعمني</a>
+</nav></div>
+<main id="main">
+<section id="home">
 <div class="hero">
 <h1 data-en="Crypto Hassaniya">كريبتو حسانية</h1>
 <p data-en="The easiest way to learn about digital currencies">أسهل الطرق لتعلم العملات الرقمية</p>
@@ -87,7 +113,7 @@ header svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4p
 <g fill="#2e1a34"><path d="M750 238c-34-40-78-38-104-2 38-14 70-12 104 2z"/><path d="M750 238c-50-16-88 12-94 58 28-34 56-50 94-58z"/><path d="M750 238c-12-46-48-66-84-52 38 8 62 24 84 52z"/><path d="M750 238c34-44 78-40 104-2-38-14-70-14-104 2z"/><path d="M750 238c50-14 86 14 90 60-26-34-52-52-90-60z"/><path d="M750 238c10-48 44-68 80-54-36 8-60 26-80 54z"/></g></g>
 <path fill="#2e1a34" d="M0 450c220-40 420-10 620-14s380-40 580 4v40H0z"/>
 </svg>
-</header>
+</section>
 
 <style>
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
@@ -96,10 +122,8 @@ header svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4p
 .item p{font-size:15px;color:var(--soft)}
 .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.act>*{flex:1 1 auto}.act bdi{white-space:nowrap}
 #cards{background:var(--sky)}#cards .item{background:var(--bg)}
-.gap{margin-top:44px}
 </style>
 <style>
-#prices{padding-bottom:0}
 #l-lsn a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;min-height:56px;padding:6px 0;border-top:1px solid #6d4b73;text-decoration:none;font-weight:500}#l-lsn b{font-size:22px;color:var(--accent);text-align:center}
 .px{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .px button{display:block;text-align:start;padding:14px 16px;border:0;border-radius:18px;background:var(--card)}
@@ -114,7 +138,6 @@ header svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4p
 <p id="pxs" role="status"></p>
 </div></section>
 <style>
-#find{padding-bottom:0}
 .sb{position:relative;max-width:620px}
 #q{width:100%;min-height:56px;padding:8px 18px;border:2px solid var(--accent);border-radius:14px;background:var(--card);font-size:18px}#q::placeholder{color:var(--soft);opacity:1}
 #hits{display:grid;gap:2px;margin-top:8px;border-radius:14px;overflow:hidden;background:var(--sky)}
@@ -149,7 +172,7 @@ header svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4p
 </div></section>
 <style>
 [hidden]{display:none!important}
-#students{padding-top:0}#sb{background:var(--sand);color:var(--dark);border-radius:22px;padding:clamp(16px,3vw,30px)}
+#sb{background:var(--sand);color:var(--dark);border-radius:22px;padding:clamp(16px,3vw,30px)}
 .rk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:52px;padding:6px 8px;border-top:1px solid #d9b9a3}.rk:first-child{border:0}
 .rk b{font-size:20px;font-weight:600}.rk span:nth-child(2){overflow-wrap:anywhere;font-weight:500}.rk i{font-style:normal;letter-spacing:1px;white-space:nowrap}
 .rk.me{background:var(--accent);border-radius:12px}
@@ -162,7 +185,7 @@ header svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4p
 <div id="sb"><input id="sq" type="search"><div id="l-st"></div><button type="button" class="btn line" id="sall"></button></div>
 <p style="margin-top:16px"><a class="btn" href="exam.html" data-en="Take the test">ادخل الامتحان</a></p>
 </div></section>
-<section class="band" id="exchanges" style="padding-top:0"><div class="in">
+<section class="band" id="exchanges"><div class="in">
 <p id="bad" hidden style="padding:14px 18px;margin-bottom:24px;border-radius:12px;background:var(--accent);color:var(--dark);font-weight:600">يوجد خطأ في ملف data.js: راجع علامات &quot; والفواصل في آخر تعديل.</p>
 <h2 data-en="Centralized exchanges">المنصات المركزية</h2>
 <p class="lead" data-en="Open your account through my link. It is a referral link: I may earn a commission from the platform when you use it.">افتح حسابك من خلال رابطي. هذه روابط إحالة، وقد أحصل على عمولة من المنصة عند التسجيل عبرها.</p>
@@ -173,7 +196,9 @@ header svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4p
 <h2 data-en="Crypto top-up cards">بطاقات الشحن</h2>
 <p class="lead" data-en="Top up with crypto and pay in shops and online. Check that the card is available in your country before you deposit.">اشحنها بالعملات الرقمية وادفع بها في المتاجر وعلى الإنترنت. تأكد أن البطاقة متاحة في بلدك قبل أن تودع فيها.</p>
 <div class="list" id="l-cards"></div>
-<h2 class="gap" id="tools" data-en="Useful sites">مواقع مفيدة</h2>
+</div></section>
+<section class="band" id="tools"><div class="in">
+<h2 data-en="Useful sites">مواقع مفيدة</h2>
 <p class="lead" data-en="Sites that help you follow the market.">مواقع تساعدك على متابعة السوق.</p>
 <div class="list" id="l-tools"></div>
 </div></section>
@@ -268,6 +293,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--soft);font-
 <p class="lead" data-en="If the content helped you, you can send a gift to one of these wallets. Send only on the network written next to the address; a transfer on another network may be lost.">إذا أفادك المحتوى يمكنك إرسال هدية إلى إحدى هذه المحافظ. أرسل فقط على الشبكة المكتوبة بجانب العنوان، فالتحويل على شبكة أخرى قد يضيع.</p>
 <div class="wal" id="l-wal"></div>
 </div></section>
+</main></div>
 <footer><p data-en="Prepared and presented by Didi Issawi. Educational content, not financial advice.">إعداد وتقديم: ديدي العيساوي. محتوى تعليمي وليس نصيحة مالية.</p></footer>
 
 <script src="data.js"></script>
@@ -279,6 +305,17 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 let L=store('lang')==='en'?'en':'ar';
 const t=(a,e)=>L==='ar'?a:e;
+/* كل عنوان في القائمة يعرض قسمه وحده في الوسط */
+const secs=[...document.querySelectorAll('#main>section')];
+function open(){
+  const h=location.hash.slice(1),id=secs.some(x=>x.id===h)?h:'home';
+  for(const x of secs)x.classList.toggle('on',x.id===id);
+  for(const a of $('nav').children){const on=a.getAttribute('href')==='#'+id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+    if(on){const n=$('nav');if(a.offsetTop<n.scrollTop||a.offsetTop+a.offsetHeight>n.scrollTop+n.clientHeight)n.scrollTop=a.offsetTop-60}}
+  scrollTo(0,0);
+}
+const view=id=>{if(location.hash==='#'+id)scrollTo(0,0);else location.hash=id};
+addEventListener('hashchange',open);open();
 const fixed=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.textContent,e.dataset.en]);
 $('rays').innerHTML=Array.from({length:16},(_,i)=>`<path d="M580 74v-24" transform="rotate(${i*22.5} 580 210)"/>`).join('');
 
@@ -335,7 +372,7 @@ $('f').addEventListener('submit',e=>e.preventDefault());
 $('f').addEventListener('input',()=>{calc();save()});
 $('mul').addEventListener('click',e=>{const b=e.target.closest('button'),E=num($('entry').value);if(b&&E>0){$('target').value=plain(E*b.dataset.m);calc();save();$(b.id).focus()}});
 try{JSON.parse(store('calc'))?.forEach((v,i)=>{if(ids[i]&&typeof v==='string')$(ids[i]).value=v})}catch{}
-const setEntry=p=>{const E=num($('entry').value),P=num($('target').value),m=E>0&&P>0?P/E:2;$('entry').value=plain(p);$('target').value=plain(p*m);calc();save();$('calc').scrollIntoView()};
+const setEntry=p=>{const E=num($('entry').value),P=num($('target').value),m=E>0&&P>0?P/E:2;$('entry').value=plain(p);$('target').value=plain(p*m);calc();save();view('calc')};
 
 let px={},pxState='load',pxAt='';
 function prices(){
@@ -344,7 +381,7 @@ function prices(){
 }
 const get=async u=>{const a=new AbortController(),k=setTimeout(()=>a.abort(),8000);try{const q=await fetch(u,{signal:a.signal});if(!q.ok)throw 0;return await q.json()}finally{clearTimeout(k)}};
 async function load(){
-  if(!DATA.coins.length){$('prices').hidden=true;return}
+  if(!DATA.coins.length){document.querySelector('#nav [href="#prices"]').hidden=true;return}
   const C=DATA.coins,n2={};
   try{for(const x of await get('https://data-api.binance.vision/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(C.map(c=>c.symbol+'USDT')))))n2[x.symbol.slice(0,-4)]=[+x.lastPrice,+x.priceChangePercent]}
   catch{try{const j=await get('https://api.coingecko.com/api/v3/simple/price?vs_currencies=usd&include_24hr_change=true&ids='+C.map(c=>encodeURIComponent(c.gecko)).join(','));for(const c of C)if(j[c.gecko])n2[c.symbol]=[+j[c.gecko].usd,+j[c.gecko].usd_24h_change||0]}catch{}}
@@ -394,7 +431,7 @@ async function loadTape(){
   tape();
 }
 $('tkp').addEventListener('click',()=>{stop=!stop;$('tkt').classList.toggle('stop',stop);tape()});
-$('tkt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){open1(b.dataset.id);$('find').scrollIntoView()}});
+$('tkt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){open1(b.dataset.id);view('find')}});
 
 const AR={'بيتكوين':'bitcoin','بتكوين':'bitcoin','ايثيريوم':'ethereum','اثيريوم':'ethereum','ايثريوم':'ethereum','سولانا':'solana','ريبل':'ripple','ترون':'tron','دوج':'dogecoin','دوجكوين':'dogecoin','كاردانو':'cardano','شيبا':'shiba inu','لايتكوين':'litecoin','تيثر':'tether','تشينلينك':'chainlink','افالانش':'avalanche','بولكادوت':'polkadot','تون':'toncoin','بيبي':'pepe','سوي':'sui','باي':'pi network'};
 const plainAr=x=>x.trim().toLowerCase().replace(/[أإآ]/g,'ا');
