@@ -29,7 +29,7 @@ async function load(x){
   try{localStorage.setItem('me',u)}catch{}
   const d=st.exists()?st.data():null;pace=null;
   const ms=mb.exists()?mb.data().status:'';
-  me={u,boss:bo,ok:bo||!!d&&['approved','linked'].includes(ms),stu:!!d,no:ms==='rejected',wait:ms==='pending',n:bo?'ديدي العيساوي':d?.n||'',s:bo?0:d?.s||0,mark:mk.exists()?mk.data().k:'',x};
+  me={u,boss:bo,ok:bo||!!d&&['approved','linked'].includes(ms),stu:!!d,no:ms==='rejected',wait:ms==='pending',n:bo?'ديدي العيساوي':d?.n||'',s:bo?0:d?.s||0,c:d?.c,mark:mk.exists()?mk.data().k:'',x};
   if(me.ok&&!bo){const p=await S.getDoc(ref('pace',u));pace=p.exists()?p.data():null}
 }
 export const link=n=>TEL.link(S,db,me.x,n);

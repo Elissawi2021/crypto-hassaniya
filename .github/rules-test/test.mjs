@@ -103,6 +103,7 @@ await each('ads: student ok, approve founder only',async()=>{await ok(setDoc(doc
 await each('students: stars locked',async()=>{await no(updateDoc(doc(A,'students/a'),{s:5}));await no(setDoc(doc(X,'students/x'),{n:'xx',s:5,c:40,r:540,at:now()}));await seed('attempts/x',{n:'xx',at:ago(1)});await ok(setDoc(doc(X,'students/x'),{n:'xx',s:5,c:40,r:540,at:now()}))});
 await each('claim by number',async()=>{await ok(setDoc(doc(X,'members/x'),{name:'xx',code:'TEL-22123456',status:'pending',at:now()}));await no(setDoc(doc(X,'members/x'),{name:'xx',code:'TEL-1',status:'approved',at:now()}))});
 await each('rules version readable',async()=>{await ok(getDoc(doc(boss,'rules/v8')));await no(setDoc(doc(A,'rules/v8'),{}))});
+await each('founder restores contacts and attempts',async()=>{await ok(setDoc(doc(boss,'contacts/zz'),{phone:'22123456',email:'q@x.com',ans:{},code:'c',at:ago(9)}));await ok(setDoc(doc(boss,'attempts/zz'),{n:'محمد',at:ago(9)}));await no(setDoc(doc(A,'attempts/zz2'),{n:'محمد',at:now()}));await no(setDoc(doc(A,'contacts/zz2'),{phone:'22123456',email:'q@x.com',ans:{},code:'c',at:now()}))});
 await each('private closed',async()=>{await no(getDoc(doc(A,'private/results')));await ok(getDoc(doc(boss,'private/results')));await no(getDoc(doc(A,'contacts/b')));await no(setDoc(doc(A,'site/content'),{json:'{}'}))});
 }catch(e){bad++;out.push('CRASH '+String(e.stack||e).slice(0,1500))}
 out.unshift(bad?`BAD ${bad}`:`ALL OK ${out.length}`);writeFileSync('rules.txt',out.join('\n'));console.log(out.join('\n'));await E?.cleanup();process.exit(bad?1:0);
