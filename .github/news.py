@@ -28,14 +28,17 @@ JUNK = re.compile(r"the year in|stories of|best .* of 20|top \d+|industry-first|
 OTHER = re.compile(r"\bAI\b|google|gemini|openai|anthropic|claude|microsoft|\bbank|جوجل|غوغل|الذكاء الاصطناعي|مايكروسوفت", re.I)
 CRYPTO = re.compile(r"crypto|bitcoin|\bBTC|ether|\bETH|solana|blockchain|token|coin|wallet|\bdefi|web3|\bxrp|ripple|aave|lido|\bnft|بيتكوين|إيثر|سولانا|مشفر|رموز|رمز|محفظ|بلوك|كوين", re.I)
 COURT = re.compile(r"\bjudge|\bcourt|lawsuit|قاض|محكمة", re.I)
+# «اختراق مستوى 50 ألف» صعود في السعر، وليس اختراقاً أمنياً
+BREAKOUT = re.compile(r"\w*(?:اختراق|خترق)\w*\s+(?:\w+\s+)?(?:ال)?(?:مستوى|مستويات|حاجز|سعر\w*|قمة|مقاومة|نطاق|صعودي\w*|هبوطي\w*|خط|عتبة|\$?\d)")
 TAG = re.compile(r"<[^>]+>")
 
 
 def cat(t):
     if JUNK.search(t) or (OTHER.search(t) and not CRYPTO.search(t)):
         return None
-    k = next((k for k, r in CATS if r.search(t)), None)
-    return None if k in ("launch", "tech", "partner") and (PRICE.search(t) or COURT.search(t)) else k
+    b = BREAKOUT.sub(" سعر ", t)
+    k = next((k for k, r in CATS if r.search(b)), None)
+    return None if k in ("launch", "tech", "partner") and (PRICE.search(b) or COURT.search(t)) else k
 
 
 def read(name, lang, url, hosts):

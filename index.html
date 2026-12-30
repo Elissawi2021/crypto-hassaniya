@@ -57,7 +57,10 @@ html[lang=en] header>a:first-child{font:600 19px/1.4 "Readex Pro",sans-serif}
 /* القائمة الجانبية: يمين في العربية ويسار في الإنجليزية، لأن الشبكة تتبع اتجاه الصفحة */
 #app{display:grid;grid-template-columns:264px minmax(0,1fr);align-items:stretch}
 #side{background:linear-gradient(90deg,#f9cfa6,#eea285);color:var(--dark);position:relative;z-index:2;box-shadow:0 0 22px #170b1b99}
-#side nav{position:sticky;top:48px;height:calc(100dvh - 156px);overflow-y:auto;padding:14px 0 22px;padding-inline-start:14px;scrollbar-width:none;mask:linear-gradient(#000 calc(100% - 26px),#0000)}#side nav::-webkit-scrollbar{display:none}
+#sw{position:sticky;top:48px;height:calc(100dvh - 156px)}#side nav{height:100%;overflow:hidden auto;overscroll-behavior:contain;padding:14px 0 22px;padding-inline-start:14px}
+#side nav::-webkit-scrollbar{width:12px}#side nav::-webkit-scrollbar-track{background:#ffffff66}#side nav::-webkit-scrollbar-thumb{background:var(--sky);border-radius:8px;border:2px solid #f9dcc4}
+@supports not selector(::-webkit-scrollbar){#side nav{scrollbar-color:var(--sky) #ffffff66}}
+#dn{position:absolute;bottom:8px;inset-inline:14px 18px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;background:var(--sky);color:#fff;font-size:16px;font-weight:600;box-shadow:0 -6px 18px #2e1a3459}#dn svg{width:20px;height:20px}#dn.up svg{transform:rotate(180deg)}#side nav:has(+#dn:not([hidden])){padding-bottom:70px}
 #side a{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 14px;margin-bottom:2px;text-decoration:none;font-size:19px;font-weight:500;line-height:1.3;border-start-start-radius:16px;border-end-start-radius:16px}
 #side svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #side a:hover{background:#ffffff59}#side a[aria-current]{background:var(--dark);color:#fbd9ba;font-weight:600}
@@ -65,7 +68,7 @@ html[lang=en] header>a:first-child{font:600 19px/1.4 "Readex Pro",sans-serif}
 main>section{scroll-margin-top:120px;display:none;min-height:calc(100dvh - 156px)}main>section.on{display:block}
 #home{background:var(--sky);text-align:center;overflow:hidden}#home.on{display:flex;flex-direction:column}#home svg{flex:1 0 auto}
 @media (max-width:760px){
-#app{grid-template-columns:124px minmax(0,1fr)}#side nav{padding:10px 0 22px;padding-inline-start:6px}#side a{padding:5px 8px;gap:8px;font-size:16.5px;min-height:48px;border-start-start-radius:14px;border-end-start-radius:14px}#side svg{width:20px;height:20px}html[lang=en] #side a{font-size:15px;padding-inline:7px 4px;gap:7px}
+#app{grid-template-columns:124px minmax(0,1fr)}#side nav{padding:10px 0 22px;padding-inline-start:6px}#side a{padding:5px 8px;gap:8px;font-size:16.5px;min-height:48px;border-start-start-radius:14px;border-end-start-radius:14px}#side svg{width:20px;height:20px}#dn{inset-inline:6px 16px;padding:4px;gap:5px;font-size:15px}html[lang=en] #side a{font-size:15px;padding-inline:7px 4px;gap:7px}
 main .band{padding:22px 12px 40px}main h2{font-size:25px}main .lead{font-size:15px;margin-bottom:18px}main h1{font-size:44px}html[lang=en] main h1{font-size:36px}
 main .item{padding:14px;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}main .mark{width:44px;height:44px}main .out{padding:18px 16px}main .px{grid-template-columns:1fr}
 }
@@ -78,8 +81,8 @@ html[lang=en] h1{font:600 clamp(38px,8vw,72px)/1.15 "Readex Pro",sans-serif}
 </style>
 <header><a href="#home" data-en="Crypto Hassaniya">كريبتو حسانية</a><a href="members.html" id="acc" hidden data-en="Sign in">دخول</a><button id="lang" type="button" lang="en">English</button></header>
 <div id="app">
-<div id="side"><nav id="nav">
-</nav></div>
+<div id="side"><div id="sw"><nav id="nav">
+</nav><button type="button" id="dn" hidden><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div></div>
 <main id="main">
 <section id="home">
 <div class="hero">
@@ -334,11 +337,16 @@ function open(keep){
     if(on&&!keep){const n=$('nav');if(a.offsetTop<n.scrollTop||a.offsetTop+a.offsetHeight>n.scrollTop+n.clientHeight)n.scrollTop=a.offsetTop-60}}
   if(id==='ads')loadAds();if(id==='students')lkOpen();if(!keep)scrollTo(0,0);
 }
+/* زر أسفل القائمة ينزل إلى باقي العناوين، ثم يعود إلى أولها */
+function more(){const a=$('nav'),b=$('dn');b.hidden=a.scrollHeight-(b.hidden?0:48)<=a.clientHeight+4;const up=a.scrollTop+a.clientHeight>=a.scrollHeight-60;b.classList.toggle('up',up);b.firstChild.textContent=up?t('الأول','Top'):t('المزيد','More')}
+$('dn').onclick=()=>{const a=$('nav');a.scrollTo({top:$('dn').classList.contains('up')?0:a.scrollTop+a.clientHeight-110,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('nav').addEventListener('scroll',more,{passive:true});new ResizeObserver(more).observe($('nav'));
 const view=id=>{if(location.hash==='#'+id)scrollTo(0,0);else location.hash=id};
 addEventListener('hashchange',()=>open());
 let navWas='';
 function navUI(){
   const h=shown().map(m=>`<a href="${['lessons','chat'].includes(m.k)?m.k+'.html':'#'+m.k}"${m.sep?' class="sep"':''}>${MENU.icon(m.k)}<span>${esc(MENU.label(m,L==='en'))}</span></a>`).join('');if(h!==navWas){$('nav').innerHTML=h;navWas=h}
+  more();
   for(const e of document.querySelectorAll('#main>section[id^="x-"]'))if(!menu.some(m=>m.k===e.id))e.remove();
   for(const m of menu)if(!MENU.def(m.k)){let e=$(m.k);if(!e){e=document.createElement('section');e.id=m.k;e.className='band';$('main').append(e)}
     const tx=L==='en'&&m.ear||m.ar,b=m.url&&/^https?:/i.test(m.url);
