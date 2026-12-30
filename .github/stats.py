@@ -1,4 +1,4 @@
-"""يقرأ عدد الزيارات من Cloudflare Web Analytics ويكتب stats.json. المفتاح (قراءة الإحصاءات فقط) في أسرار GitHub باسم CF_TOKEN ولا يُطبع أبداً."""
+"""يقرأ عدد الزيارات من Cloudflare Web Analytics ويكتب stats.json. المفتاح (قراءة الإحصاءات فقط) في أسرار GitHub باسم CF_TOKEN ولا يُطبع أبداً. يعمل كل ساعة مع الأخبار."""
 import datetime, json, os, sys, time, urllib.error, urllib.request
 
 API, HOST = "https://api.cloudflare.com/client/v4", "crypto.kiffaa.com"
