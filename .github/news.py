@@ -3,12 +3,12 @@ import sys, json, re, html, time, urllib.request, email.utils, datetime
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit, urlunsplit
 
-# (المصدر، لغته، الخلاصة، النطاق المسموح للروابط)
+# (المصدر، لغته، الخلاصة وبدائلها، النطاق المسموح للروابط)
 FEEDS = [
     ("Cointelegraph", "ar", "https://ar.cointelegraph.com/rss", ("cointelegraph.com.ar", "cointelegraph.com")),
     ("BeInCrypto", "ar", "https://ar.beincrypto.com/feed/", ("beincrypto.com",)),
     ("Cointelegraph", "en", "https://cointelegraph.com/rss", ("cointelegraph.com",)),
-    ("CoinDesk", "en", "https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml", ("coindesk.com",)),
+    ("CoinDesk", "en", "https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml https://feeds.feedburner.com/CoinDesk https://www.coindesk.com/arc/outboundfeeds/rss/", ("coindesk.com",)),
     ("The Block", "en", "https://www.theblock.co/rss.xml", ("theblock.co",)),
     ("Decrypt", "en", "https://decrypt.co/feed", ("decrypt.co",)),
     ("CryptoSlate", "en", "https://cryptoslate.com/feed/", ("cryptoslate.com",)),
@@ -16,19 +16,26 @@ FEEDS = [
 ]
 CATS = [
     ("hack", r"\bhack|exploit|breach|stolen|\bstole\b|steal|drain|\battack|phish|\bscam|rug pull|vulnerab|malware|launder|ransom|اختراق|اخترق|مخترق|استغلال|سرق|مسروق|ثغر|هجوم|هجمات|احتيال|تصيد|قراصنة|غسل"),
-    ("partner", r"partner|teams? up|collaborat|join(s|ed)? forces|\bintegrat|acqui(re|sition)|\bmerger?\b|\btaps\b|شراك|يتعاون|تتعاون|تعاون|استحواذ|تستحوذ|اندماج|تنضم إلى"),
+    ("partner", r"partner|teams? up|collaborat|join(s|ed)? forces|\bintegrat|acqui(re|sition)|\bmerger?\b|\btaps\b|شراك|يتعاون|تتعاون|تعاون|استحواذ|تستحوذ|اندماج|تنضم إلى|invests? in|funding round|\braises? \$|تستثمر في|جولة تمويل"),
     ("launch", r"\blaunch|\bdebut|unveil|roll(s|ed|ing)? out|introduc|\breleases?\b|goes? live|إطلاق|تطلق|أطلق|يطلق|تدشين|تكشف عن|يكشف عن|تطرح"),
-    ("tech", r"upgrade|hard fork|soft fork|mainnet|testnet|developers?\b|\bpatch|zero-knowledge|\bzk|rollup|layer.?2|quantum|smart contract|validator|software|protocol|open.?source|ترقية|تحديث|الشبكة الرئيسية|شبكة تجريبية|مطور|الطبقة الثانية|الكم|عقد ذكي|العقود الذكية|بروتوكول|تقني"),
+    ("tech", r"upgrade|hard fork|soft fork|mainnet|testnet|developers?\b|\bpatch|zero-knowledge|\bzk|rollup|layer.?2|quantum|smart contract|validator|software|protocol|open.?source|ترقية|تحديث|الشبكة الرئيسية|شبكة تجريبية|مطور|الطبقة الثانية|الكم|كمومي|كمّي|عقد ذكي|العقود الذكية|بروتوكول|تقني"),
 ]
 CATS = [(k, re.compile(r, re.I)) for k, r in CATS]
 # أخبار السعر والتوقعات ليست مطلوبة في الشريط
 PRICE = re.compile(r"price|predict|forecast|analyst|\brall(y|ies)|bull|bear|\bodds|\bETF|liquidat|\bplunge|\bsurge|\bslump|\bslid|سعر|أسعار|توقع|محلل|ارتفاع|انخفاض|تراجع|صعود|هبوط|تصفية|صناديق|رهان|مراهن", re.I)
+# ملخصات السنة والإعلانات وأخبار الذكاء الاصطناعي التي لا علاقة لها بالعملات
+JUNK = re.compile(r"the year in|stories of|best .* of 20|top \d+|industry-first|here.s what happened|ما حدث اليوم|sponsored|press release|livestream|\bcasino|كازينو", re.I)
+OTHER = re.compile(r"\bAI\b|google|gemini|openai|anthropic|claude|microsoft|\bbank|جوجل|غوغل|الذكاء الاصطناعي|مايكروسوفت", re.I)
+CRYPTO = re.compile(r"crypto|bitcoin|\bBTC|ether|\bETH|solana|blockchain|token|coin|wallet|\bdefi|web3|\bxrp|ripple|aave|lido|\bnft|بيتكوين|إيثر|سولانا|مشفر|رموز|رمز|محفظ|بلوك|كوين", re.I)
+COURT = re.compile(r"\bjudge|\bcourt|lawsuit|قاض|محكمة", re.I)
 TAG = re.compile(r"<[^>]+>")
 
 
 def cat(t):
+    if JUNK.search(t) or (OTHER.search(t) and not CRYPTO.search(t)):
+        return None
     k = next((k for k, r in CATS if r.search(t)), None)
-    return None if k in ("launch", "tech", "partner") and PRICE.search(t) else k
+    return None if k in ("launch", "tech", "partner") and (PRICE.search(t) or COURT.search(t)) else k
 
 
 def read(name, lang, url, hosts):
@@ -57,7 +64,15 @@ def main(out):
     items, log = {x["u"]: x for x in old}, []
     for f in FEEDS:
         try:
-            got = list(read(*f))
+            got, urls = None, f[2].split()
+            for n, u in enumerate(urls):
+                try:
+                    got = list(read(f[0], f[1], u, f[3]))
+                    break
+                except Exception:
+                    if n == len(urls) - 1:
+                        raise
+                    time.sleep(2)
         except Exception as e:
             log.append(f"FAIL {f[0]} {f[1]}: {type(e).__name__} {e}")
             continue
