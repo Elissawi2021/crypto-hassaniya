@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/news.py", ".github/workflows/news.yml"]
+    paths: [".github/news.py", ".github/stats.py", ".github/workflows/news.yml"]
 permissions:
   contents: write
   actions: write
@@ -37,6 +37,7 @@ jobs:
         run: |
           mkdir -p out
           git fetch --depth 1 origin news && git show FETCH_HEAD:news.json > out/news.json || rm -f out/news.json
+          git show FETCH_HEAD:stats.json > out/stats.json 2>/dev/null || rm -f out/stats.json
       - name: Guard
         id: age
         env:
@@ -47,6 +48,12 @@ jobs:
           if [ "$EVENT" = workflow_dispatch ] && [ $age -lt 480 ]; then echo "المؤقت غير مضبوط، تتوقف السلسلة"; echo "next=no" >> "$GITHUB_OUTPUT"; else echo "next=yes" >> "$GITHUB_OUTPUT"; fi
       - name: Collect
         run: python3 .github/news.py out
+      - name: Visitors
+        continue-on-error: true
+        env:
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CF_ACCOUNT }}
+        run: python3 .github/stats.py out
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}

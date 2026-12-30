@@ -62,8 +62,8 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 
 <section id="v-boss" hidden>
 <h1>لوحة المؤسس</h1>
-<div class="row" style="margin-top:8px"><a class="btn" href="lesson-edit.html">أضف الدروس وعدّلها</a><a class="btn line" href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">عدد الزوار</a></div>
-<div class="tabs" role="tablist"><button role="tab" data-tab="req" aria-selected="true">الطلبات</button><button role="tab" data-tab="stu" aria-selected="false">الطلاب</button><button role="tab" data-tab="con" aria-selected="false">محتوى الموقع</button><button role="tab" data-tab="men" aria-selected="false">القائمة</button><button role="tab" data-tab="pro" aria-selected="false">إعلانات تجارية</button><button role="tab" data-tab="ads" aria-selected="false">إعلانات USDT</button><button role="tab" data-tab="bak" aria-selected="false">نسخة احتياطية</button><button role="tab" data-tab="tlk" aria-selected="false">الدردشة</button></div>
+<a class="btn" href="lesson-edit.html" style="margin-top:8px">أضف الدروس وعدّلها</a>
+<div class="tabs" role="tablist"><button role="tab" data-tab="req" aria-selected="true">الطلبات</button><button role="tab" data-tab="stu" aria-selected="false">الطلاب</button><button role="tab" data-tab="vis" aria-selected="false">الزوار</button><button role="tab" data-tab="con" aria-selected="false">محتوى الموقع</button><button role="tab" data-tab="men" aria-selected="false">القائمة</button><button role="tab" data-tab="pro" aria-selected="false">إعلانات تجارية</button><button role="tab" data-tab="ads" aria-selected="false">إعلانات USDT</button><button role="tab" data-tab="bak" aria-selected="false">نسخة احتياطية</button><button role="tab" data-tab="tlk" aria-selected="false">الدردشة</button></div>
 <div id="newrules"></div><div id="bknote"></div>
 <div id="t-req"><p class="soft">من يكمل الامتحان يُضاف إلى الترتيب، ويظهر هنا حتى تقبله في الدردشة. وهنا أيضاً من أُلغي امتحانه بسبب مغادرة الصفحة.</p><div id="reqs"></div></div>
 <div id="t-stu" hidden>
@@ -78,6 +78,7 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <div id="t-ads" hidden></div>
 <div id="t-pro" hidden></div>
 <div id="t-bak" hidden></div>
+<div id="t-vis" hidden></div>
 </section>
 </main>
 <div id="bar" hidden><span></span><button class="btn line" id="undo" type="button">تراجع</button><button class="btn" id="save" type="button">حفظ ونشر</button></div>
@@ -88,6 +89,7 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <script src="tel.js?v=4"></script>
 <script src="agree.js?v=1"></script>
 <script src="backup.js?v=1"></script>
+<script src="stats.js?v=1"></script>
 <script type="module">
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
@@ -361,7 +363,7 @@ $('undo').onclick=()=>{tels=new Map();mails=new Map();board=clone(saved.stu);res
 $('save').onclick=()=>{if(!dirtyAny())return say('لا توجد تعديلات جديدة، كل شيء محفوظ.');let c;try{if(dirty.con)c=clean();if(dirty.stu&&board.some(x=>x.n.trim().length<2))throw'يوجد طالب بلا اسم.'}catch(x){if(typeof x==='string')return say(x,true);throw x}
   run($('save'),async()=>{if(c){await writeJson('site','content',c);content=c;saved.con=clone(c);dirty.con=false;ls('draft',null);drawCon(document.querySelector('.sec[open]')?.dataset.k);drawMen()}
     if(dirty.stu){board.forEach(x=>x.n=x.n.trim());await writeJson('private','results',results);const was=new Map(saved.stu.map(x=>[x.i,x])),now=new Set(board.map(x=>x.i)),ops=[...board.filter(x=>{const o=was.get(x.i);return!o||o.n!==x.n||o.s!==x.s}).map(x=>w=>w.set(ref('students',x.i),{...ST(x),at:S.serverTimestamp()})),...saved.stu.filter(x=>!now.has(x.i)).map(x=>w=>w.delete(ref('students',x.i)))];for(let i=0;i<ops.length;i+=400){const w=S.writeBatch(db);ops.slice(i,i+400).forEach(f=>f(w));await w.commit()}saved.stu=clone(board);saved.res=clone(results);dirty.stu=false;drawStu();try{await saveTels()}catch(e){if(e.code!=='permission-denied')throw e;bar();await loadLook();return say('حُفظت القائمة، لكن الأرقام والبريد تحتاج نشر القواعد أولاً. اتبع الخطوات أعلى اللوحة ثم اختر الملف مرة أخرى.',true)}}bar();say('تم الحفظ والنشر. حدّث صفحة الموقع لترى التغيير.')})};
-document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;for(const x of document.querySelectorAll('[data-tab]')){x.setAttribute('aria-selected',x===b);$('t-'+x.dataset.tab).hidden=x!==b}};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;if(tab==='vis')(window.visitors??=STATS($('t-vis'),esc))();for(const x of document.querySelectorAll('[data-tab]')){x.setAttribute('aria-selected',x===b);$('t-'+x.dataset.tab).hidden=x!==b}};
 }
 </script>
 </body>
