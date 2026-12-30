@@ -66,7 +66,7 @@ html[lang=en] header>a:first-child{font:600 19px/1.4 "Readex Pro",sans-serif}
 #side a:hover{background:#ffffff59}#side a[aria-current]{background:var(--dark);color:#fbd9ba;font-weight:600}
 #side a.sep{margin-top:21px;position:relative}#side a.sep::before{content:"";position:absolute;inset:-12px 14px auto;border-top:1.5px solid #2e1a3455}
 main>section{scroll-margin-top:120px;display:none;min-height:calc(100dvh - 156px)}main>section.on{display:block}
-#home{background:var(--sky);text-align:center;overflow:hidden}#home.on{display:flex;flex-direction:column}#home svg{flex:1 0 auto}
+#home{background:var(--sky);text-align:center;overflow:hidden}#home.on{display:flex;flex-direction:column}#home>svg{flex:1 0 auto}
 @media (max-width:760px){
 #app{grid-template-columns:124px minmax(0,1fr)}#side nav{padding:10px 0 22px;padding-inline-start:6px}#side a{padding:5px 8px;gap:8px;font-size:16.5px;min-height:48px;border-start-start-radius:14px;border-end-start-radius:14px}#side svg{width:20px;height:20px}#dn{inset-inline:6px 16px;padding:4px;gap:5px;font-size:15px}html[lang=en] #side a{font-size:15px;padding-inline:7px 4px;gap:7px}
 main .band{padding:22px 12px 40px}main h2{font-size:25px}main .lead{font-size:15px;margin-bottom:18px}main h1{font-size:44px}html[lang=en] main h1{font-size:36px}
@@ -76,8 +76,8 @@ main .item{padding:14px;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}ma
 h1{font:700 clamp(46px,11vw,92px)/1.25 "Aref Ruqaa","Readex Pro",serif}
 html[lang=en] h1{font:600 clamp(38px,8vw,72px)/1.15 "Readex Pro",sans-serif}
 .hero p{font-size:clamp(17px,2.6vw,21px);margin:8px 0 22px}
-.hero .go{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-#home svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4px}
+.hero .go{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.btn.chat{background:#fff8f0;gap:9px}.hero .btn.chat svg{position:static;flex:none;margin:0;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#home>svg{display:block;width:100%;height:clamp(290px,40vw,480px);margin-top:4px}
 </style>
 <header><a href="#home" data-en="Crypto Hassaniya">كريبتو حسانية</a><a href="members.html" id="acc" hidden data-en="Sign in">دخول</a><button id="lang" type="button" lang="en">English</button></header>
 <div id="app">
@@ -88,7 +88,7 @@ html[lang=en] h1{font:600 clamp(38px,8vw,72px)/1.15 "Readex Pro",sans-serif}
 <div class="hero">
 <h1 data-en="Crypto Hassaniya">كريبتو حسانية</h1>
 <p data-en="The easiest way to learn about digital currencies">أسهل الطرق لتعلم العملات الرقمية</p>
-<div class="go"><a class="btn" href="#exchanges" data-en="Sign-up links">روابط التسجيل</a><a class="btn line" href="#calc" data-en="Calculate profit">احسب ربحك</a></div>
+<div class="go"><a class="btn" href="#exchanges" data-en="Sign-up links">روابط التسجيل</a><a class="btn line" href="#calc" data-en="Calculate profit">احسب ربحك</a><a class="btn chat" href="chat.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg><span data-en="Student chat">دردشة الطلاب</span></a></div>
 </div>
 <svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2d52"/><stop offset="1" stop-color="#b8687a"/></linearGradient><linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#94506c"/><stop offset="1" stop-color="#6b3b5f"/></linearGradient></defs>
@@ -317,7 +317,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--soft);font-
 <footer><p data-en="Prepared and presented by Didi Issawi. Educational content, not financial advice.">إعداد وتقديم: ديدي العيساوي. محتوى تعليمي وليس نصيحة مالية.</p></footer>
 
 <script src="data.js?v=2"></script>
-<script src="menu.js?v=2"></script>
+<script src="menu.js?v=3"></script>
 <script src="firebase.js"></script>
 <script src="tel.js"></script>
 <script>
@@ -351,7 +351,7 @@ function navUI(){
   for(const m of menu)if(!MENU.def(m.k)){let e=$(m.k);if(!e){e=document.createElement('section');e.id=m.k;e.className='band';$('main').append(e)}
     const tx=L==='en'&&m.ear||m.ar,b=m.url&&/^https?:/i.test(m.url);
     e.innerHTML=`<div class="in"><h2>${esc(MENU.label(m,L==='en'))}</h2><p class="cus" style="margin-top:12px">${esc(tx).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`)}</p>${b?`<p style="margin-top:20px"><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.btn||t('افتح الرابط','Open link'))}</a></p>`:''}</div>`}
-  for(const a of document.querySelectorAll('.hero .go a'))a.hidden=!shown().some(m=>'#'+m.k===a.getAttribute('href'));
+  for(const a of document.querySelectorAll('.hero .go a'))a.hidden=!shown().some(m=>['#'+m.k,m.k+'.html'].includes(a.getAttribute('href')));
   open(true);
 }
 const fixed=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.textContent,e.dataset.en]);

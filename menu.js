@@ -24,7 +24,7 @@ window.MENU = {
   def(k) { return this.D.find(d => d[0] === k); },
   icon(k) { return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${(this.def(k) || [])[4] || this.X}"/></svg>`; },
   label(m, en) { const d = this.def(m.k); return en ? m.en || (d ? d[2] : m.t) || '' : m.t || (d ? d[1] : '') || ''; },
-  /* يقبل المحفوظ كما هو، ويضيف كل عنوان أساسي ناقص بعد جاره في الترتيب الأصلي. الإعلانات والدردشة مخفيتان حتى يفتحهما المؤسس */
+  /* يقبل المحفوظ كما هو، ويضيف كل عنوان أساسي ناقص بعد جاره في الترتيب الأصلي. قسم الإعلانات مخفي حتى يفتحه المؤسس */
   fix(a) {
     const s = x => typeof x === 'string' ? x : '', out = [], seen = new Set();
     for (const m of Array.isArray(a) ? a : []) {
@@ -33,7 +33,7 @@ window.MENU = {
       if (!this.def(k)) for (const f of ['ar', 'ear', 'url', 'btn']) o[f] = s(m[f]);
       out.push(o);
     }
-    this.D.forEach((d, i) => { if (seen.has(d[0])) return; const prev = this.D.slice(0, i).reverse().find(p => out.some(o => o.k === p[0])); out.splice(prev ? out.findIndex(o => o.k === prev[0]) + 1 : 0, 0, { k: d[0], t: '', en: '', sep: !!d[3] && !out.length || !!d[3] && !Array.isArray(a), off: ['ads', 'chat'].includes(d[0]) }); });
+    this.D.forEach((d, i) => { if (seen.has(d[0])) return; const prev = this.D.slice(0, i).reverse().find(p => out.some(o => o.k === p[0])); out.splice(prev ? out.findIndex(o => o.k === prev[0]) + 1 : 0, 0, { k: d[0], t: '', en: '', sep: !!d[3] && !out.length || !!d[3] && !Array.isArray(a), off: d[0] === 'ads' }); });
     return out;
   }
 };

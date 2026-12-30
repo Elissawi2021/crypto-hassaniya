@@ -45,7 +45,7 @@ import sys;sys.path.insert(0,'/tmp')
 import hashlib;H=lambda d:hashlib.sha256(('crypto-hassaniya:'+d).encode()).hexdigest()
 for k,v in{'students/a':{'n':'أحمد سالم','s':3,'c':20,'r':320,'at':ts(1)},'students/b':{'n':'بلال','s':1,'c':8,'r':108,'at':ts(1)},'students/r-old1':{'n':'المحجوب','s':2,'c':26,'r':226,'at':ts(1)},'lookup/ready':{'i':'ready'},'lookup/'+H('22123456'):{'i':'r-old1'},
  'private/results':{'json':json.dumps({'KH3-26-68543-2-OK-L1BCJE':{'n':'المحجوب','s':2,'c':26,'i':'r-old1'}}),'at':ts(1)},
- 'site/lessons':{'json':json.dumps([{'i':'k1','t':'ما هي العملات الرقمية؟','l':0},{'i':'k2','t':'المحفظة','l':0}]),'at':ts(1)},'site/lesson-k1':{'json':json.dumps({'t':'ما هي العملات الرقمية؟','l':0,'b':[{'k':'p','t':'نص الدرس هنا.'}]}),'at':ts(1)},'site/lesson-k2':{'json':json.dumps({'t':'المحفظة','l':0,'b':[]}),'at':ts(1)},
+ 'site/content':{'json':json.dumps({'v':2,'menu':[{'k':'home'},{'k':'chat','off':True}]}),'at':ts(1)},'site/lessons':{'json':json.dumps([{'i':'k1','t':'ما هي العملات الرقمية؟','l':0},{'i':'k2','t':'المحفظة','l':0}]),'at':ts(1)},'site/lesson-k1':{'json':json.dumps({'t':'ما هي العملات الرقمية؟','l':0,'b':[{'k':'p','t':'نص الدرس هنا.'}]}),'at':ts(1)},'site/lesson-k2':{'json':json.dumps({'t':'المحفظة','l':0,'b':[]}),'at':ts(1)},
  'chat/oldm':{'u':'b','n':'بلال','s':1,'t':'قديمة جداً','at':ts(40)},'pics/oldp':{'u':'b','d':'AAAA','at':ts(9)}}.items():
     assert put(k,v)[0]==200,put(k,v)
 def main(p):
