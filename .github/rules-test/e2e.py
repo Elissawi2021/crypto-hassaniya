@@ -173,6 +173,9 @@ def main(p):
         N.goto('about:blank');N.goto(U+'#exchanges');N.wait_for_selector('#l-ex .mark img.ok[src^=data]',timeout=9000)
         O.locator('[data-k=exchanges] .it>summary').first.click();O.click('[data-k=exchanges] [data-lx]');O.click('#save');O.wait_for_timeout(1500);N.reload();N.wait_for_function("(document.querySelector('#l-ex .mark img')?.src||'').includes('domain=example.com')||!document.querySelector('#l-ex .mark img')",timeout=9000);return True
     step('logos',logos)
+    def soc():
+        N.goto('about:blank');put('site/content',{'json':json.dumps({'v':2,'social':[{'ar':'تيليغرام','en':'Telegram','handle':'كريبتو حسانية','url':'https://t.me/x'},{'ar':'واتساب','en':'WhatsApp','handle':'Crypto_El Hassaniya','url':'https://chat.whatsapp.com/x'}]}),'at':ts(0)});N.goto(U+'#social');N.wait_for_function("document.querySelectorAll('#l-soc>*').length===2",timeout=9000);N.wait_for_timeout(1500);N.screenshot(path=OUT+'/27soc.png');return N.evaluate("document.documentElement.scrollWidth")==390
+    step('social logos',soc)
     M=ctx(br,'b',sm,'en');M.goto(U+'chat.html');step('English',lambda:M.wait_for_selector('#room:visible',timeout=20000) is not None);M.wait_for_timeout(1500);M.screenshot(path=OUT+'/11en.png')
 try:
     with P() as p:main(p)

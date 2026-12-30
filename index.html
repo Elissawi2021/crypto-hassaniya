@@ -118,6 +118,7 @@ html[lang=en] h1{font:600 clamp(38px,8vw,72px)/1.15 "Readex Pro",sans-serif}
 .item p{font-size:15px;color:var(--soft)}
 .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.act>*{flex:1 1 auto}.act bdi{white-space:nowrap}
 #cards{background:var(--sky)}#cards .item{background:var(--bg)}
+.soc>*{display:grid!important;grid-template-columns:52px minmax(0,1fr);gap:0 14px;align-items:center}.soc b,.soc span{grid-column:2}.soc b{align-self:end}.soc span{align-self:start}
 </style>
 <style>
 #l-lsn a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;min-height:56px;padding:6px 0;border-top:1px solid #6d4b73;text-decoration:none;font-weight:500}#l-lsn b{font-size:22px;color:var(--accent);text-align:center}
@@ -407,16 +408,17 @@ const link=(u,x)=>`<a class="btn" href="${esc(web(u))}" target="_blank" rel="noo
 const nm=d=>L==="en"&&d.name_en||d.name;
 /* الشعار: ما رفعه المؤسس، وإلا الأيقونة الرسمية لموقع الرابط، وإلا الحرف الأول */
 const OWN={'ogx-ex.com':'https://ogx-ex.com/icons/icon-192.png'};
-const logo=d=>{if(/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(d.logo||''))return d.logo;try{const h=new URL(web(d.url)).hostname.split('.').slice(-2).join('.');return !d.url||h==='kiffaa.com'?'':OWN[h]||`https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=128`}catch{return''}};
+const logo=d=>{if(/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(d.logo||''))return d.logo;try{const h=new URL(web(d.url)).hostname.split('.').slice(-2).join('.').replace(/^(t|telegram)\.me$/,'telegram.org').replace(/^youtu\.be$/,'youtube.com').replace(/^(wa\.me|fb\.com)$/,x=>x==='wa.me'?'whatsapp.com':'facebook.com');return !d.url||h==='kiffaa.com'?'':OWN[h]||`https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=128`}catch{return''}};
 const okLogo=e=>{const i=e.target;if(i.matches?.('.mark img'))i.naturalWidth>=32?i.classList.add('ok'):i.remove()};
 document.addEventListener('load',okLogo,true);document.addEventListener('error',okLogo,true);
-const item=(d,x)=>`<div class="item"><div class="mark" aria-hidden="true">${esc(nm(d)[0])}${logo(d)?`<img src="${esc(logo(d))}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</div><h3><bdi>${esc(nm(d))}</bdi></h3><p>${esc(d[L])}</p><div class="act">${d.url?link(d.url,x):`<span class="soon">${t('الرابط قريباً','Link coming soon')}</span>`}${d.code?`<button type="button" class="btn line" data-copy="${esc(d.code)}"><bdi>${esc(d.code)}</bdi>&nbsp;· ${t('نسخ','Copy')}</button>`:''}</div></div>`;
+const mark=(d,n)=>`<div class="mark" aria-hidden="true">${esc(n[0])}${logo(d)?`<img src="${esc(logo(d))}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</div>`;
+const item=(d,x)=>`<div class="item">${mark(d,nm(d))}<h3><bdi>${esc(nm(d))}</bdi></h3><p>${esc(d[L])}</p><div class="act">${d.url?link(d.url,x):`<span class="soon">${t('الرابط قريباً','Link coming soon')}</span>`}${d.code?`<button type="button" class="btn line" data-copy="${esc(d.code)}"><bdi>${esc(d.code)}</bdi>&nbsp;· ${t('نسخ','Copy')}</button>`:''}</div></div>`;
 function lists(){
   $('l-learn').innerHTML=DATA.learn.map(d=>item(d,t('ابدأ','Start'))).join('');
   $('l-ex').innerHTML=DATA.exchanges.map(d=>item(d,t('سجّل الآن','Sign up'))).join('');
   $('l-cards').innerHTML=DATA.cards.map(d=>item(d,t('سجّل الآن','Sign up'))).join('');
   $('l-tools').innerHTML=DATA.tools.map(d=>item(d,t('افتح الموقع','Open site'))).join('');
-  $('l-soc').innerHTML=DATA.social.map(s=>{const b=`<b>${esc(s[L])}</b><span><bdi>${esc(s.handle)}</bdi>${s.url?'':t(' · الرابط قريباً',' · link coming soon')}</span>`;return s.url?`<a href="${esc(web(s.url))}" target="_blank" rel="noopener">${b}</a>`:`<div>${b}</div>`}).join('');
+  $('l-soc').innerHTML=DATA.social.map(s=>{const b=`${mark(s,s[L]||s.ar||'•')}<b>${esc(s[L])}</b><span><bdi>${esc(s.handle)}</bdi>${s.url?'':t(' · الرابط قريباً',' · link coming soon')}</span>`;return s.url?`<a href="${esc(web(s.url))}" target="_blank" rel="noopener">${b}</a>`:`<div>${b}</div>`}).join('');
   $('l-wal').innerHTML=DATA.wallets.filter(w=>w.address).map(w=>`<div><div><h3><bdi>${esc(w.coin)}</bdi></h3><p>${t('الشبكة','Network')}: <bdi>${esc(w.net)}</bdi></p>${w.address?`<code>${esc(w.address)}</code>`:''}</div>${w.address?`<button type="button" class="btn" data-copy="${esc(w.address)}">${t('نسخ العنوان','Copy address')}</button>`:`<span class="soon">${t('العنوان قريباً','Address coming soon')}</span>`}${qr(w.address)}</div>`).join('');
 }
 document.addEventListener('click',async e=>{
