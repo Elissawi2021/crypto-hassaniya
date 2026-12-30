@@ -31,6 +31,10 @@ service cloud.firestore {
         && d.r == d.s * 100 + d.c && d.at == request.time;
     }
 
+    // رقم نسخة القواعد: تعرف به لوحة المؤسس أن المنشور هو الأحدث
+    match /rules/v6 {
+      allow get: if true;
+    }
     // محتوى الموقع: يقرؤه الجميع ويكتبه المؤسس
     match /site/{doc} {
       allow read: if true;

@@ -63,6 +63,7 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <h1>لوحة المؤسس</h1>
 <a class="btn" href="lesson-edit.html" style="margin-top:8px">أضف الدروس وعدّلها</a>
 <div class="tabs" role="tablist"><button role="tab" data-tab="req" aria-selected="true">الطلبات</button><button role="tab" data-tab="stu" aria-selected="false">الطلاب</button><button role="tab" data-tab="con" aria-selected="false">محتوى الموقع</button><button role="tab" data-tab="men" aria-selected="false">القائمة</button><button role="tab" data-tab="ads" aria-selected="false">الإعلانات</button><button role="tab" data-tab="tlk" aria-selected="false">الدردشة</button></div>
+<div id="newrules"></div>
 <div id="t-req"><p class="soft">من يكمل الامتحان يُضاف تلقائياً. هنا من أُلغي امتحانه بسبب مغادرة الصفحة، ومن أرسل نتيجة قديمة.</p><div id="reqs"></div></div>
 <div id="t-stu" hidden>
 <div id="look"></div>
@@ -178,7 +179,7 @@ async function openBoss(){
   for(const k in SCH)content[k]=Array.isArray(content[k])?content[k]:[];content.menu=MENU.fix(content.menu);
   saved={stu:clone(board),con:clone(content),res:clone(results)};await loadReqs();
   let back=false;try{const d=JSON.parse(ls('draft'));if(d?.con){window.addNew?.(d.con);d.con.menu=d.con.menu?MENU.fix(d.con.menu):clone(content.menu)}if(d?.con&&JSON.stringify(d.con)!==JSON.stringify(content)){for(const k in SCH)content[k]=Array.isArray(d.con[k])?d.con[k]:[];content.menu=d.con.menu;dirty.con=back=true}}catch{}
-  drawStu();drawCon(back?d0():undefined);drawMen();view('boss');bar();loadAds();loadLook();loadTalk();
+  drawStu();drawCon(back?d0():undefined);drawMen();view('boss');bar();loadAds();loadLook();loadTalk();checkRules();
   if(back){document.querySelector(d0()?'[data-tab=con]':'[data-tab=men]').click();say('استرجعنا ما كتبته من قبل. اضغط «حفظ ونشر» ليظهر في الموقع.',true)}
 }
 async function loadReqs(){[reqs,tries]=await Promise.all([all(S.collection(db,'members'),S.where('status','==','pending')),all(S.collection(db,'attempts'))]);reqs=reqs.map(r=>({...r,id:r.i})).sort((a,b)=>(a.at?.seconds||0)-(b.at?.seconds||0));tries=tries.filter(x=>!board.some(b=>b.i===x.i)&&!reqs.some(q=>q.id===x.i));
@@ -252,6 +253,7 @@ function rulesBox(el,h,p,again){
   q('[data-rc]').onclick=async()=>{let x;try{x=await rules}catch{return say('تعذر تحميل القواعد. حدّث الصفحة.')}try{await navigator.clipboard.writeText(x);say('نُسخت القواعد. الصقها في Firebase مكان القديمة.',true)}catch{const a=q('textarea');a.hidden=false;a.value=x;a.select();say('انسخ النص الظاهر كله.',true)}};
   q('[data-rt]').onclick=()=>run(q('[data-rt]'),async()=>{await again();if(q('[data-rt]'))say('لم تُفتح بعد. تأكد أنك ضغطت Publish، وانتظر دقيقة.',true);else say('تم. القواعد الجديدة تعمل.')});
 }
+async function checkRules(){try{await S.getDoc(ref('rules','v6'));$('newrules').innerHTML=''}catch(e){if(e.code==='permission-denied'){rulesBox($('newrules'),'قواعد حماية أحدث جاهزة','تمنع حجز رقم طالب باسم غيره، والأسماء التي فيها روابط أو تنتحل صفة الإدارة، والبيانات الكبيرة. انشرها قبل إعلان الموقع.',checkRules);$('newrules').firstChild.style.marginBottom='16px'}}}
 /* البحث عن النتيجة برقم الواتساب */
 let tels=new Map();
 async function loadLook(){try{const d=await S.getDoc(ref('lookup','ready'));$('look').innerHTML=`<p class="box" style="margin-bottom:16px">${d.exists()?'البحث برقم الواتساب يعمل في صفحة الطلاب.':'بقيت خطوة ليعمل البحث برقم الواتساب: اختر ملف النتائج الذي فيه عمود «واتساب» ثم اضغط «حفظ ونشر».'}</p>`}

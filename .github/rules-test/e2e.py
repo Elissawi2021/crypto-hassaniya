@@ -82,7 +82,7 @@ def main(p):
     step('picture stays on phone after deletion from db',cached)
     A.wait_for_timeout(300);A.screenshot(path=OUT+'/3phone.png');B.screenshot(path=OUT+'/4desk.png')
     step('no overflow',lambda:A.evaluate('document.documentElement.scrollWidth')==390)
-    O.goto(U+'members.html');O.wait_for_selector('#v-boss:visible',timeout=20000);O.click('[data-tab=tlk]');step('panel tab loads',lambda:O.wait_for_selector('#t-tlk [data-show]',timeout=9000) is not None)
+    O.goto(U+'members.html');O.wait_for_selector('#v-boss:visible',timeout=20000);step('no old-rules notice',lambda:(O.wait_for_timeout(1500),O.inner_text('#newrules')=='')[1]);O.click('[data-tab=tlk]');step('panel tab loads',lambda:O.wait_for_selector('#t-tlk [data-show]',timeout=9000) is not None)
     def rpt():B.locator('.m:not(.me) .mo').first.click();B.click('[data-a=rp]');B.click('[data-a=rp]');B.wait_for_function("document.querySelector('#msg').textContent.includes('بلاغك')",timeout=9000);return len(ls('reports'))==1
     step('report',rpt)
     def own():n=len(ls('chat'));A.locator('.m.me .mo').nth(1).click();A.click('[data-a=rm]');A.click('[data-a=rm]');A.wait_for_timeout(1500);return len(ls('chat'))==n-1 and 'أولى' not in txt(B) or txt(B)

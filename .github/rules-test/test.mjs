@@ -77,6 +77,7 @@ const ad={k:'sell',q:100,p:40.5,m:'بنكيلي',w:'22222123456',n:'أحمد',ok
 await each('ads: student ok, approve founder only',async()=>{await ok(setDoc(doc(A,'ads/a'),{...ad,at:now()}));await no(getDoc(doc(G,'ads/a')));await no(updateDoc(doc(A,'ads/a'),{ok:true}));await ok(updateDoc(doc(boss,'ads/a'),{ok:true}));await ok(getDocs(query(collection(G,'ads'),where('ok','==',true))));await no(setDoc(doc(X,'ads/x'),{...ad,at:now()}))});
 await each('students: stars locked',async()=>{await no(updateDoc(doc(A,'students/a'),{s:5}));await no(setDoc(doc(X,'students/x'),{n:'xx',s:5,c:40,r:540,at:now()}));await seed('attempts/x',{n:'xx',at:ago(1)});await ok(setDoc(doc(X,'students/x'),{n:'xx',s:5,c:40,r:540,at:now()}))});
 await each('claim by number',async()=>{await ok(setDoc(doc(X,'members/x'),{name:'xx',code:'TEL-22123456',status:'pending',at:now()}));await no(setDoc(doc(X,'members/x'),{name:'xx',code:'TEL-1',status:'approved',at:now()}))});
+await each('rules version readable',async()=>{await ok(getDoc(doc(boss,'rules/v6')));await no(setDoc(doc(A,'rules/v6'),{}))});
 await each('private closed',async()=>{await no(getDoc(doc(A,'private/results')));await ok(getDoc(doc(boss,'private/results')));await no(getDoc(doc(A,'contacts/b')));await no(setDoc(doc(A,'site/content'),{json:'{}'}))});
 }catch(e){bad++;out.push('CRASH '+String(e.stack||e).slice(0,1500))}
 out.unshift(bad?`BAD ${bad}`:`ALL OK ${out.length}`);writeFileSync('rules.txt',out.join('\n'));console.log(out.join('\n'));await E?.cleanup();process.exit(bad?1:0);
