@@ -257,6 +257,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:11px 6px
 #ct .ck{margin:0}.ck{position:relative;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 14px;border-radius:14px;background:var(--card);cursor:pointer}.ck input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--accent)}.ck:has(:checked){background:var(--sand);color:var(--dark);color-scheme:light}.ck:has(:checked) input{accent-color:var(--sky)}.ck span{font-weight:600;line-height:1.4}.ck small{display:block;font-weight:400;font-size:14px}.ck:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
 #cti{margin:0 0 18px;padding-inline-start:20px;color:var(--soft)}#cti li{margin-bottom:6px}#cti b{color:var(--ink);font-weight:600}
 #ct .fl{display:block;margin-bottom:14px}#ct [hidden]{display:none}#ct .fl>span{display:block;margin-bottom:4px}#ct .fl input,#ct textarea,#ct select{display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);min-height:48px;padding:10px 14px;border:1.5px solid #8b6d86;border-radius:12px;background:var(--bg)}#ct textarea{min-height:120px;resize:vertical}
+#contact bdi{white-space:nowrap}#ctb .btn{background:var(--dark);color:#fff;border-color:var(--dark)}#ctb .btn.line{background:none;color:var(--dark)}
 #cte{color:#ffb0a6;min-height:1.7em}
 </style>
 <section class="band" id="promo"><div class="in">
@@ -352,6 +353,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--soft);font-
 <label class="fl"><span id="ctl"></span><textarea id="ctm" maxlength="800"></textarea></label>
 <p id="cte" role="status"></p>
 <button class="btn" data-en="Send on WhatsApp">أرسل عبر واتساب</button>
+<div class="warn" id="ctb" role="status" style="margin-top:18px" hidden></div>
 </form>
 <div class="warn" style="margin-top:26px;max-width:640px"><b data-en="Beware of impersonators">احذر من ينتحل اسمي</b><p><span data-en="Agreement and payment happen only through this number:">الاتفاق والدفع عبر هذا الرقم وحده:</span> <bdi dir="ltr">+222 48 88 61 88</bdi>. <span data-en="Never send anyone your recovery phrase or private key.">ولا ترسل لأحد كلمات الاسترداد أو المفتاح الخاص.</span></p></div>
 </div></section>
@@ -360,7 +362,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--soft);font-
 
 <script src="data.js?v=3"></script>
 <script src="menu.js?v=4"></script>
-<script src="promo.js?v=2"></script>
+<script src="promo.js?v=3"></script>
 <script src="firebase.js"></script>
 <script src="tel.js?v=4"></script>
 <script>
