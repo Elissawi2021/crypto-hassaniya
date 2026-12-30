@@ -189,6 +189,12 @@ def main(p):
         z=[d for d in ls('members') if d['name'].endswith('/z')][0]['fields'];assert 'timestampValue' in z['at'] and any(d['name'].endswith('/lesson-k1') for d in ls('site')) and any(d['name'].endswith(H('33445566')) for d in ls('lookup'))
         assert any('تغير' in json.dumps(d,ensure_ascii=False) for d in ls('students'));assert rq('GET',D+'/private/backup',None,{})[0]==403;return True
     step('backup and restore',bak)
+    def vis():
+        day=lambda i:time.strftime('%Y-%m-%d',time.gmtime(time.time()-i*86400));st=[404,''];O.route(re.compile('.*/stats\\.json.*'),lambda r:r.fulfill(status=st[0],body=st[1],content_type='application/json',headers={'access-control-allow-origin':'*'}))
+        O.goto(U+'members.html');O.wait_for_selector('#v-boss:visible',timeout=20000);O.click('[data-tab=vis]');O.wait_for_function("document.querySelector('#t-vis').textContent.includes('مفتاح القراءة')",timeout=9000)
+        st[:]=[200,json.dumps({'at':1,'ok':int(time.time())-600,'err':[],'days':{day(i):[20+i*7%50,60] for i in range(12,-1,-1)},'ref':[['',90,1],['www.tiktok.com',50,1],['l.facebook.com',20,1],['m.facebook.com',9,1],['crypto.kiffaa.com',500,1]],'country':[['MR',120,1],['SN',12,1]],'device':[['mobile',100,1],['desktop',30,1]],'path':[['/',10,300],['/exam.html',5,40]]})]
+        O.click('[data-tab=vis]');O.wait_for_selector('.sdb',timeout=9000);x=O.inner_text('#t-vis');assert 'موريتانيا' in x and 'فيسبوك' in x and '29' in x and 'kiffaa' not in x,x;O.locator('.sdb button').last.click();assert '20 زيارة' in O.inner_text('#sdd');O.screenshot(path=OUT+'/30vis.png',full_page=True);O.set_viewport_size({'width':390,'height':780});assert O.evaluate('document.documentElement.scrollWidth')==390;O.screenshot(path=OUT+'/31visph.png',full_page=True);O.set_viewport_size({'width':1360,'height':800});return True
+    step('visitors tab',vis)
     def soc():
         N.goto('about:blank');put('site/content',{'json':json.dumps({'v':2,'social':[{'ar':'تيليغرام','en':'Telegram','handle':'كريبتو حسانية','url':'https://t.me/x'},{'ar':'واتساب','en':'WhatsApp','handle':'Crypto_El Hassaniya','url':'https://chat.whatsapp.com/x'}]}),'at':ts(0)});N.goto(U+'#social');N.wait_for_function("document.querySelectorAll('#l-soc>*').length===2",timeout=9000);N.wait_for_timeout(1500);N.screenshot(path=OUT+'/27soc.png');return N.evaluate("document.documentElement.scrollWidth")==390
     step('social logos',soc)
