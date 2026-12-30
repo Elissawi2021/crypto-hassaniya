@@ -113,7 +113,8 @@ html[lang=en] h1{font:600 clamp(38px,8vw,72px)/1.15 "Readex Pro",sans-serif}
 <style>
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;padding:18px;border-radius:18px;background:var(--card);align-content:start}
-.mark{grid-row:span 2;width:52px;height:52px;border-radius:14px;background:var(--sand);color:var(--dark);display:grid;place-items:center;font-size:22px;font-weight:600}
+.mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0}.mark img.ok{opacity:1}
+.mark{position:relative;overflow:hidden;grid-row:span 2;width:52px;height:52px;border-radius:14px;background:var(--sand);color:var(--dark);display:grid;place-items:center;font-size:22px;font-weight:600}
 .item p{font-size:15px;color:var(--soft)}
 .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.act>*{flex:1 1 auto}.act bdi{white-space:nowrap}
 #cards{background:var(--sky)}#cards .item{background:var(--bg)}
@@ -404,7 +405,12 @@ $('bad').hidden=!!window.DATA;
 const web=u=>/^https?:\/\//i.test(u)?u:'https://'+u;
 const link=(u,x)=>`<a class="btn" href="${esc(web(u))}" target="_blank" rel="noopener">${x}</a>`;
 const nm=d=>L==="en"&&d.name_en||d.name;
-const item=(d,x)=>`<div class="item"><div class="mark" aria-hidden="true">${esc(nm(d)[0])}</div><h3><bdi>${esc(nm(d))}</bdi></h3><p>${esc(d[L])}</p><div class="act">${d.url?link(d.url,x):`<span class="soon">${t('الرابط قريباً','Link coming soon')}</span>`}${d.code?`<button type="button" class="btn line" data-copy="${esc(d.code)}"><bdi>${esc(d.code)}</bdi>&nbsp;· ${t('نسخ','Copy')}</button>`:''}</div></div>`;
+/* الشعار: ما رفعه المؤسس، وإلا الأيقونة الرسمية لموقع الرابط، وإلا الحرف الأول */
+const OWN={'ogx-ex.com':'https://ogx-ex.com/icons/icon-192.png'};
+const logo=d=>{if(/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(d.logo||''))return d.logo;try{const h=new URL(web(d.url)).hostname.split('.').slice(-2).join('.');return !d.url||h==='kiffaa.com'?'':OWN[h]||`https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=128`}catch{return''}};
+const okLogo=e=>{const i=e.target;if(i.matches?.('.mark img'))i.naturalWidth>=32?i.classList.add('ok'):i.remove()};
+document.addEventListener('load',okLogo,true);document.addEventListener('error',okLogo,true);
+const item=(d,x)=>`<div class="item"><div class="mark" aria-hidden="true">${esc(nm(d)[0])}${logo(d)?`<img src="${esc(logo(d))}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</div><h3><bdi>${esc(nm(d))}</bdi></h3><p>${esc(d[L])}</p><div class="act">${d.url?link(d.url,x):`<span class="soon">${t('الرابط قريباً','Link coming soon')}</span>`}${d.code?`<button type="button" class="btn line" data-copy="${esc(d.code)}"><bdi>${esc(d.code)}</bdi>&nbsp;· ${t('نسخ','Copy')}</button>`:''}</div></div>`;
 function lists(){
   $('l-learn').innerHTML=DATA.learn.map(d=>item(d,t('ابدأ','Start'))).join('');
   $('l-ex').innerHTML=DATA.exchanges.map(d=>item(d,t('سجّل الآن','Sign up'))).join('');
