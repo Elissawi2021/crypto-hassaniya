@@ -502,11 +502,16 @@ async function loadSt(lim){
 }
 const needAll=()=>full?Promise.resolve():loadSt(1000).catch(()=>{});
 $('sq').addEventListener('focus',needAll);$('sq').addEventListener('input',()=>{studUI();needAll()});$('sall').addEventListener('click',async()=>{allSt=!allSt;if(allSt)await needAll();studUI()});
+let lsns=[],enD=null;
+async function lsnUI(){
+  if(!lsns.length)return;if(L==='en'&&!enD)try{enD=await get('lessons-en.json')}catch{}
+  $('l-lsn').innerHTML=lsns.slice(0,5).map((x,i)=>`<a href="lessons.html#l-${esc(x.i)}"><b class="num">${i+1}</b><span>${esc(L==='en'&&enD?.[x.t.trim()]||x.t)}</span></a>`).join('');$('lsn').hidden=false;
+}
 async function remote(){
   if(!live)return;
   await Promise.all([site('content').then(c=>{adopt(c);store('content',JSON.stringify(c));show();load()}).catch(()=>{}),
   loadSt(10).catch(()=>{}),
-  site('lessons').then(l=>{if(!Array.isArray(l)||!l.length)return;$('l-lsn').innerHTML=l.slice(0,5).map((x,i)=>`<a href="lessons.html#l-${esc(x.i)}"><b class="num">${i+1}</b><span>${esc(x.t)}</span></a>`).join('');$('lsn').hidden=false}).catch(()=>{})]);
+  site('lessons').then(l=>{if(!Array.isArray(l)||!l.length)return;lsns=l;lsnUI()}).catch(()=>{})]);
 }
 if(live)try{adopt(JSON.parse(store('content')))}catch{}
 
@@ -514,7 +519,7 @@ function show(){
   document.documentElement.lang=L;document.documentElement.dir=t('rtl','ltr');
   for(const[e,a,b]of fixed)e.textContent=t(a,b);
   $('lang').textContent=t('English','العربية');$('lang').lang=t('en','ar');
-  lists();calc();prices();rows();dca();tape();hitsUI();coinUI();studUI();$('q').placeholder=t('مثال: BTC أو بيتكوين','Example: BTC or Bitcoin');$('q').setAttribute('aria-label',t('ابحث عن عملة','Search for a coin'));
+  lists();calc();prices();rows();dca();tape();hitsUI();coinUI();studUI();lsnUI();$('q').placeholder=t('مثال: BTC أو بيتكوين','Example: BTC or Bitcoin');$('q').setAttribute('aria-label',t('ابحث عن عملة','Search for a coin'));
 }
 $('lang').addEventListener('click',()=>{L=t('en','ar');store('lang',L);show()});
 show();

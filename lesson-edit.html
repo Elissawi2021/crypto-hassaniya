@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><title>محرر الدروس</title><meta name="robots" content="noindex">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4b2d52"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;500;600&display=swap"><link rel="stylesheet" href="lessons.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4b2d52"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;500;600&display=swap"><link rel="stylesheet" href="lessons.css?v=2">
 <style>
 label{display:block;font-size:15px;color:var(--soft);margin-bottom:14px}input,textarea,select{display:block;width:100%;min-height:48px;margin-top:3px;padding:8px 12px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}textarea{min-height:150px;resize:vertical;line-height:1.8}
 .bk{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}.bk label{margin-bottom:8px}.bk img{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;border-radius:10px;background:var(--bg);margin-bottom:10px}
@@ -25,7 +25,7 @@ label{display:block;font-size:15px;color:var(--soft);margin-bottom:14px}input,te
 <div class="add"><button class="btn line" data-add="p">أضف نصاً</button><button class="btn line" data-add="pic">أضف صورة</button><button class="btn line" data-add="h">أضف عنواناً فرعياً</button><button class="btn line" data-add="vid">أضف فيديو</button></div>
 <input type="file" id="file" accept="image/*" hidden><button class="x" id="pv" style="width:100%">معاينة الدرس</button><div id="pb"></div></section></main>
 <div id="bar" hidden><button class="btn line" id="sd">حفظ كمسودة</button><button class="btn" id="sp">حفظ ونشر</button></div>
-<script src="firebase.js"></script><script src="lessons.js"></script>
+<script src="firebase.js"></script><script src="lessons.js?v=2"></script>
 <script type="module">
 const $=i=>document.getElementById(i),esc=LS.esc,ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let tm;const say=(x,stay)=>{$('msg').textContent=x;$('msg').hidden=!x;clearTimeout(tm);if(!stay)tm=setTimeout(()=>$('msg').hidden=true,5000)};

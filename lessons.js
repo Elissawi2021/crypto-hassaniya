@@ -20,6 +20,9 @@ window.LS = {
       return '';
     }).join('');
   },
+  /* الترجمة الإنجليزية في lessons-en.json: كل سطر عربي ومقابله. سطر عدّله المؤسس بلا ترجمة يبقى بالعربية */
+  async loadEn() { if (!this.EN) try { const r = await fetch('lessons-en.json'); if (r.ok) this.EN = await r.json(); } catch { } },
+  tr(s) { const D = this.EN; return D ? String(s ?? '').split('\n').map(l => { const k = l.trim(); return Object.hasOwn(D, k) ? D[k] : l; }).join('\n') : s; },
   async site(d) {
     const F = window.FB, r = await fetch(`https://firestore.googleapis.com/v1/projects/${F.projectId}/databases/(default)/documents/site/${encodeURIComponent(d)}?key=${F.apiKey}`);
     if (r.status === 404) return null; if (!r.ok) throw Error(r.status);
