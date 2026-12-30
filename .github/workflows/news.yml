@@ -1,0 +1,35 @@
+# يجمع عناوين الأخبار كل نصف ساعة ويضعها في فرع news، فلا يعاد بناء الموقع كل مرة
+name: news
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/news.py", ".github/workflows/news.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: news
+  cancel-in-progress: true
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Previous headlines
+        run: |
+          mkdir -p out
+          git fetch --depth 1 origin news && git show FETCH_HEAD:news.json > out/news.json || rm -f out/news.json
+      - name: Collect
+        run: python3 .github/news.py out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          git init -q -b news
+          git add -A
+          git -c user.name=news -c user.email=news@users.noreply.github.com commit -qm "news"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" news
