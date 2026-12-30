@@ -25,7 +25,7 @@ AUTH="""let cb;const mk=u=>u&&{uid:u,displayName:u,email:WHO[u],getIdToken:async
 TOK={u:b64({'alg':'none','type':'JWT'})+'.'+b64({'iss':'https://securetoken.google.com/demo-ch','aud':'demo-ch','iat':0,'exp':9999999999,'auth_time':0,'sub':u,'user_id':u,'email':m,'email_verified':True,'firebase':{'sign_in_provider':'custom','identities':{}}})+'.' for u,m in who.items()}
 def wrap(f):return f"import*as R from'{G}{f}?real';export*from'{G}{f}?real';const W={json.dumps(who)};export const getFirestore=a=>{{const d=R.getFirestore(a),u=localStorage.U;R.connectFirestoreEmulator(d,'127.0.0.1',8080,u?{{mockUserToken:{{sub:u,email:W[u],email_verified:true}}}}:undefined);return d}};"
 def ctx(b,u,size,lang='ar'):
-    c=b.new_context(viewport={'width':size[0],'height':size[1]},accept_downloads=True)
+    c=b.new_context(viewport={'width':size[0],'height':size[1]},accept_downloads=True,service_workers='block')
     c.add_init_script(f"if(location.port==='8123'&&!localStorage.i){{localStorage.i=1;localStorage.lang='{lang}';localStorage.next='{u or 'x'}';{'' if u in('z',None) else 'localStorage.agree1=localStorage.next;'}{'localStorage.U='+json.dumps(u) if u else ''}}}")
     c.route('**/firebase.js',lambda r:r.fulfill(body='window.FB={apiKey:"k",projectId:"demo-ch",authDomain:"a",appId:"1:1:web:1"}',content_type='text/javascript'))
     c.route(G+'firebase-auth.js',lambda r:r.fulfill(body=AUTH.replace('WHO[u]',json.dumps(who)+'[u]').replace('TOK[u]','('+json.dumps(TOK)+')[u]'),content_type='text/javascript',headers={'access-control-allow-origin':'*'}))
@@ -161,6 +161,12 @@ def main(p):
         O.locator('#t-pro [data-pr="7"]').click();O.wait_for_function("document.querySelector('#t-pro').textContent.includes('14 يوماً')",timeout=9000);O.click('[data-pd]');O.click('[data-pd]');O.wait_for_function("!document.querySelector('#t-pro .req')",timeout=9000);O.wait_for_timeout(800);assert not any('/pic-ad-' in d['name'] for d in ls('site'))
         N.reload();N.wait_for_function("!document.querySelector('#nav a[href=\"#promo\"]')&&document.querySelector('#hp').hidden",timeout=9000);return True
     step('business ad and contact form',promo)
+    def app():
+        N.goto(U);N.wait_for_selector('[data-app]:visible');N.evaluate('scrollTo(0,0)');N.wait_for_timeout(500);N.screenshot(path=OUT+'/24app.png');N.locator('[data-app]').first.click();N.wait_for_selector('#app-box[open]');N.screenshot(path=OUT+'/25help.png');N.click('#app-box button');N.wait_for_selector('#app-box',state='detached',timeout=3000);assert N.evaluate('document.documentElement.scrollWidth')==390,'wide'
+        c=br.new_context(viewport={'width':390,'height':780});g=c.new_page();g.goto(U);g.evaluate('navigator.serviceWorker.ready.then(()=>1)');g.wait_for_timeout(800)
+        er=c.new_cdp_session(g).send('Page.getInstallabilityErrors');mf=c.new_cdp_session(g).send('Page.getAppManifest');assert not mf['errors'],mf['errors']
+        c.set_offline(True);g.goto(U+'lessons.html');assert 'لا يوجد إنترنت' in g.inner_text('h1'),g.title();c.set_offline(False);g.goto(U+'lessons.html');assert 'لا يوجد' not in g.title();c.close();return 'install errors: '+str(er)
+    step('phone app',app)
     M=ctx(br,'b',sm,'en');M.goto(U+'chat.html');step('English',lambda:M.wait_for_selector('#room:visible',timeout=20000) is not None);M.wait_for_timeout(1500);M.screenshot(path=OUT+'/11en.png')
 try:
     with P() as p:main(p)
