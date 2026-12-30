@@ -1,0 +1,26 @@
+# يختبر قواعد الحماية كلما تغيرت، ويكتب النتيجة في الفرع checks
+name: rules
+on:
+  push:
+    paths: ["firestore.rules", ".github/rules-test/**", ".github/workflows/rules.yml"]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: test
+        run: |
+          mkdir /tmp/r && cp firestore.rules .github/rules-test/test.mjs /tmp/r && cd /tmp/r
+          echo '{"firestore":{"rules":"firestore.rules"},"emulators":{"firestore":{"port":8080}}}' > firebase.json
+          npm init -y >/dev/null && npm i firebase@10.14.1 @firebase/rules-unit-testing@3 firebase-tools@13 > npm.txt 2>&1 || { tail -30 npm.txt > rules.txt; exit 1; }
+          npx firebase emulators:exec --only firestore --project demo-ch "node test.mjs" > log.txt 2>&1 || { [ -f rules.txt ] || tail -60 log.txt > rules.txt; exit 1; }
+      - name: save
+        if: always()
+        run: |
+          git config user.name rules && git config user.email rules@users.noreply.github.com
+          git checkout --orphan checks && git rm -rfq . && cp /tmp/r/rules.txt . && git add rules.txt && git commit -qm "نتيجة اختبار القواعد" && git push -fq origin checks
