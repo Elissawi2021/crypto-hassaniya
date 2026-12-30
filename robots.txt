@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /members.html
+Disallow: /lesson-edit.html
+Sitemap: https://crypto.kiffaa.com/sitemap.xml
