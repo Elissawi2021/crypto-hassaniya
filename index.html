@@ -521,7 +521,7 @@ function studUI(){
   $('acc').textContent=mine?t('حسابي','My account'):t('دخول','Sign in');
   $('sq').placeholder=t('ابحث عن اسم','Search a name');$('sq').setAttribute('aria-label',$('sq').placeholder);
   const q=$('sq').value.trim().toLowerCase(),f=studs.filter(x=>!q||x.n.toLowerCase().includes(q)),v=q||allSt?f:f.slice(0,10);
-  $('l-st').innerHTML=v.map(x=>`<div class="rk ${x.i===mine?'me':''}"><b class="num">${x.r}</b><span><bdi>${esc(x.n)}</bdi>${x.i===mine?t(' (أنت)',' (you)'):''}</span><i role="img" aria-label="${x.s} ${t('نجوم','stars')}">${x.s?'⭐'.repeat(x.s):'🌱'}</i></div>`).join('')||`<p>${studs.length?t('لا يوجد اسم مطابق.','No matching name.'):t('لم يُضف أي طالب بعد. كن الأول.','No students yet. Be the first.')}</p>`;
+  $('l-st').innerHTML=v.map(x=>`<div class="rk ${x.i===mine?'me':''}"><b class="num">${x.r}</b><span><bdi>${esc(x.n)}</bdi>${x.i===mine?t(' (أنت)',' (you)'):''}</span><i role="img" aria-label="${x.s} ${t('نجوم','stars')}">${x.s?'⭐'.repeat(x.s):'🌱'}</i></div>`).join('')||`<p>${/^[+\d٠-٩\s-]{3,}$/.test(q)?($('lk').hidden?t('هذه الخانة للبحث بالاسم فقط. البحث بالرقم يُفتح قريباً.','This box searches names only. Search by number opens soon.'):t('هذه الخانة للبحث بالاسم. للبحث برقمك:','This box searches names. To search by number:')+` <button type="button" class="btn" id="tolk" style="margin-top:8px">${t('ابحث بهذا الرقم','Search this number')}</button>`):studs.length?t('لا يوجد اسم مطابق.','No matching name.'):t('لم يُضف أي طالب بعد. كن الأول.','No students yet. Be the first.')}</p>`;
   $('sall').hidden=!!q||studs.length<10;$('sall').textContent=allSt?t('أظهر العشرة الأوائل','Show the top ten'):t('أظهر كل الطلاب','Show all students');$('sq').hidden=studs.length<10;
 }
 async function loadSt(lim){
@@ -540,6 +540,7 @@ function lkUI(){
     :r.x?`<b><bdi>${esc(r.x.n)}</bdi></b><p class="s" role="img" aria-label="${r.x.s} ${t('نجوم','stars')}">${r.x.s?'⭐'.repeat(r.x.s):'🌱'}</p><p>${r.x.s?t('المستوى ','Level ')+r.x.s:t('في بداية الطريق','Starting out')} · ${t('ترتيبك','Your rank')} ${r.x.r} ${t('من','of')} ${studs.length}</p>`
     :`<b>${t('لست طالباً بعد','You are not a student yet')}</b><p>${t('هذا الرقم غير موجود في قائمة الطلاب. عليك إجراء الامتحان أولاً، وستُضاف نتيجتك تلقائياً.','This number is not in the student list. Take the test first and your result is added automatically.')}</p><a class="btn" href="exam.html">${t('ادخل من هنا للامتحان','Enter the test here')}</a><p style="margin-top:12px;font-size:15px">${t('امتحنت من قبل؟ جرّب الرقم الذي كتبته في الامتحان، مع رمز الدولة إن كان من خارج موريتانيا.','Already took it? Try the number you typed in the test, with the country code if it is not Mauritanian.')}</p>`)+'</div>';
 }
+$('l-st').addEventListener('click',e=>{if(e.target.id!=='tolk')return;$('lkn').value=$('sq').value;$('sq').value='';studUI();$('lk').requestSubmit();$('lk').scrollIntoView({block:'center'})});
 $('lk').addEventListener('submit',async e=>{e.preventDefault();if($('lkb').disabled)return;const h=await TEL.key($('lkn').value);if(!h){lkR={bad:1};return lkUI()}
   $('lkb').disabled=true;lkR={wait:1};lkUI();try{const i=await lkDoc(h);if(i&&!studs.some(x=>x.i===i))await loadSt(1000);lkR={x:i&&studs.find(x=>x.i===i)}
     if(lkR.x&&!full){await loadSt(1000);lkR.x=studs.find(x=>x.i===i)}}catch{lkR={err:1}}finally{$('lkb').disabled=false}lkUI()});
