@@ -148,6 +148,19 @@ def main(p):
     def home():
         N.goto(U+'#students');N.wait_for_selector('.rk',timeout=9000);N.fill('#lkn','33445566');N.click('#lkb');N.wait_for_function("document.querySelector('#lko').textContent.includes('زينب')",timeout=9000);return True
     step('visitor finds the new result by number',home)
+    def promo():
+        N.goto(U);N.wait_for_selector('#nav a[href="#contact"]',timeout=9000);assert not N.query_selector('#nav a[href="#promo"]') and not N.is_visible('#hp')
+        O.goto(U+'members.html');O.wait_for_selector('#v-boss:visible',timeout=20000);O.click('[data-tab=pro]');O.click('[data-pn]');O.fill('[data-p=n]','عطور كيفه');O.fill('[data-p=ar]','عطور أصلية وتوصيل داخل المدينة');O.click('#pfs');assert 'رقم واتساب' in O.inner_text('#msg'),O.inner_text('#msg')
+        O.fill('[data-p=w]','٢٢١٢٣٤٥٦');O.set_input_files('#pfi','/tmp/big.jpg');O.click('#pfs');O.wait_for_selector('#t-pro .req',timeout=15000);O.fill('#pp [data-p=price]','1000 أوقية لمدة 30 دقيقة');O.click('#pp .btn');O.wait_for_function("document.querySelector('#msg').textContent.includes('نُشرت الأسعار')",timeout=9000);O.screenshot(path=OUT+'/18panel.png',full_page=True)
+        N.reload();N.wait_for_selector('#hp img[src^=data]:visible',timeout=9000);N.wait_for_timeout(500);N.screenshot(path=OUT+'/19home.png');N.click('#hp');N.wait_for_selector('#l-promo img[src^=data]:visible',timeout=9000);assert 'wa.me/22222123456' in N.get_attribute('#l-promo a','href');N.screenshot(path=OUT+'/20promo.png',full_page=True)
+        N.click('[data-adme]');N.wait_for_selector('#ctd:visible');assert N.is_checked('[name=ck][value=a]');N.screenshot(path=OUT+'/21contact.png',full_page=True);N.check('[name=ck][value=s]');assert '1000' in N.inner_text('#cti');N.screenshot(path=OUT+'/22session.png',full_page=True)
+        N.evaluate("window.open=u=>{window.__u=u}");N.click('#ct button');assert N.evaluate('window.__u')is None;N.fill('#ctm','كيف أحمي محفظتي؟');N.fill('#cth','المساء');N.click('#ct button');u=urllib.request.unquote(N.evaluate('window.__u'));assert u.startswith('https://wa.me/22248886188?text=') and 'جلسة' in u and 'المساء' in u and 'محفظتي' in u,u
+        assert N.evaluate('document.documentElement.scrollWidth')==390
+        N.click('#lang');N.wait_for_timeout(300);assert 'private lesson' in N.inner_text('#cti');N.screenshot(path=OUT+'/23en.png',full_page=True);N.click('#lang')
+        assert rq('PATCH',D+'/site/promo',{'fields':{'json':val('{}')}},{})[0]==403
+        O.locator('#t-pro [data-pr="7"]').click();O.wait_for_function("document.querySelector('#t-pro').textContent.includes('14 يوماً')",timeout=9000);O.click('[data-pd]');O.click('[data-pd]');O.wait_for_function("!document.querySelector('#t-pro .req')",timeout=9000);O.wait_for_timeout(800);assert not any('/pic-ad-' in d['name'] for d in ls('site'))
+        N.reload();N.wait_for_function("!document.querySelector('#nav a[href=\"#promo\"]')&&document.querySelector('#hp').hidden",timeout=9000);return True
+    step('business ad and contact form',promo)
     M=ctx(br,'b',sm,'en');M.goto(U+'chat.html');step('English',lambda:M.wait_for_selector('#room:visible',timeout=20000) is not None);M.wait_for_timeout(1500);M.screenshot(path=OUT+'/11en.png')
 try:
     with P() as p:main(p)

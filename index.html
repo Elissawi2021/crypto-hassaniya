@@ -90,6 +90,7 @@ html[lang=en] h1{font:600 clamp(38px,8vw,72px)/1.15 "Readex Pro",sans-serif}
 <h1 data-en="Crypto Hassaniya">كريبتو حسانية</h1>
 <p data-en="The easiest way to learn about digital currencies">أسهل الطرق لتعلم العملات الرقمية</p>
 <div class="go"><a class="btn" href="#exchanges" data-en="Sign-up links">روابط التسجيل</a><a class="btn line" href="#calc" data-en="Calculate profit">احسب ربحك</a><a class="btn chat" href="chat.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg><span data-en="Student chat">دردشة الطلاب</span></a></div>
+<a id="hp" href="#promo" hidden></a>
 </div>
 <svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2d52"/><stop offset="1" stop-color="#b8687a"/></linearGradient><linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#94506c"/><stop offset="1" stop-color="#6b3b5f"/></linearGradient></defs>
@@ -243,6 +244,23 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:11px 6px
 <div id="l-ads"></div>
 <p style="margin-top:20px"><a class="btn" href="members.html#ad" data-en="Post your ad">انشر إعلانك</a></p>
 </div></section>
+<style>
+#hp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;max-width:460px;margin:22px auto 6px;padding:10px 14px;background:#fff8f0;color:var(--dark);border-radius:16px;text-decoration:none;text-align:start}#hp[hidden]{display:none}
+#hp img{width:72px;height:72px;object-fit:cover;border-radius:10px}#hp span{grid-column:-2/-1}#hp span>*{display:block;line-height:1.5}#hp small{font-size:13px;color:#6b4a3a}#hp b{font-size:17px;font-weight:600}#hp i{font-style:normal;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr{overflow:hidden}.pr .pi{display:block;width:calc(100% + 36px);max-width:none;height:auto;max-height:420px;object-fit:cover;margin:-18px -18px 6px;background:var(--bg)}.ad.pr .k{background:#f3dcc8;color:var(--dark)}.pr p{overflow-wrap:anywhere}
+.pb{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}.pb .btn{flex:1 1 auto;margin:0}
+#ct{max-width:640px}#ct fieldset{border:0;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}#ct legend{padding:0;margin-bottom:8px;font-weight:600}
+.ck{position:relative;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 14px;border-radius:14px;background:var(--card);cursor:pointer}.ck input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--accent)}.ck:has(:checked){background:var(--sand);color:var(--dark);color-scheme:light}.ck:has(:checked) input{accent-color:var(--sky)}.ck span{font-weight:600;line-height:1.4}.ck small{display:block;font-weight:400;font-size:14px}.ck:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+#cti{margin:0 0 18px;padding-inline-start:20px;color:var(--soft)}#cti li{margin-bottom:6px}#cti b{color:var(--ink);font-weight:600}
+#ct .fl{display:block;margin-bottom:14px}#ct [hidden]{display:none}#ct .fl>span{display:block;margin-bottom:4px}#ct .fl input,#ct textarea,#ct select{display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);min-height:48px;padding:10px 14px;border:1.5px solid #8b6d86;border-radius:12px;background:var(--bg)}#ct textarea{min-height:120px;resize:vertical}
+#cte{color:#ffb0a6;min-height:1.7em}
+</style>
+<section class="band" id="promo"><div class="in">
+<h2 data-en="Ads">إعلانات تجارية</h2>
+<p class="lead" data-en="Posted by their owners. The site receives no money for the goods and does not guarantee them, so check before you pay.">إعلانات من أصحابها. الموقع لا يستلم ثمن البضاعة ولا يضمنها، فتحقق قبل أن تدفع.</p>
+<div class="ads" id="l-promo"></div>
+<p style="margin-top:24px"><a class="btn" href="#contact" data-adme data-en="Advertise here">ضع إعلانك هنا</a></p>
+</div></section>
 <section class="band" id="calc"><div class="in">
 <h2 data-en="Investor calculator">حاسبة المستثمر</h2>
 <p class="lead" data-en="Enter your entry price, your amount and the price you expect. The numbers shown are an example; replace them with yours.">أدخل سعر الدخول والمبلغ والسعر الذي تتوقعه. الأرقام الظاهرة مثال، غيّرها بأرقامك.</p>
@@ -315,11 +333,30 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--soft);font-
 <p class="lead" data-en="If the content helped you, you can send a gift to one of these wallets. Send only on the network written next to the address; a transfer on another network may be lost.">إذا أفادك المحتوى يمكنك إرسال هدية إلى إحدى هذه المحافظ. أرسل فقط على الشبكة المكتوبة بجانب العنوان، فالتحويل على شبكة أخرى قد يضيع.</p>
 <div class="wal" id="l-wal"></div>
 </div></section>
+<section class="band" id="contact"><div class="in">
+<h2 data-en="Contact">اتصل بنا</h2>
+<p class="lead" data-en="Choose the reason and write your message. WhatsApp opens with it ready, and you press send.">اختر السبب واكتب رسالتك. يُفتح واتساب ورسالتك جاهزة، فتضغط إرسال.</p>
+<form id="ct" autocomplete="off" novalidate>
+<fieldset><legend data-en="Reason">السبب</legend>
+<label class="ck"><input type="radio" name="ck" value="q" checked><span><span data-en="Question or problem">سؤال أو مشكلة</span><small data-en="Free">مجاني</small></span></label>
+<label class="ck"><input type="radio" name="ck" value="s"><span><span data-en="Private lesson">جلسة خاصة معي</span><small data-en="Paid">مدفوعة</small></span></label>
+<label class="ck"><input type="radio" name="ck" value="a"><span><span data-en="Place an ad">أريد إعلاناً</span><small data-en="Paid">مدفوع</small></span></label></fieldset>
+<ul id="cti"></ul>
+<label class="fl"><span data-en="Your name">اسمك</span><input id="ctn" maxlength="40" autocomplete="name"></label>
+<label class="fl" id="ctw" hidden><span data-en="Time that suits you">الوقت المناسب لك</span><input id="cth" maxlength="60"></label>
+<label class="fl" id="ctd" hidden><span data-en="Duration">مدة الإعلان</span><select id="ctu"><option data-en="One week">أسبوع</option><option data-en="Two weeks">أسبوعان</option><option data-en="One month">شهر</option></select></label>
+<label class="fl"><span id="ctl"></span><textarea id="ctm" maxlength="800"></textarea></label>
+<p id="cte" role="status"></p>
+<button class="btn" data-en="Send on WhatsApp">أرسل عبر واتساب</button>
+</form>
+<div class="warn" style="margin-top:26px;max-width:640px"><b data-en="Beware of impersonators">احذر من ينتحل اسمي</b><p><span data-en="Agreement and payment happen only through this number:">الاتفاق والدفع عبر هذا الرقم وحده:</span> <bdi dir="ltr">+222 48 88 61 88</bdi>. <span data-en="Never send anyone your recovery phrase or private key.">ولا ترسل لأحد كلمات الاسترداد أو المفتاح الخاص.</span></p></div>
+</div></section>
 </main></div>
 <footer><p data-en="Prepared and presented by Didi Issawi. Educational content, not financial advice.">إعداد وتقديم: ديدي العيساوي. محتوى تعليمي وليس نصيحة مالية.</p><p><a href="privacy.html" data-en="Privacy and terms">الخصوصية والشروط</a></p></footer>
 
 <script src="data.js?v=3"></script>
-<script src="menu.js?v=3"></script>
+<script src="menu.js?v=4"></script>
+<script src="promo.js?v=1"></script>
 <script src="firebase.js"></script>
 <script src="tel.js?v=3"></script>
 <script>
@@ -331,7 +368,7 @@ let L=store('lang')==='en'?'en':'ar';
 const t=(a,e)=>L==='ar'?a:e;
 /* كل عنوان في القائمة يعرض قسمه وحده في الوسط */
 let menu=MENU.fix(),noPx=false,stAsked=false,studBad=false;
-const shown=()=>menu.filter(m=>!m.off&&(live||!['students','ads','chat'].includes(m.k))&&!(noPx&&m.k==='prices')&&!(m.k==='support'&&!DATA.wallets.some(w=>w.address)));
+const shown=()=>menu.filter(m=>!m.off&&(live||!['students','ads','chat'].includes(m.k))&&!(m.k==='promo'&&!PROMO.n)&&!(noPx&&m.k==='prices')&&!(m.k==='support'&&!DATA.wallets.some(w=>w.address)));
 function open(keep){
   const h=location.hash.slice(1),ok=k=>shown().some(m=>m.k===k),id=h&&h!=='lessons'&&ok(h)&&$(h)?h:'home';
   for(const x of document.querySelectorAll('#main>section'))x.classList.toggle('on',x.id===id);
@@ -581,7 +618,7 @@ async function lsnUI(){
 }
 async function remote(){
   if(!live)return;
-  await Promise.all([site('content').then(c=>{adopt(c);store('content',JSON.stringify(c));show();load()}).catch(()=>{}),
+  await Promise.all([PROMO.load(site,()=>{PROMO.lang(L);navUI()}),site('content').then(c=>{adopt(c);store('content',JSON.stringify(c));show();load()}).catch(()=>{}),
   site('lessons').then(l=>{if(!Array.isArray(l)||!l.length)return;lsns=l;lsnUI()}).catch(()=>{})]);
 }
 if(live)try{adopt(JSON.parse(store('content')))}catch{}
@@ -589,7 +626,7 @@ if(live)try{adopt(JSON.parse(store('content')))}catch{}
 function show(){
   document.documentElement.lang=L;document.documentElement.dir=t('rtl','ltr');
   for(const[e,a,b]of fixed)e.textContent=t(a,b);
-  navUI();if(ads||adBad)adsUI();$('lang').textContent=t('English','العربية');$('lang').lang=t('en','ar');
+  PROMO.lang(L);navUI();if(ads||adBad)adsUI();$('lang').textContent=t('English','العربية');$('lang').lang=t('en','ar');
   lists();calc();prices();rows();dca();tape();hitsUI();coinUI();studUI();lkUI();lsnUI();window.NEWS?.lang(L);$('q').placeholder=t('مثال: BTC أو بيتكوين','Example: BTC or Bitcoin');$('q').setAttribute('aria-label',t('ابحث عن عملة','Search for a coin'));
 }
 $('lang').addEventListener('click',()=>{L=t('en','ar');store('lang',L);show()});
