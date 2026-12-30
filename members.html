@@ -83,6 +83,7 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <script src="menu.js?v=3"></script>
 <script src="firebase.js"></script>
 <script src="tel.js?v=3"></script>
+<script src="agree.js?v=1"></script>
 <script type="module">
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
@@ -108,7 +109,7 @@ const readJson=async(c,i)=>{const d=await S.getDoc(ref(c,i));return d.exists()?J
 const writeJson=(c,i,v)=>S.setDoc(ref(c,i),{json:JSON.stringify(v),at:S.serverTimestamp()});
 const why=e=>({'permission-denied':t('ليست لديك صلاحية لهذه الخطوة.','You do not have permission for this.'),'auth/unauthorized-domain':'أضف crypto.kiffaa.com إلى Authorized domains في Firebase.','auth/popup-blocked':t('المتصفح منع نافذة الدخول. اسمح بها ثم حاول من جديد.','The browser blocked the sign-in window. Allow it and try again.'),'auth/popup-closed-by-user':t('أُغلقت نافذة الدخول قبل إكماله.','The sign-in window was closed early.'),'auth/cancelled-popup-request':''}[e?.code]??t('لم تنجح العملية. حاول مرة أخرى.','That did not work. Try again.')+(e?.code?` (${e.code})`:''));
 const run=async(b,f)=>{if(b.disabled)return;b.disabled=true;try{await f()}catch(e){console.error(e);const m=why(e);if(m)say(m,true)}finally{b.disabled=false}};
-$('go').onclick=()=>run($('go'),()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()));
+$('go').onclick=()=>run($('go'),async()=>{if(await AGREE.before())await U.signInWithPopup(auth,new U.GoogleAuthProvider())});
 $('out').onclick=()=>{if(dirtyAny()&&$('out').dataset.sure!=='1'){$('out').dataset.sure='1';say('عندك تعديلات لم تُحفظ. اضغط «خروج» مرة أخرى لتركها.');return}ls('me',null);U.signOut(auth)};
 
 let me=null,board=[],results={},content=null,dirty={stu:false,con:false},tab='req',saved={};
@@ -119,6 +120,7 @@ U.onAuthStateChanged(auth,async u=>{
   me=u;$('out').hidden=!u;$('who').textContent=u?(u.displayName||''):'';dirty={stu:false,con:false};$('bar').hidden=true;delete $('out').dataset.sure;
   if(!u){view('in');return}
   view('load');
+  if(!await AGREE.user(u.uid))return U.signOut(auth);
   try{
     let boss=false;try{await S.getDoc(ref('private','results'));boss=true}catch(e){if(e.code!=='permission-denied')throw e}
     ls('me',u.uid);

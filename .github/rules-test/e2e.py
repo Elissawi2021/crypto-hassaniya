@@ -26,7 +26,7 @@ TOK={u:b64({'alg':'none','type':'JWT'})+'.'+b64({'iss':'https://securetoken.goog
 def wrap(f):return f"import*as R from'{G}{f}?real';export*from'{G}{f}?real';const W={json.dumps(who)};export const getFirestore=a=>{{const d=R.getFirestore(a),u=localStorage.U;R.connectFirestoreEmulator(d,'127.0.0.1',8080,u?{{mockUserToken:{{sub:u,email:W[u],email_verified:true}}}}:undefined);return d}};"
 def ctx(b,u,size,lang='ar'):
     c=b.new_context(viewport={'width':size[0],'height':size[1]},accept_downloads=True)
-    c.add_init_script(f"if(location.port==='8123'&&!localStorage.i){{localStorage.i=1;localStorage.lang='{lang}';localStorage.next='{u or 'x'}';{'localStorage.U='+json.dumps(u) if u else ''}}}")
+    c.add_init_script(f"if(location.port==='8123'&&!localStorage.i){{localStorage.i=1;localStorage.lang='{lang}';localStorage.next='{u or 'x'}';{'' if u in('z',None) else 'localStorage.agree1=localStorage.next;'}{'localStorage.U='+json.dumps(u) if u else ''}}}")
     c.route('**/firebase.js',lambda r:r.fulfill(body='window.FB={apiKey:"k",projectId:"demo-ch",authDomain:"a",appId:"1:1:web:1"}',content_type='text/javascript'))
     c.route(G+'firebase-auth.js',lambda r:r.fulfill(body=AUTH.replace('WHO[u]',json.dumps(who)+'[u]').replace('TOK[u]','('+json.dumps(TOK)+')[u]'),content_type='text/javascript',headers={'access-control-allow-origin':'*'}))
     for f in('firebase-firestore.js','firebase-firestore-lite.js'):
@@ -134,7 +134,7 @@ def main(p):
     # الامتحان كاملاً: رقم مستعمل، ثم 40 سؤالاً و5 كتابية، ثم الترتيب
     Z=ctx(br,'z',sm)
     def exam():
-        Z.goto(U+'exam.html');Z.wait_for_selector('#entry:visible',timeout=20000);Z.screenshot(path=OUT+'/12exam.png');Z.fill('#name','زينب محمد');Z.fill('#phone','22123456');Z.check('#agree');Z.click('#start');Z.wait_for_selector('#dup:visible',timeout=9000);Z.screenshot(path=OUT+'/13dup.png')
+        Z.goto(U+'exam.html');Z.wait_for_selector('#agree-box[open]',timeout=20000);Z.screenshot(path=OUT+'/17agree.png');assert Z.is_disabled('#agree-box [data-y]') and not Z.is_visible('#entry');Z.click('#agree-box [data-n]');Z.wait_for_selector('#gate-go:visible',timeout=20000);Z.click('#gate-go');Z.wait_for_selector('#agree-box[open]');Z.keyboard.press('Escape');Z.wait_for_timeout(300);assert Z.evaluate('localStorage.U')is None;Z.click('#gate-go');Z.check('#agree-box input');Z.click('#agree-box [data-y]');Z.wait_for_selector('#entry:visible',timeout=20000);assert not Z.query_selector('#agree-box');Z.screenshot(path=OUT+'/12exam.png');Z.fill('#name','زينب محمد');Z.fill('#phone','22123456');Z.check('#agree');Z.click('#start');Z.wait_for_selector('#dup:visible',timeout=9000);Z.screenshot(path=OUT+'/13dup.png')
         Z.fill('#phone','٣٣٤٤٥٥٦٦');Z.click('#start');Z.wait_for_selector('#s-exam:visible',timeout=9000);Z.click('.opt');Z.click('#confirm');Z.click('#real-start');Z.wait_for_function("document.querySelector('#qnum').textContent.startsWith('01')",timeout=9000);put('attempts/z',{'n':'زينب محمد','at':ts(1)})
         for i in range(40):Z.locator('.opt').nth(i%4).click();Z.click('#confirm')
         for v in('2021','3','التعلم','الشبكة نفسها','لأن القواعد ثابتة'):Z.wait_for_selector('#open-ans:visible');Z.fill('#open-ans',v);Z.click('#confirm')

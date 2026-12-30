@@ -52,9 +52,9 @@ form{flex:none;background:var(--sky);padding:8px max(3vw,10px) max(8px,env(safe-
 </main>
 <dialog id="view"></dialog>
 <script src="firebase.js"></script>
-<script src="tel.js?v=3"></script>
+<script src="tel.js?v=3"></script><script src="agree.js?v=1"></script>
 <script type="module">
-import * as C from './club.js?v=2';
+import * as C from './club.js?v=3';
 const{t,esc}=C,$=i=>document.getElementById(i);
 document.documentElement.lang=C.EN?'en':'ar';document.documentElement.dir=t('rtl','ltr');document.title=t('دردشة طلاب كريبتو حسانية','Crypto Hassaniya student chat');
 $('h').textContent=t('دردشة الطلاب','Student chat');$('back').setAttribute('aria-label',t('ارجع إلى الموقع','Back to the site'));

@@ -22,7 +22,7 @@ export async function start(live,cb){
   if(!F.projectId||!F.apiKey)throw Error('off');
   const[A,u,s]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+(live?'firebase-firestore.js':'firebase-firestore-lite.js'))]);
   U=u;S=s;const app=A.initializeApp(F);auth=U.getAuth(app);db=S.getFirestore(app);
-  U.onAuthStateChanged(auth,async x=>{me=null;if(!x)return cb(null);try{await load(x);cb(me)}catch(e){console.error(e);cb({err:e})}});
+  U.onAuthStateChanged(auth,async x=>{me=null;if(!x)return cb(null);if(!await AGREE.user(x.uid))return U.signOut(auth);try{await load(x);cb(me)}catch(e){console.error(e);cb({err:e})}});
 }
 async function load(x){
   const u=x.uid,[st,mk,mb,bo]=await Promise.all([S.getDoc(ref('students',u)),S.getDoc(ref('chatters',u)),S.getDoc(ref('members',u)),S.getDoc(ref('private','ping')).then(()=>true,e=>{if(e.code==='permission-denied')return false;throw e})]);
@@ -33,7 +33,7 @@ async function load(x){
   if(me.ok&&!bo){const p=await S.getDoc(ref('pace',u));pace=p.exists()?p.data():null}
 }
 export const link=n=>TEL.link(S,db,me.x,n);
-export const login=()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()),logout=()=>U.signOut(auth);
+export const login=async()=>{if(await AGREE.before())await U.signInWithPopup(auth,new U.GoogleAuthProvider())},logout=()=>U.signOut(auth);
 export const why=e=>typeof e==='string'?e:({'resource-exhausted':t('وصلنا إلى حد اليوم المجاني. تعود الخدمة غداً.','The free daily limit is reached. It is back tomorrow.'),'permission-denied':t('لم يُقبل الإرسال. حدّث الصفحة، وتأكد أن ساعة هاتفك صحيحة.','It was not accepted. Refresh the page and check that your phone clock is right.'),'auth/popup-blocked':t('المتصفح منع نافذة الدخول. اسمح بها ثم حاول من جديد.','The browser blocked the sign-in window. Allow it and try again.'),'auth/popup-closed-by-user':t('أُغلقت نافذة الدخول قبل إكماله.','The sign-in window was closed early.'),'auth/cancelled-popup-request':''}[e?.code]??t('تعذر الاتصال. تحقق من الإنترنت ثم حاول من جديد.','Could not connect. Check your internet and try again.'));
 export function check(s){
   if(secret(s))throw t('يبدو أن في رسالتك كلمات استرداد أو مفتاحاً خاصاً. لم نرسلها. لا تكتبها لأحد أبداً، ومن عرفها يأخذ أموالك.','Your message looks like a recovery phrase or private key. We did not send it. Never share it with anyone.');
