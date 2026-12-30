@@ -60,7 +60,7 @@ html[lang=en] header>a:first-child{font:600 19px/1.4 "Readex Pro",sans-serif}
 #side nav{position:sticky;top:48px;max-height:calc(100dvh - 48px);overflow-y:auto;padding:14px 12px;display:grid;gap:4px;scrollbar-width:thin}
 #side a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;text-decoration:none;font-size:16px;line-height:1.35}
 #side a:hover{background:var(--card)}#side a[aria-current]{background:var(--accent);color:var(--dark);font-weight:600}
-main>section{display:none;min-height:calc(100dvh - 108px)}main>section.on{display:block}
+main>section{scroll-margin-top:120px;display:none;min-height:calc(100dvh - 108px)}main>section.on{display:block}
 #home{background:var(--sky);text-align:center;overflow:hidden}#home.on{display:flex;flex-direction:column}#home svg{flex:1 0 auto}
 @media (max-width:760px){
 #app{grid-template-columns:94px minmax(0,1fr)}#side nav{padding:8px 5px}#side a{padding:6px 8px;font-size:14px;min-height:46px}
