@@ -24,11 +24,15 @@ window.PROMO=(()=>{
     $('ctl').textContent=k==='s'?t('ماذا تريد أن تتعلم؟','What do you want to learn?'):k==='a'?t('ما بضاعتك أو خدمتك؟','What do you sell or offer?'):t('رسالتك','Your message');
     $('ctw').hidden=k!=='s';$('ctd').hidden=k!=='a';
   }
-  $('ct').addEventListener('change',kind);
+  $('ct').addEventListener('change',kind);$('ct').addEventListener('input',()=>{$('ctb').hidden=true});
   $('ct').addEventListener('submit',e=>{e.preventDefault();const k=now(),v=i=>$(i).value.trim(),m=v('ctm');if(m.length<3){$('cte').textContent=t('اكتب رسالتك أولاً.','Write your message first.');return $('ctm').focus()}$('cte').textContent='';
     const o=[k==='s'?t('طلب جلسة تعليمية خاصة','Private lesson request'):k==='a'?t('طلب إعلان في الموقع','Ad request'):t('رسالة من الموقع','Message from the site')];
     if(v('ctn'))o.push(t('الاسم: ','Name: ')+v('ctn'));if(k==='s'&&v('cth'))o.push(t('الوقت المناسب: ','Preferred time: ')+v('cth'));if(k==='a')o.push(t('المدة: ','Duration: ')+$('ctu').selectedOptions[0].textContent);o.push('',m);
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(o.join('\n'))}`,'_blank','noopener')});
+    const msg=o.join('\n'),q=encodeURIComponent(msg),url=`https://wa.me/${WA}?text=${q}`,b=$('ctb');
+    /* بديل ظاهر: التطبيق المثبت ومتصفح تيك توك وفيسبوك قد تمنع فتح واتساب */
+    b.hidden=false;b.innerHTML=`<b>${t('لم يُفتح واتساب؟','WhatsApp did not open?')}</b><p>${t('رسالتك محفوظة هنا. جرّب إحدى الطريقتين، ثم اضغط إرسال داخل واتساب:','Your message is still here. Try one of these, then press send inside WhatsApp:')}</p><p class="pb"><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${t('افتح بطريقة أخرى','Open another way')}</a><button type="button" class="btn line">${t('انسخ الرسالة','Copy the message')}</button></p><p>${t('وإن نسختها فأرسلها إلى','If you copy it, send it to')} <bdi dir="ltr">+222 48 88 61 88</bdi></p>`;
+    b.querySelector('button').onclick=async x=>{const y=x.currentTarget;try{await navigator.clipboard.writeText(msg)}catch{const a=document.createElement('textarea');a.value=msg;document.body.append(a);a.select();document.execCommand('copy');a.remove()}y.textContent=t('نُسخت','Copied')};
+    if(/Android|iPhone|iPad|iPod/.test(navigator.userAgent))window.open(`whatsapp://send?phone=${WA}&text=${q}`,'_self');else window.open(url,'_blank','noopener')});
   document.addEventListener('click',e=>{if(e.target.closest('[data-adme]')){$('ct').querySelector('[value=a]').checked=true;kind()}});
   const take=j=>{if(j&&typeof j==='object')D=j};
   return{
