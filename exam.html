@@ -714,7 +714,7 @@ applyWindow();
 })();
 </script>
 <script src="firebase.js"></script>
-<script src="tel.js?v=3"></script>
+<script src="tel.js?v=3"></script><script src="agree.js?v=1"></script>
 <script type="module">
 const $=i=>document.getElementById(i),F=window.FB||{},msg=x=>$('gate-msg').textContent=x;
 if(!F.projectId||!F.apiKey)msg('الامتحان على الموقع يُفتح قريباً.');
@@ -739,11 +739,12 @@ window.KH={
     try{return (await S.getCount(S.query(S.collection(db,'students'),S.where('r','>',r.level*100+r.correct)))).data().count+1}catch{return 0}
   }
 };
-$('gate-go').onclick=async()=>{try{await U.signInWithPopup(auth,new U.GoogleAuthProvider())}catch(e){console.error(e);if(e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/popup-blocked'?'المتصفح منع نافذة الدخول. اسمح بها ثم حاول من جديد.':'لم يكتمل الدخول. حاول مرة أخرى'+(e.code?` (${e.code})`:'')+'.')}};
+$('gate-go').onclick=async()=>{if(!await AGREE.before())return;try{await U.signInWithPopup(auth,new U.GoogleAuthProvider())}catch(e){console.error(e);if(e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/popup-blocked'?'المتصفح منع نافذة الدخول. اسمح بها ثم حاول من جديد.':'لم يكتمل الدخول. حاول مرة أخرى'+(e.code?` (${e.code})`:'')+'.')}};
 U.onAuthStateChanged(auth,async u=>{
   if(me){if(!u||u.uid!==me.uid)location.reload();return}
   if(!u){msg('الدخول بحساب Google يحفظ نتيجتك ويضيفك إلى ترتيب الطلاب. اقرأ سياسة الخصوصية أسفله.');$('gate-go').hidden=false;return}
   $('gate-go').hidden=true;msg('جارٍ التحميل…');
+  if(!await AGREE.user(u.uid))return U.signOut(auth);
   try{const[s,a]=await Promise.all([has('students',u.uid),has('attempts',u.uid)]);me=u;localStorage.setItem('me',u.uid);window.KHopen(u,s?'done':a?'cut':'')}
   catch(e){console.error(e);msg('تعذر الاتصال. أعد فتح الصفحة.')}
 });
