@@ -296,7 +296,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--soft);font-
 </main></div>
 <footer><p data-en="Prepared and presented by Didi Issawi. Educational content, not financial advice.">إعداد وتقديم: ديدي العيساوي. محتوى تعليمي وليس نصيحة مالية.</p></footer>
 
-<script src="data.js"></script>
+<script src="data.js?v=2"></script>
 <script src="firebase.js"></script>
 <script>
 /* الروابط والحسابات والعناوين كلها في ملف data.js */
@@ -485,7 +485,7 @@ $('coin').addEventListener('click',e=>{if(e.target.id==='cu')setEntry(coin.marke
 const FBC=window.FB||{},live=!!(FBC.projectId&&FBC.apiKey),mine=store('me');
 let studs=[],allSt=false,full=false;
 const site=async d=>{const j=await get(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FBC.projectId)}/databases/(default)/documents/site/${d}?key=${encodeURIComponent(FBC.apiKey)}`);return JSON.parse(j.fields.json.stringValue)};
-function adopt(c){for(const k of['coins','learn','exchanges','cards','tools','social','wallets'])if(Array.isArray(c?.[k]))DATA[k]=c[k].filter(x=>x&&typeof x==='object'&&(x.name||x.ar||x.coin||x.symbol));$('bad').hidden=true;needQr()}
+function adopt(c){window.addNew?.(c);for(const k of['coins','learn','exchanges','cards','tools','social','wallets'])if(Array.isArray(c?.[k]))DATA[k]=c[k].filter(x=>x&&typeof x==='object'&&(x.name||x.ar||x.coin||x.symbol));$('bad').hidden=true;needQr()}
 function studUI(){
   $('students').hidden=$('nst').hidden=!live;$('acc').hidden=!live;if(!live)return;
   $('acc').textContent=mine?t('حسابي','My account'):t('دخول','Sign in');

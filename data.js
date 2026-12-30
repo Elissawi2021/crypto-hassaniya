@@ -53,6 +53,9 @@ window.DATA = {
     {name:"CoinGlass", url:"https://www.coinglass.com", code:"", ar:"موقع لبيانات العقود الآجلة: التصفيات وخرائطها ومعدل التمويل والعقود المفتوحة. يبين لك أين يتركز المتداولون بالرافعة.", en:"Futures data: liquidations and heatmaps, funding rates and open interest. It shows where leveraged traders are concentrated."},
     {name:"DefiLlama", url:"https://defillama.com", code:"", ar:"موقع مجاني يقيس الأموال المودعة في الشبكات وتطبيقات التمويل اللامركزي، مع الرسوم والإيرادات والعملات المستقرة.", en:"A free site that measures the money deposited in chains and DeFi apps, along with fees, revenue and stablecoins."},
     {name:"Tokenomist", url:"https://tokenomist.ai", code:"", ar:"موقع متخصص في مواعيد فتح العملات المقفلة. يبين كم عملة ستدخل السوق ومتى ولمن تذهب، لأن الفتح الكبير قد يضغط على السعر.", en:"A site dedicated to token unlocks. It shows how many tokens will enter the market, when and to whom, since a big unlock can weigh on the price."},
+    {name:"Chainspect", url:"https://chainspect.app", code:"", ar:"موقع يقارن الشبكات نفسها، مثل سولانا وإيثيريوم وترون: كم معاملة تنفذ في الثانية فعلياً، وكم يستغرق تأكيدها، مع رسومها ومدى لامركزيتها.", en:"Compares the blockchains themselves, such as Solana, Ethereum and Tron: real transactions per second, confirmation time, fees and decentralization."},
+    {name:"DropsTab", url:"https://dropstab.com", code:"", ar:"موقع يجمع أسعار العملات مع مواعيد فتح العملات المقفلة وجولات التمويل والمستثمرين في كل مشروع. يفيدك لدراسة المشروع قبل الشراء.", en:"Combines coin prices with token unlock dates, funding rounds and the investors behind each project. Useful for research before you buy."},
+    {name:"DeBank", url:"https://debank.com", code:"", ar:"موقع لمتابعة المحافظ اللامركزية على إيثيريوم والشبكات المتوافقة معه. ألصق عنوان أي محفظة لترى عملاتها ومعاملاتها، دون ربط محفظتك. لا تكتب فيه عبارتك السرية أبداً.", en:"Tracks decentralized wallets on Ethereum and compatible networks. Paste any wallet address to see its coins and transactions without connecting your own. Never type your recovery phrase there."},
     {name:"Fear & Greed Index", url:"https://alternative.me/crypto/fear-and-greed-index/", code:"", ar:"مؤشر من 0 إلى 100 يقيس شعور السوق. الرقم المنخفض يعني خوفاً والمرتفع يعني طمعاً. يصف الحالة ولا يتوقع السعر.", en:"A 0 to 100 score of market mood: low means fear, high means greed. It describes the mood and does not predict prices."},
   ],
 
@@ -71,4 +74,16 @@ window.DATA = {
     {coin:"USDT", net:"BEP20 (BNB Smart Chain)", address:""},
     {coin:"BTC", net:"Bitcoin", address:""},
   ],
+};
+
+/* مواقع أضيفت بعد أن حفظ المؤسس محتواه من اللوحة: تُضاف مرة واحدة إلى المحتوى المحفوظ.
+   بعد أول حفظ من اللوحة يصبح v = 2 فيبقى ما حذفه المؤسس محذوفاً. */
+window.addNew = c => {
+  if (!c || c.v >= 2 || !Array.isArray(c.tools)) return c;
+  for (const n of ["Chainspect", "DropsTab", "DeBank"]) {
+    const x = window.DATA.tools.find(t => t.name === n);
+    if (x && !c.tools.some(t => String(t?.name).toLowerCase() === n.toLowerCase() || String(t?.url).includes(new URL(x.url).hostname))) c.tools.push({...x});
+  }
+  c.v = 2;
+  return c;
 };
