@@ -32,7 +32,7 @@ service cloud.firestore {
     }
 
     // رقم نسخة القواعد: تعرف به لوحة المؤسس أن المنشور هو الأحدث
-    match /rules/v7 {
+    match /rules/v8 {
       allow get: if true;
     }
     // محتوى الموقع: يقرؤه الجميع ويكتبه المؤسس
@@ -43,13 +43,18 @@ service cloud.firestore {
     function print(p) {
       return hashing.sha256('crypto-hassaniya:' + p).toHexString().lower();
     }
-    /* ربط نتيجة قديمة بحساب بلا انتظار: رقم مسجل لطالب ليس له حساب (معرفه r-)، ولم يقفله المؤسس.
+    // نقاط Gmail لا تفرّق بين بريدين، فنحذفها قبل المقارنة
+    function mail(e) {
+      return e.matches('.*@gmail[.]com$') ? e.split('@')[0].replace('[.]', '') + '@gmail.com' : e;
+    }
+    /* ربط نتيجة قديمة بحساب بلا انتظار: رقم مسجل لطالب ليس له حساب (معرفه r-)، وبريد Google هو الذي كتبه في الامتحان، ولم يقفله المؤسس.
        النتيجة تُنقل كما هي، ويُحذف السجل القديم، وينتقل الرقم إلى الحساب، كلها في عملية واحدة */
     function linkPath(uid) {
       return /databases/$(database)/documents/lookup/$(print(getAfter(/databases/$(database)/documents/members/$(uid)).data.code.replace('^TEL-', '')));
     }
     function linking(uid, old) {
-      return self(uid) && old.matches('^r-.+')
+      return self(uid) && old.matches('^r-.+') && request.auth.token.email_verified == true
+        && get(/databases/$(database)/documents/mails/$(old)).data.h == print(mail(request.auth.token.email.lower()))
         && existsAfter(/databases/$(database)/documents/members/$(uid))
         && getAfter(/databases/$(database)/documents/members/$(uid)).data.status == 'linked'
         && getAfter(/databases/$(database)/documents/members/$(uid)).data.old == old
@@ -105,7 +110,8 @@ service cloud.firestore {
           && linking(uid, request.resource.data.old)
           && request.resource.data.name == get(/databases/$(database)/documents/students/$(request.resource.data.old)).data.n)
         || (self(uid)
-        && request.resource.data.keys().hasOnly(['name', 'code', 'status', 'at'])
+        && request.resource.data.keys().hasOnly(['name', 'code', 'status', 'at', 'email'])
+        && (!('email' in request.resource.data) || request.resource.data.email == request.auth.token.email)
         && plainName(request.resource.data.name)
         && request.resource.data.code is string && request.resource.data.code.size() <= 60
         && request.resource.data.status == 'pending' && request.resource.data.at == request.time);
@@ -246,6 +252,10 @@ service cloud.firestore {
     match /chatters/{uid} {
       allow read: if founder() || self(uid);
       allow write: if founder();
+    }
+    // بصمة البريد الذي كتبه الطالب في الامتحان القديم: لا يقرؤها أحد غير المؤسس
+    match /mails/{id} {
+      allow read, write: if founder();
     }
     match /private/{doc} {
       allow read, write: if founder();
