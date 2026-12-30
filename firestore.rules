@@ -65,6 +65,23 @@ service cloud.firestore {
         && request.resource.data.code is string && request.resource.data.code.size() <= 60
         && request.resource.data.status == 'pending' && request.resource.data.at == request.time);
     }
+    // إعلانات بيع وشراء USDT: إعلان واحد لكل طالب في الترتيب، ولا يظهر حتى يقبله المؤسس
+    function goodAd(uid) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['k', 'q', 'p', 'm', 'w', 'n', 'ok', 'at'])
+        && d.k in ['sell', 'buy']
+        && d.q is number && d.q > 0 && d.q <= 1000000
+        && d.p is number && d.p > 0 && d.p <= 100000
+        && d.m is string && d.m.size() >= 2 && d.m.size() <= 60
+        && d.w is string && d.w.matches('^[0-9]{8,15}$')
+        && d.n == get(/databases/$(database)/documents/students/$(uid)).data.n
+        && d.ok == false && d.at == request.time;
+    }
+    match /ads/{uid} {
+      allow read: if self(uid) || founder() || resource.data.ok == true;
+      allow create, update: if founder() || (self(uid) && goodAd(uid));
+      allow delete: if founder() || self(uid);
+    }
     match /private/{doc} {
       allow read, write: if founder();
     }

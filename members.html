@@ -25,7 +25,7 @@ textarea{min-height:110px;resize:vertical}
 .box{background:var(--card);border-radius:20px;padding:22px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .stars{font-size:28px;line-height:1.4}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:20px 0}.tabs button{flex:none;min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:var(--card)}.tabs button[aria-selected=true]{background:var(--accent);color:var(--dark);font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}.tabs button{flex:none;min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:var(--card)}.tabs button[aria-selected=true]{background:var(--accent);color:var(--dark);font-weight:600}
 .req{background:var(--card);border-radius:16px;padding:18px;margin-bottom:12px}.g2{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px}
 .st{display:grid;grid-template-columns:minmax(0,1fr) 110px 48px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}.st input,.st select{margin:0}
 .x{min-height:46px;border:1.5px solid var(--rule);border-radius:10px;background:none;font-size:20px}
@@ -34,6 +34,8 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 .it{border-top:1px solid var(--rule);padding:6px 0}.it>summary{min-height:46px;display:flex;align-items:center;gap:8px;cursor:pointer}.it .row{margin:4px 0 14px}.it .x{padding:0 16px;font-size:15px}
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 12px;margin-top:8px}.f .w{grid-column:1/-1}
 .ltr{direction:ltr;text-align:left}
+#menu>.it{display:grid;grid-template-columns:28px minmax(0,1fr) 46px 46px 78px;gap:6px;align-items:center;padding:8px 0}#menu .off b{color:var(--soft);text-decoration:line-through}
+#menu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;justify-self:center}#menu .x{padding:0;display:grid;place-items:center}#menu .f{grid-column:1/-1}#menu .f .btn{grid-column:1/-1;margin-bottom:12px}#menu .ck{display:flex;gap:10px;align-items:center;color:var(--ink)}#menu .ck input,.ck input{width:22px;min-height:22px;margin:0;flex:none}.ck{display:flex;gap:10px;align-items:center}
 #bar{position:fixed;inset:auto 0 0;background:var(--sky);padding:12px max(4vw,16px);display:flex;gap:12px;align-items:center;z-index:5;flex-wrap:wrap}#bar span{margin-inline-end:auto}
 #msg{position:sticky;top:8px;z-index:6;background:var(--accent);color:var(--dark);border-radius:12px;padding:12px 16px;font-weight:500;margin-bottom:16px}
 </style>
@@ -52,13 +54,14 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <form id="mf"><label><span id="l-n"></span><input id="m-name" maxlength="40" autocomplete="name"></label>
 <label><span id="l-c"></span><textarea id="m-code"></textarea></label><p id="m-read" class="stars" style="font-size:18px"></p>
 <div class="row"><button class="btn" id="m-send"></button></div></form></div>
+<div id="ad" style="scroll-margin-top:20px"></div>
 <p style="margin-top:34px"><button class="btn line" id="m-leave" type="button"></button></p>
 </section>
 
 <section id="v-boss" hidden>
 <h1>لوحة المؤسس</h1>
 <a class="btn" href="lesson-edit.html" style="margin-top:8px">أضف الدروس وعدّلها</a>
-<div class="tabs" role="tablist"><button role="tab" data-tab="req" aria-selected="true">الطلبات</button><button role="tab" data-tab="stu" aria-selected="false">الطلاب</button><button role="tab" data-tab="con" aria-selected="false">محتوى الموقع</button></div>
+<div class="tabs" role="tablist"><button role="tab" data-tab="req" aria-selected="true">الطلبات</button><button role="tab" data-tab="stu" aria-selected="false">الطلاب</button><button role="tab" data-tab="con" aria-selected="false">محتوى الموقع</button><button role="tab" data-tab="men" aria-selected="false">القائمة</button><button role="tab" data-tab="ads" aria-selected="false">الإعلانات</button></div>
 <div id="t-req"><p class="soft">من يكمل الامتحان يُضاف تلقائياً. هنا من أُلغي امتحانه بسبب مغادرة الصفحة، ومن أرسل نتيجة قديمة.</p><div id="reqs"></div></div>
 <div id="t-stu" hidden>
 <div class="box"><h2 style="margin-top:0">إضافة نتائج الامتحان دفعة واحدة</h2><p class="soft">من لوحة المدرب في صفحة الامتحان نزّل ملف النتائج (CSV) ثم اختره هنا. يُؤخذ منه الاسم والنجوم والرمز فقط، ولا تُرفع أرقام الهواتف ولا الإيميلات.</p><label>ملف النتائج<input type="file" id="csv" accept=".csv,text/csv"></label></div>
@@ -66,11 +69,14 @@ details.sec[open]{padding-bottom:18px}summary small{margin-inline-start:auto;col
 <div class="row" style="margin-bottom:12px"><button class="btn line" id="s-add" type="button">أضف طالباً</button><input id="s-q" type="search" placeholder="ابحث عن اسم" aria-label="ابحث عن اسم" style="flex:1 1 200px;width:auto;margin:0"></div>
 <div id="stus"></div></div>
 <div id="t-con" hidden><p class="soft">عدّل ثم اضغط «حفظ ونشر»، فيتغير الموقع للجميع. ما تكتبه يبقى محفوظاً في هذا الهاتف حتى تنشره.</p><div id="con"></div></div>
+<div id="t-men" hidden><p class="soft">رتّب العناوين بالسهمين، وغيّر أسماءها أو أخفها من «تعديل». ثم اضغط «حفظ ونشر».</p><div id="menu"></div><button class="btn" id="men-new" type="button" style="width:100%;margin-top:16px">أضف عنواناً جديداً</button></div>
+<div id="t-ads" hidden></div>
 </section>
 </main>
 <div id="bar" hidden><span></span><button class="btn line" id="undo" type="button">تراجع</button><button class="btn" id="save" type="button">حفظ ونشر</button></div>
 
 <script src="data.js?v=2"></script>
+<script src="menu.js"></script>
 <script src="firebase.js"></script>
 <script type="module">
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -129,25 +135,41 @@ async function openMe(){
   $('me-state').innerHTML=h||`<p style="margin:0">${t('لم تدخل الامتحان بعد. ادخله وستُضاف نجومك تلقائياً.','You have not taken the test yet. Take it and your stars are added automatically.')}</p><p style="margin:14px 0 0"><a class="btn" href="exam.html">${t('ادخل الامتحان','Take the test')}</a></p>`;
   $('me-form').hidden=!!mine;$('me-f').textContent=t('امتحنت من قبل على الرابط القديم؟','Took the test before on the old link?');
   $('me-fp').textContent=t('الصق رسالة نتيجتك القديمة هنا، وسيضيف المؤسس نجومك بعد مراجعتها.','Paste your old result message here. The founder adds your stars after checking it.');
-  $('m-name').value=mine?.n||r?.name||me.displayName?.slice(0,40)||'';$('m-leave').hidden=!mine&&!r;view('me');
+  $('m-name').value=mine?.n||r?.name||me.displayName?.slice(0,40)||'';$('m-leave').hidden=!mine&&!r;view('me');await myAd(mine);
 }
 $('m-code').oninput=()=>{const p=parse($('m-code').value);$('m-read').textContent=p?`${starTxt(p.stars)} ${level(p.stars)}`:$('m-code').value.trim()?t('لم أجد رمزاً صحيحاً بعد.','No valid code found yet.'):''};
 $('mf').onsubmit=e=>{e.preventDefault();const p=parse($('m-code').value),name=$('m-name').value.trim().replace(/\s+/g,' ');
   if(name.length<2)return say(t('اكتب اسمك.','Type your name.'));if(!p)return say(t('الصق رسالة النتيجة كما هي، فيها رمز يبدأ بـ KH4.','Paste the result message as it is. It holds a code that starts with KH4.'));
   run($('m-send'),async()=>{await S.setDoc(ref('members',me.uid),{name,code:p.code,status:'pending',at:S.serverTimestamp()});$('m-code').value='';$('m-read').textContent='';await openMe();say(t('وصل طلبك إلى المؤسس.','Your request reached the founder.'))})};
 $('m-leave').onclick=()=>{const b=$('m-leave');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t('اضغط مرة أخرى لتأكيد الحذف','Press again to confirm');return}
-  run(b,async()=>{const w=S.writeBatch(db);for(const c of['students','contacts','members'])w.delete(ref(c,me.uid));await w.commit();delete b.dataset.sure;b.textContent=TX['m-leave'];await openMe();say(t('حُذف اسمك ورقمك وإجاباتك من الموقع.','Your name, number and answers were removed.'))})};
+  run(b,async()=>{const w=S.writeBatch(db);for(const c of['students','contacts','members'])w.delete(ref(c,me.uid));await w.commit();await S.deleteDoc(ref('ads',me.uid)).catch(()=>{});delete b.dataset.sure;b.textContent=TX['m-leave'];await openMe();say(t('حُذف اسمك ورقمك وإجاباتك من الموقع.','Your name, number and answers were removed.'))})};
+
+/* ---------- إعلان البيع والشراء ---------- */
+const dg=s=>String(s).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632),nu=s=>+dg(s).replace(/٫/g,'.').replace(/[,\s٬]/g,'');
+const adForm=(x,b)=>`<div class="g2" style="grid-template-columns:1fr 1fr"><label>${t('ماذا تريد؟','What do you want?')}<select data-a="k"><option value="sell">${t('أبيع USDT','Sell USDT')}</option><option value="buy" ${x.k==='buy'?'selected':''}>${t('أشتري USDT','Buy USDT')}</option></select></label><label>${t('الكمية (USDT)','Amount (USDT)')}<input data-a="q" inputmode="decimal" value="${esc(x.q)}"></label><label>${t('سعر الدولار (أوقية)','Price per dollar (MRU)')}<input data-a="p" inputmode="decimal" value="${esc(x.p)}"></label><label>${t('رقم واتساب','WhatsApp number')}<input data-a="w" inputmode="tel" class="ltr" maxlength="20" value="${esc(x.w)}"></label></div><label>${t('طريقة الدفع والمدينة','Payment method and city')}<input data-a="m" maxlength="60" placeholder="${t('مثال: بنكيلي، كيفة','Example: Bankily, Kiffa')}" value="${esc(x.m)}"></label>${b}`;
+function readAd(el){const v=k=>el.querySelector(`[data-a=${k}]`).value.trim();let w=dg(v('w')).replace(/\D/g,'').replace(/^00/,'');if(w.length===8)w='222'+w;const x={k:v('k'),q:nu(v('q')),p:nu(v('p')),m:v('m'),w};
+  if(!(x.q>0&&x.q<=1000000))throw t('اكتب كمية صحيحة.','Enter a valid amount.');if(!(x.p>0&&x.p<=100000))throw t('اكتب سعراً صحيحاً.','Enter a valid price.');if(!/^\d{8,15}$/.test(w))throw t('اكتب رقم واتساب صحيحاً.','Enter a valid WhatsApp number.');if(x.m.length<2)throw t('اكتب طريقة الدفع.','Enter the payment method.');return x}
+async function myAd(mine){
+  const box=$('ad');box.innerHTML='';if(!mine)return;let x=null;
+  try{const d=await S.getDoc(ref('ads',me.uid));if(d.exists())x=d.data()}catch(e){if(e.code==='permission-denied')return;throw e}
+  const old=x&&x.at&&x.at.seconds<Date.now()/1000-14*86400;
+  box.innerHTML=`<h2>${t('إعلانك لبيع أو شراء USDT','Your ad to buy or sell USDT')}</h2><p class="soft">${!x?t('يظهر للزوار بعد موافقة المؤسس، ويبقى 14 يوماً.','Visitors see it after the founder approves it. It stays for 14 days.'):old?t('انتهت مدة إعلانك. أرسله من جديد ليظهر.','Your ad has expired. Send it again to show it.'):x.ok?t('إعلانك منشور الآن. إن عدّلته يعود للمراجعة.','Your ad is live. If you edit it, it goes back for review.'):t('إعلانك ينتظر موافقة المؤسس.','Your ad is waiting for the founder.')}</p><form class="box" id="af">${adForm(x||{k:'sell',q:'',p:'',m:'',w:''},`<label class="ck"><input type="checkbox" data-a="y"><span>${t('أوافق أن يرى كل زائر اسمي ورقمي، وأتعامل على مسؤوليتي.','I agree that every visitor sees my name and number, and I deal at my own risk.')}</span></label>`)}<div class="row"><button class="btn" id="a-send">${x?t('أرسل التعديل','Send the change'):t('أرسل الإعلان','Send the ad')}</button>${x?`<button class="btn line" type="button" id="a-del">${t('احذف إعلاني','Delete my ad')}</button>`:''}</div></form>`;
+  $('af').onsubmit=e=>{e.preventDefault();let v;try{v=readAd($('af'))}catch(m){return say(m)}if(!$('af').querySelector('[data-a=y]').checked)return say(t('ضع علامة الموافقة أولاً.','Tick the agreement first.'));
+    run($('a-send'),async()=>{await S.setDoc(ref('ads',me.uid),{...v,n:mine.n,ok:false,at:S.serverTimestamp()});await myAd(mine);say(t('وصل إعلانك إلى المؤسس.','Your ad reached the founder.'))})};
+  if(x)$('a-del').onclick=()=>run($('a-del'),async()=>{await S.deleteDoc(ref('ads',me.uid));await myAd(mine);say(t('حُذف إعلانك.','Your ad was deleted.'))});
+  if(location.hash==='#ad')box.scrollIntoView();
+}
 
 /* ---------- المؤسس ---------- */
 const clone=x=>JSON.parse(JSON.stringify(x));
 let reqs=[],tries=[];
 async function openBoss(){
   [results,board]=await Promise.all([readJson('private','results'),all(S.collection(db,'students'))]);results=results||{};content=await readJson('site','content')||clone(window.DATA||{});window.addNew?.(content);
-  for(const k in SCH)content[k]=Array.isArray(content[k])?content[k]:[];
+  for(const k in SCH)content[k]=Array.isArray(content[k])?content[k]:[];content.menu=MENU.fix(content.menu);
   saved={stu:clone(board),con:clone(content),res:clone(results)};await loadReqs();
-  let back=false;try{const d=JSON.parse(ls('draft'));if(d?.con)window.addNew?.(d.con);if(d?.con&&JSON.stringify(d.con)!==JSON.stringify(content)){for(const k in SCH)content[k]=Array.isArray(d.con[k])?d.con[k]:[];dirty.con=back=true}}catch{}
-  drawStu();drawCon(back?d0():undefined);view('boss');bar();
-  if(back){document.querySelector('[data-tab=con]').click();say('استرجعنا ما كتبته من قبل. اضغط «حفظ ونشر» ليظهر في الموقع.',true)}
+  let back=false;try{const d=JSON.parse(ls('draft'));if(d?.con){window.addNew?.(d.con);d.con.menu=d.con.menu?MENU.fix(d.con.menu):clone(content.menu)}if(d?.con&&JSON.stringify(d.con)!==JSON.stringify(content)){for(const k in SCH)content[k]=Array.isArray(d.con[k])?d.con[k]:[];content.menu=d.con.menu;dirty.con=back=true}}catch{}
+  drawStu();drawCon(back?d0():undefined);drawMen();view('boss');bar();loadAds();
+  if(back){document.querySelector(d0()?'[data-tab=con]':'[data-tab=men]').click();say('استرجعنا ما كتبته من قبل. اضغط «حفظ ونشر» ليظهر في الموقع.',true)}
 }
 async function loadReqs(){[reqs,tries]=await Promise.all([all(S.collection(db,'members'),S.where('status','==','pending')),all(S.collection(db,'attempts'))]);reqs=reqs.map(r=>({...r,id:r.i})).sort((a,b)=>(a.at?.seconds||0)-(b.at?.seconds||0));tries=tries.filter(x=>!board.some(b=>b.i===x.i)&&!reqs.some(q=>q.id===x.i));drawReqs()}
 const opts=s=>[0,1,2,3,4,5].map(i=>`<option value="${i}" ${i===s?'selected':''}>${i?'⭐ '+i:'🌱 0'}</option>`).join('');
@@ -193,14 +215,48 @@ const title=x=>x.name||x.coin&&x.coin+' '+(x.net||'')||x.ar||x.symbol||'جديد
 function drawCon(open,item){$('con').innerHTML=Object.entries(SCH).map(([k,[n,fs]])=>`<details class="sec" data-k="${k}" ${k===open?'open':''}><summary>${n}<small>${content[k].length}</small></summary>${content[k].map((x,i)=>`<details class="it" data-n="${i}" ${k===open&&i===item?'open':''}><summary><b>${esc(title(x))}</b><small>${need(k,x)||''}</small></summary><div class="f">${fs.split(' ').map(f=>{const long=(f==='ar'||f==='en')&&!['social','coins'].includes(k);return`<label class="${long||f==='url'||f==='address'?'w':''}">${long?'التعريف ':''}${FL[f]}${long?`<textarea data-f="${f}" ${f==='en'?'dir="ltr"':''}>${esc(x[f])}</textarea>`:`<input data-f="${f}" class="${['url','code','address','en','name_en','symbol','gecko'].includes(f)?'ltr':''}" value="${esc(x[f])}">`}</label>`}).join('')}</div><div class="row"><button class="x" type="button" data-mv="-1" ${i?'':'disabled'}>للأعلى</button><button class="x" type="button" data-mv="1" ${i<content[k].length-1?'':'disabled'}>للأسفل</button><button class="x" type="button" data-rm>حذف</button></div><button class="btn" type="button" data-save style="width:100%;margin-bottom:14px">حفظ ونشر</button></details>`).join('')}<button class="btn line" type="button" data-new style="margin-top:14px">أضف</button></details>`).join('')}
 $('con').oninput=e=>{const it=e.target.closest('.it'),k=e.target.closest('.sec').dataset.k,x=content[k][it.dataset.n];x[e.target.dataset.f]=e.target.value;it.querySelector('summary b').textContent=title(x);it.querySelector('summary small').textContent=need(k,x)||'';touch('con')};
 $('con').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('save'in b.dataset)return $('save').click();const k=b.closest('.sec').dataset.k,a=content[k];if('new'in b.dataset){a.push({});drawCon(k,a.length-1)}else{const i=+b.closest('.it').dataset.n;if('rm'in b.dataset){a.splice(i,1);drawCon(k)}else{const j=i+ +b.dataset.mv;[a[i],a[j]]=[a[j],a[i]];drawCon(k,j)}}touch('con')};
+/* القائمة الجانبية */
+const UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>',DN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';let mOpen='';
+function drawMen(){const a=content.menu;$('menu').innerHTML=a.map((m,i)=>{const d=MENU.def(m.k),nm=MENU.label(m)||'عنوان بلا اسم';
+  return`<div class="it ${m.off?'off':''}" data-k="${m.k}">${MENU.icon(m.k)}<b>${esc(nm)}</b><button class="x" type="button" data-m="-1" aria-label="ارفع ${esc(nm)}" ${i?'':'disabled'}>${UP}</button><button class="x" type="button" data-m="1" aria-label="أنزل ${esc(nm)}" ${i<a.length-1?'':'disabled'}>${DN}</button><button class="x" type="button" data-e aria-expanded="${mOpen===m.k}" style="font-size:15px">تعديل</button>${mOpen!==m.k?'':`<div class="f"><label>الاسم<input data-f="t" maxlength="30" placeholder="${esc(d?.[1]||'')}" value="${esc(m.t)}"></label><label>الاسم بالإنجليزية<input data-f="en" class="ltr" maxlength="30" placeholder="${esc(d?.[2]||'')}" value="${esc(m.en)}"></label>${d?'':`<label class="w">النص (الروابط تعمل وحدها)<textarea data-f="ar" style="min-height:180px">${esc(m.ar)}</textarea></label><label class="w">النص بالإنجليزية، اختياري<textarea data-f="ear" dir="ltr">${esc(m.ear)}</textarea></label><label>رابط زر، اختياري<input data-f="url" class="ltr" value="${esc(m.url)}"></label><label>اسم الزر<input data-f="btn" maxlength="40" placeholder="افتح الرابط" value="${esc(m.btn)}"></label>`}<label class="ck"><input type="checkbox" data-f="sep" ${m.sep?'checked':''}>خط فاصل فوقه</label>${m.k==='home'?'':`<label class="ck"><input type="checkbox" data-f="off" ${m.off?'checked':''}>أخفه من الموقع</label>`}${d?'':'<button class="btn line" type="button" data-rm>احذف هذا العنوان</button>'}<button class="btn w" type="button" data-save>حفظ ونشر</button></div>`}</div>`}).join('')}
+$('menu').oninput=e=>{const r=e.target.closest('.it'),m=content.menu.find(x=>x.k===r.dataset.k),f=e.target.dataset.f;m[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;r.querySelector('b').textContent=MENU.label(m)||'عنوان بلا اسم';r.classList.toggle('off',m.off);touch('con')};
+$('menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('save'in b.dataset)return $('save').click();const a=content.menu,k=b.closest('.it').dataset.k,i=a.findIndex(x=>x.k===k);
+  if('e'in b.dataset){mOpen=mOpen===k?'':k;drawMen();document.querySelector(`#menu [data-k="${k}"] [data-e]`).focus();return}
+  if('rm'in b.dataset){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='اضغط مرة أخرى للحذف';return}a.splice(i,1)}
+  else{const j=i+ +b.dataset.m;[a[i],a[j]]=[a[j],a[i]]}
+  touch('con');drawMen();if(b.dataset.m){const n=document.querySelector(`#menu [data-k="${k}"] [data-m="${b.dataset.m}"]`);(n.disabled?n.parentNode.querySelector('[data-m]:not(:disabled)'):n).focus()}};
+$('men-new').onclick=()=>{const k='x-'+Date.now().toString(36);content.menu.push({k,t:'',en:'',sep:false,off:false,ar:'',ear:'',url:'',btn:''});mOpen=k;touch('con');drawMen();document.querySelector(`#menu [data-k="${k}"] input`).focus()};
+
+/* إعلانات الطلاب */
+let adv=[],adNew=false;
+async function loadAds(){
+  try{adv=(await all(S.collection(db,'ads'))).sort((x,y)=>x.ok-y.ok||(y.at?.seconds||0)-(x.at?.seconds||0));drawAds()}
+  catch(e){if(e.code!=='permission-denied'){$('t-ads').innerHTML=`<p>${esc(why(e))}</p>`;return}
+    $('t-ads').innerHTML=`<div class="box"><h2 style="margin-top:0">خطوة واحدة لفتح قسم الإعلانات</h2><p>قاعدة البيانات تحتاج قواعد جديدة تسمح للطلاب بإرسال إعلاناتهم إليك، وتمنع ظهورها قبل موافقتك.</p><p>1. اضغط «انسخ القواعد».</p><p>2. افتح صفحة القواعد في Firebase، وامسح كل ما في المربع، والصق مكانه، ثم اضغط Publish.</p><p>3. ارجع هنا واضغط «تحقق».</p><div class="row"><button class="btn" type="button" id="r-copy">انسخ القواعد</button><a class="btn line" href="https://console.firebase.google.com/project/${encodeURIComponent(F.projectId)}/firestore/rules" target="_blank" rel="noopener">افتح صفحة القواعد</a><button class="btn line" type="button" id="r-try">تحقق</button></div><textarea id="r-txt" class="ltr" readonly hidden style="margin-top:14px;min-height:200px;font-size:14px"></textarea></div>`;
+    const rules=fetch('firestore.rules',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(x=>x.replace('FOUNDER_EMAIL',me.email));rules.catch(()=>{});
+    $('r-copy').onclick=async()=>{let x;try{x=await rules}catch{return say('تعذر تحميل القواعد. حدّث الصفحة.')}try{await navigator.clipboard.writeText(x);say('نُسخت القواعد. الصقها في Firebase مكان القديمة.',true)}catch{$('r-txt').hidden=false;$('r-txt').value=x;$('r-txt').select();say('انسخ النص الظاهر كله.',true)}};
+    $('r-try').onclick=()=>run($('r-try'),async()=>{await loadAds();if($('r-try'))say('لم تُفتح بعد. تأكد أنك ضغطت Publish، وانتظر دقيقة.',true)})}
+}
+function drawAds(){
+  const w=adv.filter(x=>!x.ok).length,m=content.menu.find(x=>x.k==='ads'),lim=Date.now()/1000-14*86400;
+  document.querySelector('[data-tab=ads]').textContent='الإعلانات'+(w?` (${w})`:'');
+  $('t-ads').innerHTML=(m.off?`<div class="box" style="margin-bottom:16px"><p>القسم جاهز لكنه مخفي عن الزوار.</p><button class="btn" type="button" data-show>أظهره في القائمة</button></div>`:'')+`<p class="soft">لا يظهر أي إعلان قبل قبولك، ويختفي وحده بعد 14 يوماً. تحقق أن الرقم لصاحبه قبل القبول.</p>`+(adv.map(x=>`<div class="req" data-i="${esc(x.i)}"><b>${x.k==='buy'?'يشتري':'يبيع'} <bdi>${esc(x.q)} USDT</bdi> بسعر <bdi>${esc(x.p)}</bdi> أوقية</b><p style="margin:4px 0 12px">${esc(x.m)}<br><bdi>${esc(x.n)}</bdi> · <a href="https://wa.me/${esc(x.w)}" target="_blank" rel="noopener"><bdi>+${esc(x.w)}</bdi></a><br><span class="soft">${!x.ok?'ينتظر موافقتك':x.at?.seconds<lim?'انتهت مدته':'منشور'}</span></p><div class="row">${x.ok&&!(x.at?.seconds<lim)?'':`<button class="btn" type="button" data-yes>${x.ok?'جدّده':'اقبل وانشر'}</button>`}<button class="btn line" type="button" data-del>احذف</button></div></div>`).join('')||'<p class="box">لا توجد إعلانات بعد.</p>')+(adNew?`<form class="box" id="an"><label>الاسم<input data-a="n" maxlength="40"></label>${adForm({k:'sell',q:'',p:'',m:'',w:''},'<button class="btn">انشر الإعلان</button>')}</form>`:'<button class="btn line" type="button" data-add>أضف إعلاناً بنفسك</button>');
+  if(adNew)$('an').onsubmit=e=>{e.preventDefault();let v;try{v=readAd($('an'));v.n=$('an').querySelector('[data-a=n]').value.trim();if(v.n.length<2)throw'اكتب الاسم.'}catch(x){return say(x)}run($('an').querySelector('.btn'),async()=>{await S.setDoc(ref('ads','r-'+Date.now().toString(36)),{...v,ok:true,at:S.serverTimestamp()});adNew=false;await loadAds();say('نُشر الإعلان.')})};
+}
+$('t-ads').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.closest('.req')?.dataset.i;
+  if('show'in b.dataset){content.menu.find(x=>x.k==='ads').off=false;touch('con');drawMen();drawAds();$('save').click()}
+  else if('add'in b.dataset){adNew=true;drawAds();$('an').querySelector('input').focus()}
+  else if('yes'in b.dataset)run(b,async()=>{await S.updateDoc(ref('ads',i),{ok:true,at:S.serverTimestamp()});await loadAds();say('نُشر الإعلان.')});
+  else if('del'in b.dataset){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='اضغط مرة أخرى للحذف';return}run(b,async()=>{await S.deleteDoc(ref('ads',i));await loadAds();say('حُذف الإعلان.')})}});
 function clean(){const out={v:2};for(const[k,[n,fs]]of Object.entries(SCH)){out[k]=content[k].map(x=>Object.fromEntries(fs.split(' ').map(f=>[f,String(x[f]??'').trim()]))).filter(x=>Object.values(x).some(Boolean));
   for(const x of out[k]){if(['exchanges','cards','tools','learn'].includes(k)&&!x.name)throw`في «${n}» يوجد سطر بلا اسم.`;if(x.url){if(!/^https?:\/\//i.test(x.url))x.url='https://'+x.url;try{if(!new URL(x.url).hostname.includes('.'))throw 0}catch{throw`الرابط غير صحيح في «${title(x)}».`}}
-    if(k==='wallets'&&/\s/.test(x.address))throw'عنوان المحفظة لا يحتوي على مسافات. إن كانت هذه كلمات الاسترداد فامسحها فوراً ولا تكتبها في أي موقع.';if(k==='coins'&&!(x.symbol&&x.gecko))throw'في الأسعار: أكمل الرمز والاسم في CoinGecko.'}}return out}
+    if(k==='wallets'&&/\s/.test(x.address))throw'عنوان المحفظة لا يحتوي على مسافات. إن كانت هذه كلمات الاسترداد فامسحها فوراً ولا تكتبها في أي موقع.';if(k==='coins'&&!(x.symbol&&x.gecko))throw'في الأسعار: أكمل الرمز والاسم في CoinGecko.'}}
+  out.menu=MENU.fix(content.menu);for(const m of out.menu){for(const f in m)if(typeof m[f]==='string'&&f!=='k')m[f]=m[f].trim();if(!MENU.def(m.k)){if(!m.t)throw'في القائمة عنوان جديد بلا اسم.';if(!m.off&&!m.ar&&!m.url)throw`اكتب نصاً أو رابطاً في «${m.t}».`;if(m.url){if(!/^https?:\/\//i.test(m.url))m.url='https://'+m.url;try{if(!new URL(m.url).hostname.includes('.'))throw 0}catch{throw`الرابط غير صحيح في «${m.t}».`}}}}return out}
 
 function bar(){$('bar').hidden=!dirtyAny();$('bar').firstElementChild.textContent='لم تُنشر تعديلاتك بعد'}
-$('undo').onclick=()=>{board=clone(saved.stu);results=clone(saved.res);content=clone(saved.con);dirty={stu:false,con:false};ls('draft',null);drawStu();drawCon();drawReqs();bar();say('أُلغيت التعديلات.')};
+$('undo').onclick=()=>{board=clone(saved.stu);results=clone(saved.res);content=clone(saved.con);dirty={stu:false,con:false};ls('draft',null);drawStu();drawCon();drawMen();if($('t-ads').querySelector('.soft'))drawAds();drawReqs();bar();say('أُلغيت التعديلات.')};
 $('save').onclick=()=>{if(!dirtyAny())return say('لا توجد تعديلات جديدة، كل شيء محفوظ.');let c;try{if(dirty.con)c=clean();if(dirty.stu&&board.some(x=>x.n.trim().length<2))throw'يوجد طالب بلا اسم.'}catch(x){if(typeof x==='string')return say(x,true);throw x}
-  run($('save'),async()=>{if(c){await writeJson('site','content',c);content=c;saved.con=clone(c);dirty.con=false;ls('draft',null);drawCon(document.querySelector('.sec[open]')?.dataset.k)}
+  run($('save'),async()=>{if(c){await writeJson('site','content',c);content=c;saved.con=clone(c);dirty.con=false;ls('draft',null);drawCon(document.querySelector('.sec[open]')?.dataset.k);drawMen()}
     if(dirty.stu){board.forEach(x=>x.n=x.n.trim());await writeJson('private','results',results);const was=new Map(saved.stu.map(x=>[x.i,x])),now=new Set(board.map(x=>x.i)),ops=[...board.filter(x=>{const o=was.get(x.i);return!o||o.n!==x.n||o.s!==x.s}).map(x=>w=>w.set(ref('students',x.i),{...ST(x),at:S.serverTimestamp()})),...saved.stu.filter(x=>!now.has(x.i)).map(x=>w=>w.delete(ref('students',x.i)))];for(let i=0;i<ops.length;i+=400){const w=S.writeBatch(db);ops.slice(i,i+400).forEach(f=>f(w));await w.commit()}saved.stu=clone(board);saved.res=clone(results);dirty.stu=false;drawStu()}bar();say('تم الحفظ والنشر. حدّث صفحة الموقع لترى التغيير.')})};
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;for(const x of document.querySelectorAll('[data-tab]')){x.setAttribute('aria-selected',x===b);$('t-'+x.dataset.tab).hidden=x!==b}};
 }

@@ -79,20 +79,6 @@ html[lang=en] h1{font:600 clamp(38px,8vw,72px)/1.15 "Readex Pro",sans-serif}
 <header><a href="#home" data-en="Crypto Hassaniya">كريبتو حسانية</a><a href="members.html" id="acc" hidden data-en="Sign in">دخول</a><button id="lang" type="button" lang="en">English</button></header>
 <div id="app">
 <div id="side"><nav id="nav">
-<a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span data-en="Home">الرئيسية</span></a>
-<a href="#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 2M7.500 9h6M7.500 13h6"/></svg><span data-en="News">الأخبار</span></a>
-<a href="#learn" class=sep><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span data-en="Learn">تعلّم</span></a>
-<a href="lessons.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3.500 6h1M3.500 12h1M3.500 18h1"/></svg><span data-en="Lessons">الدروس</span></a>
-<a href="#students" id=nst hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v6M8 20h8"/></svg><span data-en="Students">الطلاب</span></a>
-<a href="#prices" class=sep><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-7 4 3 7-10M15 5h5v5"/></svg><span data-en="Prices">الأسعار</span></a>
-<a href="#find"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l5 5M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13z"/></svg><span data-en="Search a coin">ابحث عن عملة</span></a>
-<a href="#calc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span data-en="Calculator">الحاسبة</span></a>
-<a href="#dca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg><span data-en="Average price">متوسط الشراء</span></a>
-<a href="#exchanges" class=sep><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span data-en="Exchanges">المنصات</span></a>
-<a href="#cards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h3"/></svg><span data-en="Cards">البطاقات</span></a>
-<a href="#tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span data-en="Useful sites">مواقع مفيدة</span></a>
-<a href="#social" class=sep><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 20c0-4 12-4 12 0M16 6a4 4 0 0 1 0 8M18 16c2 1 4 2 4 4"/></svg><span data-en="Accounts">حساباتي</span></a>
-<a href="#support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-6 0-5-5-2-4 2 1 2 4 2 4s0-3 2-4c3-1 4 4-2 4"/></svg><span data-en="Support">ادعمني</span></a>
 </nav></div>
 <main id="main">
 <section id="home">
@@ -230,6 +216,22 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:11px 6px
 #msg{min-height:1.7em;font-weight:500;margin-top:10px}
 .note{font-size:14px}
 </style>
+<style>
+.ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.ad{background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.ad .k{align-self:start;padding:3px 12px;border-radius:9px;font-weight:600;font-size:15px;color:#fff;background:#1f6b4a}.ad .k.buy{background:#2f4f94}
+.ad b{font-size:24px;font-weight:600;line-height:1.4}.ad p{color:var(--soft);font-size:15px}.ad .btn{margin-top:auto}
+.warn{background:var(--sand);color:var(--dark);border-radius:16px;padding:16px 18px;margin-bottom:20px}.warn p{font-size:15px;margin-top:4px}
+.af{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.af button{min-height:44px;padding:6px 16px;border:1.5px solid #8b6d86;border-radius:12px;background:none}.af button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--dark);font-weight:600}
+.cus{white-space:pre-line;overflow-wrap:anywhere;font-size:17px;max-width:70ch}
+</style>
+<section class="band" id="ads"><div class="in">
+<h2 data-en="Buy and sell USDT between students">بيع وشراء USDT بين الطلاب</h2>
+<p class="lead" data-en="Ads from students of the channel. The founder reviews each ad before it appears.">إعلانات طلاب القناة. يراجع المؤسس كل إعلان قبل ظهوره.</p>
+<div class="warn"><b data-en="Protect your money">احمِ مالك</b><p data-en="You deal directly with each other at your own risk. The site does not receive money and does not guarantee anyone. Do not send until you see the payment in your own account, not in a screenshot. For a large amount or someone you do not know, use Binance P2P, which holds the coins until you confirm.">التعامل بينكم مباشرة وعلى مسؤوليتكم، والموقع لا يستلم مالاً ولا يضمن أحداً. لا ترسل حتى ترى المبلغ في حسابك أنت، لا في صورة. وللمبالغ الكبيرة أو مع من لا تعرفه استعمل Binance P2P، فهي تحجز العملة حتى تؤكد الاستلام.</p></div>
+<div id="l-ads"></div>
+<p style="margin-top:20px"><a class="btn" href="members.html#ad" data-en="Post your ad">انشر إعلانك</a></p>
+</div></section>
 <section class="band" id="calc"><div class="in">
 <h2 data-en="Investor calculator">حاسبة المستثمر</h2>
 <p class="lead" data-en="Enter your entry price, your amount and the price you expect. The numbers shown are an example; replace them with yours.">أدخل سعر الدخول والمبلغ والسعر الذي تتوقعه. الأرقام الظاهرة مثال، غيّرها بأرقامك.</p>
@@ -305,6 +307,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--soft);font-
 <footer><p data-en="Prepared and presented by Didi Issawi. Educational content, not financial advice.">إعداد وتقديم: ديدي العيساوي. محتوى تعليمي وليس نصيحة مالية.</p></footer>
 
 <script src="data.js?v=2"></script>
+<script src="menu.js"></script>
 <script src="firebase.js"></script>
 <script>
 /* الروابط والحسابات والعناوين كلها في ملف data.js */
@@ -314,16 +317,27 @@ const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localSto
 let L=store('lang')==='en'?'en':'ar';
 const t=(a,e)=>L==='ar'?a:e;
 /* كل عنوان في القائمة يعرض قسمه وحده في الوسط */
-const secs=[...document.querySelectorAll('#main>section')];
-function open(){
-  const h=location.hash.slice(1),id=secs.some(x=>x.id===h)?h:'home';
-  for(const x of secs)x.classList.toggle('on',x.id===id);
+let menu=MENU.fix(),noPx=false;
+const shown=()=>menu.filter(m=>!m.off&&(live||!['students','ads'].includes(m.k))&&!(noPx&&m.k==='prices'));
+function open(keep){
+  const h=location.hash.slice(1),ok=k=>shown().some(m=>m.k===k),id=h&&h!=='lessons'&&ok(h)&&$(h)?h:'home';
+  for(const x of document.querySelectorAll('#main>section'))x.classList.toggle('on',x.id===id);
   for(const a of $('nav').children){const on=a.getAttribute('href')==='#'+id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
-    if(on){const n=$('nav');if(a.offsetTop<n.scrollTop||a.offsetTop+a.offsetHeight>n.scrollTop+n.clientHeight)n.scrollTop=a.offsetTop-60}}
-  scrollTo(0,0);
+    if(on&&!keep){const n=$('nav');if(a.offsetTop<n.scrollTop||a.offsetTop+a.offsetHeight>n.scrollTop+n.clientHeight)n.scrollTop=a.offsetTop-60}}
+  if(id==='ads')loadAds();if(!keep)scrollTo(0,0);
 }
 const view=id=>{if(location.hash==='#'+id)scrollTo(0,0);else location.hash=id};
-addEventListener('hashchange',open);open();
+addEventListener('hashchange',()=>open());
+let navWas='';
+function navUI(){
+  const h=shown().map(m=>`<a href="${m.k==='lessons'?'lessons.html':'#'+m.k}"${m.sep?' class="sep"':''}>${MENU.icon(m.k)}<span>${esc(MENU.label(m,L==='en'))}</span></a>`).join('');if(h!==navWas){$('nav').innerHTML=h;navWas=h}
+  for(const e of document.querySelectorAll('#main>section[id^="x-"]'))if(!menu.some(m=>m.k===e.id))e.remove();
+  for(const m of menu)if(!MENU.def(m.k)){let e=$(m.k);if(!e){e=document.createElement('section');e.id=m.k;e.className='band';$('main').append(e)}
+    const tx=L==='en'&&m.ear||m.ar,b=m.url&&/^https?:/i.test(m.url);
+    e.innerHTML=`<div class="in"><h2>${esc(MENU.label(m,L==='en'))}</h2><p class="cus" style="margin-top:12px">${esc(tx).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`)}</p>${b?`<p style="margin-top:20px"><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.btn||t('افتح الرابط','Open link'))}</a></p>`:''}</div>`}
+  for(const a of document.querySelectorAll('.hero .go a'))a.hidden=!shown().some(m=>'#'+m.k===a.getAttribute('href'));
+  open(true);
+}
 const fixed=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.textContent,e.dataset.en]);
 $('rays').innerHTML=Array.from({length:16},(_,i)=>`<path d="M580 74v-24" transform="rotate(${i*22.5} 580 210)"/>`).join('');
 
@@ -389,7 +403,7 @@ function prices(){
 }
 const get=async u=>{const a=new AbortController(),k=setTimeout(()=>a.abort(),8000);try{const q=await fetch(u,{signal:a.signal});if(!q.ok)throw 0;return await q.json()}finally{clearTimeout(k)}};
 async function load(){
-  if(!DATA.coins.length){document.querySelector('#nav [href="#prices"]').hidden=true;return}
+  if(!DATA.coins.length){noPx=true;navUI();return}
   const C=DATA.coins,n2={};
   try{for(const x of await get('https://data-api.binance.vision/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(C.map(c=>c.symbol+'USDT')))))n2[x.symbol.slice(0,-4)]=[+x.lastPrice,+x.priceChangePercent]}
   catch{try{const j=await get('https://api.coingecko.com/api/v3/simple/price?vs_currencies=usd&include_24hr_change=true&ids='+C.map(c=>encodeURIComponent(c.gecko)).join(','));for(const c of C)if(j[c.gecko])n2[c.symbol]=[+j[c.gecko].usd,+j[c.gecko].usd_24h_change||0]}catch{}}
@@ -493,9 +507,9 @@ $('coin').addEventListener('click',e=>{if(e.target.id==='cu')setEntry(coin.marke
 const FBC=window.FB||{},live=!!(FBC.projectId&&FBC.apiKey),mine=store('me');
 let studs=[],allSt=false,full=false;
 const site=async d=>{const j=await get(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FBC.projectId)}/databases/(default)/documents/site/${d}?key=${encodeURIComponent(FBC.apiKey)}`);return JSON.parse(j.fields.json.stringValue)};
-function adopt(c){window.addNew?.(c);for(const k of['coins','learn','exchanges','cards','tools','social','wallets'])if(Array.isArray(c?.[k]))DATA[k]=c[k].filter(x=>x&&typeof x==='object'&&(x.name||x.ar||x.coin||x.symbol));$('bad').hidden=true;needQr()}
+function adopt(c){window.addNew?.(c);menu=MENU.fix(c?.menu);noPx=false;for(const k of['coins','learn','exchanges','cards','tools','social','wallets'])if(Array.isArray(c?.[k]))DATA[k]=c[k].filter(x=>x&&typeof x==='object'&&(x.name||x.ar||x.coin||x.symbol));$('bad').hidden=true;needQr()}
 function studUI(){
-  $('students').hidden=$('nst').hidden=!live;$('acc').hidden=!live;if(!live)return;
+  $('acc').hidden=!live;if(!live)return;
   $('acc').textContent=mine?t('حسابي','My account'):t('دخول','Sign in');
   $('sq').placeholder=t('ابحث عن اسم','Search a name');$('sq').setAttribute('aria-label',$('sq').placeholder);
   const q=$('sq').value.trim().toLowerCase(),f=studs.filter(x=>!q||x.n.toLowerCase().includes(q)),v=q||allSt?f:f.slice(0,10);
@@ -507,6 +521,24 @@ async function loadSt(lim){
   try{const q=await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FBC.projectId)}/databases/(default)/documents:runQuery?key=${encodeURIComponent(FBC.apiKey)}`,{method:'POST',headers:{'content-type':'application/json'},signal:a.signal,body:JSON.stringify({structuredQuery:{from:[{collectionId:'students'}],orderBy:[{field:{fieldPath:'r'},direction:'DESCENDING'}],limit:lim}})});
     if(!q.ok)throw 0;studs=(await q.json()).filter(x=>x.document).map(({document:{name,fields:f}})=>({i:name.split('/').pop(),n:f.n?.stringValue||'',s:Math.min(5,Math.max(0,+f.s?.integerValue||0)),v:+f.r?.integerValue||0}));
     studs.forEach((x,i)=>{const p=studs[i-1];x.r=p&&p.v===x.v?p.r:i+1});full=lim>10;studUI()}finally{clearTimeout(k)}
+}
+/* إعلانات الطلاب: تُقرأ فقط عند فتح القسم */
+let ads=null,adk='all',adAt=0,adBad=false;
+const ago=d=>{const m=Math.max(1,Math.round((Date.now()/1000-d)/60)),f=new Intl.RelativeTimeFormat(t('ar-u-nu-latn','en'),{numeric:'auto'});return m<60?f.format(-m,'minute'):m<1440?f.format(-Math.round(m/60),'hour'):f.format(-Math.round(m/1440),'day')};
+function adsUI(){
+  if(!ads){$('l-ads').innerHTML=`<p>${adBad?t('تعذر تحميل الإعلانات. حاول بعد قليل.','Could not load the ads. Try again shortly.'):t('جارٍ تحميل الإعلانات…','Loading ads…')}</p>`;return}
+  const v=ads.filter(x=>adk==='all'||x.k===adk);
+  $('l-ads').innerHTML=`<div class="af">${[['all',t('الكل','All')],['sell',t('من يبيع','Selling')],['buy',t('من يشتري','Buying')]].map(([k,x])=>`<button type="button" data-ak="${k}" aria-pressed="${k===adk}">${x}</button>`).join('')}</div><div class="ads">${v.map(x=>`<div class="ad"><span class="k ${x.k}">${x.k==='sell'?t('يبيع','Selling'):t('يشتري','Buying')}</span><b><bdi>${n(x.q)} USDT</bdi></b><p>${t('سعر الدولار','Price per dollar')}: <bdi>${n(x.p)}</bdi> ${t('أوقية','MRU')}</p><p>${t('الدفع','Payment')}: <bdi>${esc(x.m)}</bdi></p><p><bdi>${esc(x.n)}</bdi> · ${ago(x.at)}</p><a class="btn" href="https://wa.me/${esc(x.w)}?text=${encodeURIComponent(t('السلام عليكم، رأيت إعلانك في موقع كريبتو حسانية: ','Hello, I saw your ad on Crypto Hassaniya: ')+n(x.q)+' USDT')}" target="_blank" rel="noopener">${t('تواصل بواتساب','Contact on WhatsApp')}</a></div>`).join('')}</div>${v.length?'':`<p>${t('لا توجد إعلانات الآن. كن أول من ينشر.','No ads right now. Be the first to post.')}</p>`}`;
+}
+$('l-ads').addEventListener('click',e=>{const b=e.target.closest('[data-ak]');if(b){adk=b.dataset.ak;adsUI();$('l-ads').querySelector(`[data-ak=${adk}]`).focus()}});
+async function loadAds(){
+  if(!live||Date.now()-adAt<60000)return;adAt=Date.now();adsUI();
+  const a=new AbortController(),k=setTimeout(()=>a.abort(),10000);
+  try{const q=await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FBC.projectId)}/databases/(default)/documents:runQuery?key=${encodeURIComponent(FBC.apiKey)}`,{method:'POST',headers:{'content-type':'application/json'},signal:a.signal,body:JSON.stringify({structuredQuery:{from:[{collectionId:'ads'}],where:{fieldFilter:{field:{fieldPath:'ok'},op:'EQUAL',value:{booleanValue:true}}},limit:100}})});
+    if(!q.ok)throw 0;const g=f=>+(f?.integerValue??f?.doubleValue??0);
+    ads=(await q.json()).filter(x=>x.document).map(({document:{fields:f}})=>({k:f.k?.stringValue==='buy'?'buy':'sell',q:g(f.q),p:g(f.p),m:f.m?.stringValue||'',n:f.n?.stringValue||'',w:(f.w?.stringValue||'').replace(/\D/g,''),at:Date.parse(f.at?.timestampValue)/1000||0})).filter(x=>x.w&&x.at>Date.now()/1000-14*86400).sort((x,y)=>y.at-x.at);adBad=false}
+  catch{adBad=true;adAt=0}finally{clearTimeout(k)}
+  adsUI();
 }
 const needAll=()=>full?Promise.resolve():loadSt(1000).catch(()=>{});
 $('sq').addEventListener('focus',needAll);$('sq').addEventListener('input',()=>{studUI();needAll()});$('sall').addEventListener('click',async()=>{allSt=!allSt;if(allSt)await needAll();studUI()});
@@ -526,12 +558,12 @@ if(live)try{adopt(JSON.parse(store('content')))}catch{}
 function show(){
   document.documentElement.lang=L;document.documentElement.dir=t('rtl','ltr');
   for(const[e,a,b]of fixed)e.textContent=t(a,b);
-  $('lang').textContent=t('English','العربية');$('lang').lang=t('en','ar');
+  navUI();if(ads||adBad)adsUI();$('lang').textContent=t('English','العربية');$('lang').lang=t('en','ar');
   lists();calc();prices();rows();dca();tape();hitsUI();coinUI();studUI();lsnUI();window.NEWS?.lang(L);$('q').placeholder=t('مثال: BTC أو بيتكوين','Example: BTC or Bitcoin');$('q').setAttribute('aria-label',t('ابحث عن عملة','Search for a coin'));
 }
 $('lang').addEventListener('click',()=>{L=t('en','ar');store('lang',L);show()});
 show();
-load().then(loadTape);open1('bitcoin',true);remote();setInterval(()=>{if(!document.hidden)load().then(loadTape)},60000);
+open();load().then(loadTape);open1('bitcoin',true);remote();setInterval(()=>{if(!document.hidden)load().then(loadTape)},60000);
 }
 </script>
 <script src="news.js"></script>
