@@ -18,7 +18,7 @@ val=lambda v:{'booleanValue':v} if isinstance(v,bool) else {'integerValue':str(v
 put=lambda p,o:rq('PATCH',D+'/'+p,{'fields':{k:val(v) for k,v in o.items()}})
 ts=lambda d:{'ts':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(time.time()-d*86400))}
 ls=lambda c:json.loads(rq('GET',D+'/'+c+'?pageSize=300')[1]).get('documents',[])
-who={'boss':'boss@x.com','a':'a@x.com','b':'b@x.com','x':'x@x.com'}
+who={'z':'z@x.com','boss':'boss@x.com','a':'a@x.com','b':'b@x.com','x':'x@x.com'}
 b64=lambda o:base64.urlsafe_b64encode(json.dumps(o).encode()).decode().rstrip('=')
 G='https://www.gstatic.com/firebasejs/10.14.1/'
 AUTH="""let cb;const mk=u=>u&&{uid:u,displayName:u,email:WHO[u],getIdToken:async()=>TOK[u]};export const getAuth=()=>({});export class GoogleAuthProvider{};export const onAuthStateChanged=(a,f)=>{cb=f;setTimeout(()=>f(mk(localStorage.U||null)))};export const signInWithPopup=async()=>{localStorage.U=localStorage.next;location.reload()};export const signOut=async()=>{delete localStorage.U;location.reload()};"""
@@ -27,7 +27,7 @@ def wrap(f):return f"import*as R from'{G}{f}?real';export*from'{G}{f}?real';cons
 def ctx(b,u,size,lang='ar'):
     c=b.new_context(viewport={'width':size[0],'height':size[1]},accept_downloads=True)
     c.add_init_script(f"if(location.port==='8123'&&!localStorage.i){{localStorage.i=1;localStorage.lang='{lang}';localStorage.next='{u or 'x'}';{'localStorage.U='+json.dumps(u) if u else ''}}}")
-    c.route(re.compile('firebase\\.js'),lambda r:r.fulfill(body='window.FB={apiKey:"k",projectId:"demo-ch",authDomain:"a",appId:"1:1:web:1"}',content_type='text/javascript'))
+    c.route('**/firebase.js',lambda r:r.fulfill(body='window.FB={apiKey:"k",projectId:"demo-ch",authDomain:"a",appId:"1:1:web:1"}',content_type='text/javascript'))
     c.route(G+'firebase-auth.js',lambda r:r.fulfill(body=AUTH.replace('WHO[u]',json.dumps(who)+'[u]').replace('TOK[u]','('+json.dumps(TOK)+')[u]'),content_type='text/javascript',headers={'access-control-allow-origin':'*'}))
     for f in('firebase-firestore.js','firebase-firestore-lite.js'):
         c.route(G+f,lambda r:r.fulfill(body=wrap(r.request.url.split('/')[-1]),content_type='text/javascript',headers={'access-control-allow-origin':'*'}))
@@ -118,6 +118,19 @@ def main(p):
     def show():
         O.goto(U+'members.html');O.wait_for_selector('#v-boss:visible');O.click('[data-tab=tlk]');O.click('#t-tlk [data-show]');O.wait_for_timeout(1500);N.goto(U);N.wait_for_selector('#nav a[href="chat.html"]',timeout=9000);N.goto('about:blank');return True
     step('founder shows it in the menu',show)
+    # الامتحان كاملاً: رقم مستعمل، ثم 40 سؤالاً و5 كتابية، ثم الترتيب
+    Z=ctx(br,'z',sm)
+    def exam():
+        Z.goto(U+'exam.html');Z.wait_for_selector('#entry:visible',timeout=20000);Z.screenshot(path=OUT+'/12exam.png');Z.fill('#name','زينب محمد');Z.fill('#phone','22123456');Z.check('#agree');Z.click('#start');Z.wait_for_selector('#dup:visible',timeout=9000);Z.screenshot(path=OUT+'/13dup.png')
+        Z.fill('#phone','٣٣٤٤٥٥٦٦');Z.click('#start');Z.wait_for_selector('#s-exam:visible',timeout=9000);Z.click('.opt');Z.click('#confirm');Z.click('#real-start');Z.wait_for_function("document.querySelector('#qnum').textContent.startsWith('01')",timeout=9000);put('attempts/z',{'n':'زينب محمد','at':ts(1)})
+        for i in range(40):Z.locator('.opt').nth(i%4).click();Z.click('#confirm')
+        for v in('2021','3','التعلم','الشبكة نفسها','لأن القواعد ثابتة'):Z.wait_for_selector('#open-ans:visible');Z.fill('#open-ans',v);Z.click('#confirm')
+        Z.wait_for_function("document.querySelector('#join-h').textContent.includes('أُضيف اسمك')",timeout=15000);Z.wait_for_timeout(1500);Z.screenshot(path=OUT+'/14result.png',full_page=True)
+        return any(d['name'].endswith('students/z') for d in ls('students')) and any(d['name'].endswith(H('33445566')) for d in ls('lookup')) or Z.inner_text('#join-p')
+    step('whole exam, ranked and searchable',lambda:(lambda r:r is True or (_ for _ in()).throw(Exception(r)))(exam()))
+    def home():
+        N.goto(U+'#students');N.wait_for_selector('.rk',timeout=9000);N.fill('#lkn','33445566');N.click('#lkb');N.wait_for_function("document.querySelector('#lko').textContent.includes('زينب')",timeout=9000);return True
+    step('visitor finds the new result by number',home)
     M=ctx(br,'b',sm,'en');M.goto(U+'chat.html');step('English',lambda:M.wait_for_selector('#room:visible',timeout=20000) is not None);M.wait_for_timeout(1500);M.screenshot(path=OUT+'/11en.png')
 try:
     with P() as p:main(p)

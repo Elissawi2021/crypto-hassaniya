@@ -3,7 +3,7 @@
 <title>امتحان كريبتو حسانية</title>
 <meta name="description" content="امتحان تحديد المستوى في العملات الرقمية: 40 سؤالاً، وشهادة بنجومك، ومكانك في ترتيب الطلاب.">
 <meta property="og:title" content="امتحان كريبتو حسانية"><meta property="og:description" content="اعرف مستواك في العملات الرقمية واظهر في ترتيب الطلاب."><meta property="og:image" content="https://crypto.kiffaa.com/og.png">
-<meta name="theme-color" content="#4b2d52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234b2d52'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23f4b98e'/%3E%3Cpath d='M0 24q12-7 32 0v8H0z' fill='%232e1a34'/%3E%3C/svg%3E"><meta name="theme-color" content="#4b2d52">
 <style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@600&display=swap">
@@ -140,6 +140,7 @@ td .stars{font-size:15px;margin-left:6px;vertical-align:-1px}
       <h2>ادخل بحسابك أولاً</h2>
       <p id="gate-msg">جارٍ التحميل…</p>
       <button class="btn" id="gate-go" hidden>الدخول بحساب Google</button>
+      <p style="font-size:14px;margin:12px 0 0"><a href="privacy.html" style="color:inherit">سياسة الخصوصية</a></p>
     </div>
     <div class="panel" id="win-box" hidden>
       <h2 id="win-title"></h2>
@@ -168,6 +169,7 @@ td .stars{font-size:15px;margin-left:6px;vertical-align:-1px}
       <p class="muted" id="formhint" style="font-size:14px">أكمل الاسم ورقم واتساب والبريد الإلكتروني، ثم وافق على القواعد.</p>
       <label style="display:flex;gap:10px;align-items:center;font-weight:500"><input id="agree" type="checkbox"> قرأت القواعد وأتعهد بعدم الغش</label>
       <button class="btn" id="start" disabled>ابدأ الامتحان</button>
+      <div class="panel alert" id="dup" role="status" hidden style="margin-top:14px"><h2>هذا الرقم امتحن من قبل</h2><p>نتيجتك محفوظة، فلا تحتاج إلى الإعادة. اربطها بهذا الحساب لتظهر باسمك وتدخل الدردشة.</p><a class="btn" href="members.html#link">اربط نتيجتي</a><p class="muted" style="font-size:14px;margin-top:12px">إن لم تمتحن بهذا الرقم من قبل فراسل المؤسس على واتساب: <span class="tnum">+222 48 88 61 88</span></p></div>
     </div>
   </section>
 
@@ -364,11 +366,12 @@ function buildExam(){
 
 // ---------- intro
 const nameEl=$("name"), phoneEl=$("phone"), emailEl=$("email"), agree=$("agree"), startBtn=$("start");
-const cleanPhone=()=>phoneEl.value.replace(/[^\d]/g,"");
+const cleanPhone=()=>phoneEl.value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[^\d]/g,"");
+const badName=v=>/https?:|www\.|[a-z0-9-]\.(com|net|org|io|me|co|xyz|app|info|site|top|vip|link|ly)(?![a-z0-9])|المؤسس|الادارة|الإدارة|الدعم الفني|admin|support/i.test(v);
 const emailOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailEl.value.trim());
 function canStart(){
   if(!user){ startBtn.disabled=true; return; }
-  const nOk=nameEl.value.trim().length>=3, pOk=cleanPhone().length>=8, eOk=emailOk();
+  const nOk=nameEl.value.trim().length>=3&&!badName(nameEl.value), pOk=cleanPhone().length>=8, eOk=emailOk();
   const miss=[]; if(!nOk) miss.push("الاسم"); if(!pOk) miss.push("رقم واتساب (8 أرقام على الأقل)"); if(!eOk) miss.push("بريد إلكتروني صحيح"); if(!agree.checked) miss.push("الموافقة على القواعد");
   $("formhint").textContent = miss.length ? "ينقص: "+miss.join("، ") : "كل شيء جاهز، اضغط ابدأ.";
   const ws=(typeof windowState==="function")?windowState():"open";
@@ -380,8 +383,10 @@ function canStart(){
 
 let practicing=false, pending=null;
 const PRACTICE={L:-1, t:"سؤال تجريبي: كم عدد أيام الأسبوع؟", opts:["سبعة","خمسة","ستة","ثمانية"], correct:0};
-startBtn.addEventListener("click", ()=>{
+startBtn.addEventListener("click", async ()=>{
   if(windowState()!=="open"){ applyWindow(); return; }
+  startBtn.disabled=true; $("formhint").textContent="جارٍ التحقق من الرقم…"; const used=await window.KH.used(cleanPhone()); canStart();
+  $("dup").hidden=!used; if(used){ $("dup").scrollIntoView({block:"center"}); return; }
   pending = { name: nameEl.value.trim().replace(/\s+/g," "), phone: cleanPhone(), email: emailEl.value.trim().toLowerCase() };
   const o=shuffle([0,1,2,3]);
   exam = { practice:true, qs:[{L:-1, t:PRACTICE.t, opts:o.map(i=>PRACTICE.opts[i]), correct:o.indexOf(0)}], answers:[] };
@@ -720,6 +725,7 @@ const[A,U,S]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-a
 const app=A.initializeApp(F),auth=U.getAuth(app),db=S.getFirestore(app),ref=(c,i)=>S.doc(db,c,i),has=async(c,i)=>(await S.getDoc(ref(c,i))).exists();
 let me=null;
 window.KH={
+  used:async p=>{try{const h=await TEL.key(p);if(!h)return false;const d=await S.getDoc(ref('lookup',h));if(!d.exists()||d.data().i===me.uid)return false;return await has('students',d.data().i)}catch(e){console.warn('lookup',e?.code);return false}},
   begin:n=>S.setDoc(ref('attempts',me.uid),{n,at:S.serverTimestamp()}),
   finish:async p=>{
     const id=me.uid,b=S.writeBatch(db),at=S.serverTimestamp(),r=p.r;
@@ -735,7 +741,7 @@ window.KH={
 $('gate-go').onclick=async()=>{try{await U.signInWithPopup(auth,new U.GoogleAuthProvider())}catch(e){console.error(e);if(e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/popup-blocked'?'المتصفح منع نافذة الدخول. اسمح بها ثم حاول من جديد.':'لم يكتمل الدخول. حاول مرة أخرى'+(e.code?` (${e.code})`:'')+'.')}};
 U.onAuthStateChanged(auth,async u=>{
   if(me){if(!u||u.uid!==me.uid)location.reload();return}
-  if(!u){msg('الدخول بحساب Google يحفظ نتيجتك ويضيفك إلى ترتيب الطلاب.');$('gate-go').hidden=false;return}
+  if(!u){msg('الدخول بحساب Google يحفظ نتيجتك ويضيفك إلى ترتيب الطلاب. اقرأ سياسة الخصوصية أسفله.');$('gate-go').hidden=false;return}
   $('gate-go').hidden=true;msg('جارٍ التحميل…');
   try{const[s,a]=await Promise.all([has('students',u.uid),has('attempts',u.uid)]);me=u;localStorage.setItem('me',u.uid);window.KHopen(u,s?'done':a?'cut':'')}
   catch(e){console.error(e);msg('تعذر الاتصال. أعد فتح الصفحة.')}

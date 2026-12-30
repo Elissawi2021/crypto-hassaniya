@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>دردشة طلاب كريبتو حسانية</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#4b2d52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234b2d52'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23f4b98e'/%3E%3Cpath d='M0 24q12-7 32 0v8H0z' fill='%232e1a34'/%3E%3C/svg%3E"><meta name="theme-color" content="#4b2d52">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;500;600&display=swap">
 <style>
 :root{--sky:#4b2d52;--bg:#2e1a34;--card:#4a2f55;--ink:#f9f0f3;--soft:#d3bdd1;--accent:#f4b98e;--sand:#f4dcc9;--dark:#2e1a34;--rule:#6d4b73}
@@ -66,7 +66,7 @@ const LD=`<p>${t('جارٍ التحميل…','Loading…')}</p>`;let me=null;
 function enter(x){
   me=x;$('sub').textContent='';
   if(x?.err){return gate(x.err.code==='permission-denied'?`<h2>${t('الدردشة تُفتح قريباً.','The chat opens soon.')}</h2><a class="btn" href="./">${t('ارجع إلى الموقع','Back to the site')}</a>`:`<h2>${esc(C.why(x.err))}</h2><button class="btn" onclick="location.reload()">${t('أعد المحاولة','Try again')}</button>`)}
-  if(!x){gate(`<h2>${t('ادخل لتتحدث مع زملائك','Sign in to talk with other students')}</h2><p>${t('الدردشة لطلاب القناة. يظهر للطلاب اسمك ونجومك، ولا يظهر بريدك.','The chat is for students of the channel. They see your name and stars, never your email.')}</p><button class="btn" id="in">${t('الدخول بحساب Google','Sign in with Google')}</button><p id="ie" style="margin-top:14px" role="status"></p>`);
+  if(!x){gate(`<h2>${t('ادخل لتتحدث مع زملائك','Sign in to talk with other students')}</h2><p>${t('الدردشة لطلاب القناة. يظهر للطلاب اسمك ونجومك، ولا يظهر بريدك.','The chat is for students of the channel. They see your name and stars, never your email.')}</p><button class="btn" id="in">${t('الدخول بحساب Google','Sign in with Google')}</button><p style="margin-top:16px"><a href="privacy.html">${t('سياسة الخصوصية','Privacy policy')}</a></p><p id="ie" style="margin-top:14px" role="status"></p>`);
     $('in').onclick=()=>C.login().catch(e=>{console.error(e);$('ie').textContent=C.why(e)});return}
   if(!x.ok){gate(`<h2>${t('حسابك غير مربوط بطالب بعد','Your account is not linked to a student yet')}</h2><section><h3>${t('امتحنت من قبل؟','Already took the test?')}</h3><p>${t('اكتب رقم الواتساب الذي سجلت به، وسيربط المؤسس نتيجتك بحسابك.','Type the WhatsApp number you used. The founder links your result to your account.')}</p><a class="btn" href="members.html#link">${t('اربط نتيجتي','Link my result')}</a></section><section><h3>${t('لم تمتحن بعد؟','Not yet?')}</h3><p>${t('ادخل الامتحان، وتُفتح لك الدردشة فور إكماله.','Take the test. The chat opens as soon as you finish.')}</p><a class="btn" href="exam.html">${t('ادخل من هنا للامتحان','Enter the test here')}</a></section><section><button class="btn line" id="so">${t('ادخل بحساب آخر','Use another account')}</button></section>`);$('so').onclick=C.logout;return}
   $('gate').hidden=true;$('room').hidden=false;$('sub').textContent=x.n+(x.boss?'':' '+(x.s?'⭐'.repeat(x.s):'🌱'));$('f').hidden=x.mark==='ban';if(x.mark==='ban')say(t('أوقف المؤسس كتابتك هنا. تواصل معه.','The founder has stopped you from posting. Contact him.'),true);

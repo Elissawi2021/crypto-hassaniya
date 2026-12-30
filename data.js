@@ -30,17 +30,17 @@ window.DATA = {
 
   /* المنصات المركزية */
   exchanges: [
-    {name:"Binance", url:"", code:"", ar:"من أكبر منصات تداول العملات الرقمية في العالم. فيها الشراء والبيع الفوري وسوق P2P للتعامل المباشر بين الأشخاص.", en:"One of the world's largest crypto exchanges, with spot trading and a P2P market for dealing directly with other people."},
-    {name:"OKX", url:"", code:"", ar:"منصة تداول عالمية تجمع بين التداول الفوري والعقود ومحفظة Web3 لاستعمال التطبيقات اللامركزية.", en:"A global exchange that combines spot and futures trading with a Web3 wallet for decentralized apps."},
-    {name:"Bybit", url:"", code:"", ar:"منصة تداول عالمية اشتهرت بالعقود الآجلة، وفيها أيضاً التداول الفوري وP2P.", en:"A global exchange best known for futures, with spot and P2P trading too."},
-    {name:"Bitget", url:"", code:"", ar:"منصة تداول عالمية اشتهرت بنسخ الصفقات، أي تقليد صفقات متداولين آخرين تلقائياً.", en:"A global exchange best known for copy trading: automatically following other traders' positions."},
+    {name:"Binance", url:"https://www.binance.com/register?ref=215619406", code:"215619406", ar:"من أكبر منصات تداول العملات الرقمية في العالم. فيها الشراء والبيع الفوري وسوق P2P للتعامل المباشر بين الأشخاص.", en:"One of the world's largest crypto exchanges, with spot trading and a P2P market for dealing directly with other people."},
+    {name:"OKX", url:"https://okx.com/join/34624197", code:"34624197", ar:"منصة تداول عالمية تجمع بين التداول الفوري والعقود ومحفظة Web3 لاستعمال التطبيقات اللامركزية.", en:"A global exchange that combines spot and futures trading with a Web3 wallet for decentralized apps."},
+    {name:"Bybit", url:"https://www.bybit.com/invite?ref=WQLBJN&medium=referral&utm_campaign=evergreen", code:"WQLBJN", ar:"منصة تداول عالمية اشتهرت بالعقود الآجلة، وفيها أيضاً التداول الفوري وP2P.", en:"A global exchange best known for futures, with spot and P2P trading too."},
+    {name:"Bitget", url:"https://share.bitget.com/u/9D39TR0J", code:"RUWAELMJ", ar:"منصة تداول عالمية اشتهرت بنسخ الصفقات، أي تقليد صفقات متداولين آخرين تلقائياً.", en:"A global exchange best known for copy trading: automatically following other traders' positions."},
     {name:"OGX", url:"https://ogx-ex.com", code:"OGX-BRUUQ", ar:"منصة موريتانية لتداول USDT", en:"Mauritanian USDT platform"},
   ],
 
   /* بطاقات الشحن */
   cards: [
-    {name:"KAST", url:"", code:"", ar:"تطبيق فيه رصيد بالدولار وبطاقة Visa. تودع عملات مستقرة مثل USDT وUSDC ثم تدفع بها في المتاجر وعلى الإنترنت، ويتطلب توثيق الهوية.", en:"An app with a dollar balance and a Visa card. Deposit stablecoins such as USDT and USDC, then pay in shops and online. Identity verification is required."},
-    {name:"Kolo", url:"", code:"", ar:"محفظة عملات رقمية مع بطاقة Visa افتراضية، تعمل كتطبيق وداخل تيليغرام. تشحنها بالعملات الرقمية وتدفع بها حيث تُقبل Visa.", en:"A crypto wallet with a virtual Visa card, available as an app and inside Telegram. Top it up with crypto and pay where Visa is accepted."},
+    {name:"KAST", url:"https://app.kast.xyz/referral/FAFS3A95", code:"FAFS3A95", ar:"تطبيق فيه رصيد بالدولار وبطاقة Visa. تودع عملات مستقرة مثل USDT وUSDC ثم تدفع بها في المتاجر وعلى الإنترنت، ويتطلب توثيق الهوية.", en:"An app with a dollar balance and a Visa card. Deposit stablecoins such as USDT and USDC, then pay in shops and online. Identity verification is required."},
+    {name:"Kolo", url:"https://get.kolo.xyz/p587222", code:"p587222", ar:"محفظة عملات رقمية مع بطاقة Visa افتراضية، تعمل كتطبيق وداخل تيليغرام. تشحنها بالعملات الرقمية وتدفع بها حيث تُقبل Visa.", en:"A crypto wallet with a virtual Visa card, available as an app and inside Telegram. Top it up with crypto and pay where Visa is accepted."},
   ],
 
   /* مواقع مفيدة */

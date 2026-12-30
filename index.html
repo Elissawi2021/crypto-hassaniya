@@ -9,6 +9,7 @@
 <meta property="og:title" content="كريبتو حسانية">
 <meta property="og:description" content="روابط المنصات والبطاقات، حاسبة المستثمر، ومواقع مفيدة.">
 <!-- إن غيّرت النطاق فغيّر crypto.kiffaa.com في السطرين التاليين -->
+<link rel="canonical" href="https://crypto.kiffaa.com/">
 <meta property="og:url" content="https://crypto.kiffaa.com/">
 <meta property="og:image" content="https://crypto.kiffaa.com/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -125,7 +126,7 @@ html[lang=en] h1{font:600 clamp(38px,8vw,72px)/1.15 "Readex Pro",sans-serif}
 </style>
 <section class="band" id="news"><div class="in">
 <h2 data-en="Latest news">آخر الأخبار</h2>
-<p class="lead" data-en="Hacks, partnerships, technology and major launches from the big crypto sites, updated about every half hour.">اختراقات وشراكات وتقنية وإطلاق مشاريع كبيرة من أشهر مواقع العملات الرقمية، تتجدد كل نصف ساعة تقريباً.</p>
+<p class="lead" data-en="Hacks, partnerships, technology and major launches from the big crypto sites.">اختراقات وشراكات وتقنية وإطلاق مشاريع كبيرة من أشهر مواقع العملات الرقمية.</p>
 <div id="l-news"></div>
 </div></section>
 <section class="band" id="prices"><div class="in">
@@ -314,9 +315,9 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--soft);font-
 <div class="wal" id="l-wal"></div>
 </div></section>
 </main></div>
-<footer><p data-en="Prepared and presented by Didi Issawi. Educational content, not financial advice.">إعداد وتقديم: ديدي العيساوي. محتوى تعليمي وليس نصيحة مالية.</p></footer>
+<footer><p data-en="Prepared and presented by Didi Issawi. Educational content, not financial advice.">إعداد وتقديم: ديدي العيساوي. محتوى تعليمي وليس نصيحة مالية.</p><p><a href="privacy.html" data-en="Privacy and terms">الخصوصية والشروط</a></p></footer>
 
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script src="menu.js?v=3"></script>
 <script src="firebase.js"></script>
 <script src="tel.js"></script>
@@ -328,14 +329,14 @@ const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localSto
 let L=store('lang')==='en'?'en':'ar';
 const t=(a,e)=>L==='ar'?a:e;
 /* كل عنوان في القائمة يعرض قسمه وحده في الوسط */
-let menu=MENU.fix(),noPx=false;
-const shown=()=>menu.filter(m=>!m.off&&(live||!['students','ads','chat'].includes(m.k))&&!(noPx&&m.k==='prices'));
+let menu=MENU.fix(),noPx=false,stAsked=false,studBad=false;
+const shown=()=>menu.filter(m=>!m.off&&(live||!['students','ads','chat'].includes(m.k))&&!(noPx&&m.k==='prices')&&!(m.k==='support'&&!DATA.wallets.some(w=>w.address)));
 function open(keep){
   const h=location.hash.slice(1),ok=k=>shown().some(m=>m.k===k),id=h&&h!=='lessons'&&ok(h)&&$(h)?h:'home';
   for(const x of document.querySelectorAll('#main>section'))x.classList.toggle('on',x.id===id);
   for(const a of $('nav').children){const on=a.getAttribute('href')==='#'+id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
     if(on&&!keep){const n=$('nav');if(a.offsetTop<n.scrollTop||a.offsetTop+a.offsetHeight>n.scrollTop+n.clientHeight)n.scrollTop=a.offsetTop-60}}
-  if(id==='ads')loadAds();if(id==='students')lkOpen();if(!keep)scrollTo(0,0);
+  if(id==='ads')loadAds();if(id==='students'){lkOpen();if(!stAsked){stAsked=true;loadSt(10).catch(()=>{stAsked=false;studBad=true;studUI()})}}if(!keep)scrollTo(0,0);
 }
 /* زر أسفل القائمة ينزل إلى باقي العناوين، ثم يعود إلى أولها */
 function more(){const a=$('nav'),b=$('dn');b.hidden=a.scrollHeight-(b.hidden?0:48)<=a.clientHeight+4;const up=a.scrollTop+a.clientHeight>=a.scrollHeight-60;b.classList.toggle('up',up);b.firstChild.textContent=up?t('الأول','Top'):t('المزيد','More')}
@@ -521,7 +522,7 @@ $('coin').addEventListener('click',e=>{if(e.target.id==='cu')setEntry(coin.marke
 
 /* محتوى المؤسس وترتيب الطلاب من Firebase */
 const FBC=window.FB||{},live=!!(FBC.projectId&&FBC.apiKey),mine=store('me');
-let studs=[],allSt=false,full=false;
+let studs=[],allSt=false,full=false,stOk=false;
 const site=async d=>{const j=await get(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FBC.projectId)}/databases/(default)/documents/site/${d}?key=${encodeURIComponent(FBC.apiKey)}`);return JSON.parse(j.fields.json.stringValue)};
 function adopt(c){window.addNew?.(c);menu=MENU.fix(c?.menu);noPx=false;for(const k of['coins','learn','exchanges','cards','tools','social','wallets'])if(Array.isArray(c?.[k]))DATA[k]=c[k].filter(x=>x&&typeof x==='object'&&(x.name||x.ar||x.coin||x.symbol));$('bad').hidden=true;needQr()}
 function studUI(){
@@ -529,14 +530,14 @@ function studUI(){
   $('acc').textContent=mine?t('حسابي','My account'):t('دخول','Sign in');
   $('sq').placeholder=t('ابحث عن اسم','Search a name');$('sq').setAttribute('aria-label',$('sq').placeholder);
   const q=$('sq').value.trim().toLowerCase(),f=studs.filter(x=>!q||x.n.toLowerCase().includes(q)),v=q||allSt?f:f.slice(0,10);
-  $('l-st').innerHTML=v.map(x=>`<div class="rk ${x.i===mine?'me':''}"><b class="num">${x.r}</b><span><bdi>${esc(x.n)}</bdi>${x.i===mine?t(' (أنت)',' (you)'):''}</span><i role="img" aria-label="${x.s} ${t('نجوم','stars')}">${x.s?'⭐'.repeat(x.s):'🌱'}</i></div>`).join('')||`<p>${/^[+\d٠-٩\s-]{3,}$/.test(q)?($('lk').hidden?t('هذه الخانة للبحث بالاسم فقط. البحث بالرقم يُفتح قريباً.','This box searches names only. Search by number opens soon.'):t('هذه الخانة للبحث بالاسم. للبحث برقمك:','This box searches names. To search by number:')+` <button type="button" class="btn" id="tolk" style="margin-top:8px">${t('ابحث بهذا الرقم','Search this number')}</button>`):studs.length?t('لا يوجد اسم مطابق.','No matching name.'):t('لم يُضف أي طالب بعد. كن الأول.','No students yet. Be the first.')}</p>`;
+  $('l-st').innerHTML=v.map(x=>`<div class="rk ${x.i===mine?'me':''}"><b class="num">${x.r}</b><span><bdi>${esc(x.n)}</bdi>${x.i===mine?t(' (أنت)',' (you)'):''}</span><i role="img" aria-label="${x.s} ${t('نجوم','stars')}">${x.s?'⭐'.repeat(x.s):'🌱'}</i></div>`).join('')||`<p>${/^[+\d٠-٩\s-]{3,}$/.test(q)?($('lk').hidden?t('هذه الخانة للبحث بالاسم فقط. البحث بالرقم يُفتح قريباً.','This box searches names only. Search by number opens soon.'):t('هذه الخانة للبحث بالاسم. للبحث برقمك:','This box searches names. To search by number:')+` <button type="button" class="btn" id="tolk" style="margin-top:8px">${t('ابحث بهذا الرقم','Search this number')}</button>`):studs.length?t('لا يوجد اسم مطابق.','No matching name.'):studBad?t('تعذر تحميل الترتيب. حدّث الصفحة.','Could not load the ranking. Refresh the page.'):!stOk?t('جارٍ تحميل الترتيب…','Loading the ranking…'):t('لم يُضف أي طالب بعد. كن الأول.','No students yet. Be the first.')}</p>`;
   $('sall').hidden=!!q||studs.length<10;$('sall').textContent=allSt?t('أظهر العشرة الأوائل','Show the top ten'):t('أظهر كل الطلاب','Show all students');$('sq').hidden=studs.length<10;
 }
 async function loadSt(lim){
   const a=new AbortController(),k=setTimeout(()=>a.abort(),10000);
   try{const q=await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FBC.projectId)}/databases/(default)/documents:runQuery?key=${encodeURIComponent(FBC.apiKey)}`,{method:'POST',headers:{'content-type':'application/json'},signal:a.signal,body:JSON.stringify({structuredQuery:{from:[{collectionId:'students'}],orderBy:[{field:{fieldPath:'r'},direction:'DESCENDING'}],limit:lim}})});
     if(!q.ok)throw 0;studs=(await q.json()).filter(x=>x.document).map(({document:{name,fields:f}})=>({i:name.split('/').pop(),n:f.n?.stringValue||'',s:Math.min(5,Math.max(0,+f.s?.integerValue||0)),v:+f.r?.integerValue||0}));
-    studs.forEach((x,i)=>{const p=studs[i-1];x.r=p&&p.v===x.v?p.r:i+1});full=lim>10;studUI()}finally{clearTimeout(k)}
+    studs.forEach((x,i)=>{const p=studs[i-1];x.r=p&&p.v===x.v?p.r:i+1});full=lim>10;stOk=true;studBad=false;studUI()}finally{clearTimeout(k)}
 }
 /* البحث عن النتيجة برقم الواتساب. يظهر بعد أن يرفع المؤسس الأرقام (المستند ready) */
 const lkDoc=async h=>{const a=new AbortController(),k=setTimeout(()=>a.abort(),10000);try{const q=await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FBC.projectId)}/databases/(default)/documents/lookup/${h}?key=${encodeURIComponent(FBC.apiKey)}`,{signal:a.signal});if(q.status===404)return null;if(!q.ok)throw q.status;return(await q.json()).fields?.i?.stringValue||''}finally{clearTimeout(k)}};
@@ -580,7 +581,6 @@ async function lsnUI(){
 async function remote(){
   if(!live)return;
   await Promise.all([site('content').then(c=>{adopt(c);store('content',JSON.stringify(c));show();load()}).catch(()=>{}),
-  loadSt(10).catch(()=>{}),
   site('lessons').then(l=>{if(!Array.isArray(l)||!l.length)return;lsns=l;lsnUI()}).catch(()=>{})]);
 }
 if(live)try{adopt(JSON.parse(store('content')))}catch{}
