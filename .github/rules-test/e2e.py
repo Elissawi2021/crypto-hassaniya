@@ -171,7 +171,7 @@ def main(p):
         O.goto(U+'members.html');O.wait_for_selector('#v-boss:visible',timeout=20000);O.click('[data-tab=con]');O.click('[data-k=exchanges]>summary');O.click('[data-k=exchanges] .it>summary') if O.locator('[data-k=exchanges] .it').count() else O.click('[data-k=exchanges] [data-new]');it=O.locator('[data-k=exchanges] .it').first
         it.locator('[data-f=name]').fill('Test X');it.locator('[data-f=url]').fill('https://www.example.com/a');it.locator('[data-logo]').set_input_files('/tmp/big.jpg');O.wait_for_selector('[data-k=exchanges] [data-lx]',timeout=9000);O.screenshot(path=OUT+'/26logo.png',full_page=True);O.click('#save');O.wait_for_function("document.querySelector('#msg').textContent.includes('تم الحفظ')",timeout=9000)
         N.goto('about:blank');N.goto(U+'#exchanges');N.wait_for_selector('#l-ex .mark img.ok[src^=data]',timeout=9000)
-        O.click('[data-k=exchanges] [data-lx]');O.click('#save');O.wait_for_timeout(1500);N.reload();N.wait_for_function("(document.querySelector('#l-ex .mark img')?.src||'').includes('domain=example.com')||!document.querySelector('#l-ex .mark img')",timeout=9000);return True
+        O.locator('[data-k=exchanges] .it>summary').first.click();O.click('[data-k=exchanges] [data-lx]');O.click('#save');O.wait_for_timeout(1500);N.reload();N.wait_for_function("(document.querySelector('#l-ex .mark img')?.src||'').includes('domain=example.com')||!document.querySelector('#l-ex .mark img')",timeout=9000);return True
     step('logos',logos)
     M=ctx(br,'b',sm,'en');M.goto(U+'chat.html');step('English',lambda:M.wait_for_selector('#room:visible',timeout=20000) is not None);M.wait_for_timeout(1500);M.screenshot(path=OUT+'/11en.png')
 try:
