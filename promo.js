@@ -1,7 +1,7 @@
 /* الإعلانات التجارية و«اتصل بنا». كل ما فيهما في المستند site/promo، والصور في site/pic-… ولا تُحمَّل إلا حين يظهر الإعلان */
 window.PROMO=(()=>{
   const WA='22248886188',$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-  let D={ads:[]},L='ar',site=null,hero=null,seed=Math.random();const pics=new Map(),t=(a,e)=>L==='en'?e:a;
+  let D={ads:[]},L='ar',site=null,hero=null,seed=Math.random(),mark='';const pics=new Map(),t=(a,e)=>L==='en'?e:a;
   const good=u=>/^https?:\/\//i.test(u||'')?u:'',on=()=>(Array.isArray(D.ads)?D.ads:[]).filter(x=>x&&x.n&&x.to>Date.now());
   /* الصورة تُنزَّل مرة واحدة وتبقى في الجهاز */
   const pic=id=>{if(!pics.has(id))pics.set(id,(async()=>{const c=await caches.open('promo').catch(()=>null),k='/promo-pic/'+id,h=await c?.match(k);if(h)return h.text();const s=await site('pic-'+id);await c?.put(k,new Response(s)).catch(()=>{});return s})().then(s=>/^data:image\/(webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s)?s:'').catch(()=>{pics.delete(id);return''}));return pics.get(id)};
@@ -9,7 +9,7 @@ window.PROMO=(()=>{
   const img=(x,c)=>x.pic?`<img class="${c}" data-p="${esc(x.pic)}" alt="" width="${+x.pw||16}" height="${+x.ph||9}">`:'';
   function draw(){
     const a=on(),wa=x=>`https://wa.me/${esc(x.w)}?text=${encodeURIComponent(t('السلام عليكم، رأيت إعلانك في موقع كريبتو حسانية: ','Hello, I saw your ad on Crypto Hassaniya: ')+x.n+'\n'+t('رابط الإعلان: ','Ad link: ')+'https://crypto.kiffaa.com/?ad='+x.i)}`;
-    $('l-promo').innerHTML=a.map(x=>`<div class="ad pr" id="ad-${esc(x.i)}" tabindex="-1">${img(x,'pi')}<span class="k">${t('إعلان','Ad')}</span><b><bdi>${esc(x.n)}</bdi></b><p dir="auto">${esc(x.ar)}</p><div class="pb">${x.w?`<a class="btn" href="${wa(x)}" target="_blank" rel="noopener sponsored">${t('واتساب','WhatsApp')}</a>`:''}${good(x.url)?`<a class="btn ${x.w?'line':''}" href="${esc(x.url)}" target="_blank" rel="noopener sponsored">${t('افتح الرابط','Open link')}</a>`:''}</div></div>`).join('');fill($('l-promo'));
+    $('l-promo').innerHTML=a.map(x=>`<div class="ad pr${x.i===mark?' me':''}" id="ad-${esc(x.i)}" tabindex="-1">${img(x,'pi')}<span class="k">${t('إعلان','Ad')}</span><b><bdi>${esc(x.n)}</bdi></b><p dir="auto">${esc(x.ar)}</p><div class="pb">${x.w?`<a class="btn" href="${wa(x)}" target="_blank" rel="noopener sponsored">${t('واتساب','WhatsApp')}</a>`:''}${good(x.url)?`<a class="btn ${x.w?'line':''}" href="${esc(x.url)}" target="_blank" rel="noopener sponsored">${t('افتح الرابط','Open link')}</a>`:''}</div></div>`).join('');fill($('l-promo'));
     /* الرئيسية: إعلان واحد يتغير مع كل زيارة */
     hero=a[Math.floor(seed*a.length)];const h=$('hp');h.hidden=!hero;if(hero){h.innerHTML=`${img(hero,'')}<span><small>${t('إعلان','Ad')}</small><b><bdi>${esc(hero.n)}</bdi></b><i dir="auto">${esc(hero.ar)}</i><em>${t('شاهد الإعلان','See the ad')}</em></span>`;fill(h)}
     kind();
@@ -39,7 +39,7 @@ window.PROMO=(()=>{
   const take=j=>{if(j&&typeof j==='object')D=j};
   /* رابط الإعلان ?ad=… يفتح القسم على البطاقة نفسها */
   let want=new URLSearchParams(location.search).get('ad');
-  const show=i=>setTimeout(()=>{const e=$('ad-'+i);if(!e)return;e.scrollIntoView({block:'center'});e.focus({preventScroll:true});e.classList.add('me')},120);
+  const show=i=>setTimeout(()=>{mark=i;const e=$('ad-'+i);if(!e)return;e.scrollIntoView({block:'center'});e.focus({preventScroll:true});e.classList.add('me')},120);
   function seek(end){if(!want)return;const i=want;if(on().some(x=>x.i===i)){want=null;history.replaceState(null,'','/#promo');dispatchEvent(new HashChangeEvent('hashchange'));show(i)}
     else if(end){want=null;const p=document.createElement('p');p.className='lead';p.setAttribute('role','status');p.style.cssText='margin:18px auto 0;font-weight:600';p.textContent=t('انتهت مدة هذا الإعلان.','This ad has ended.');$('hp').before(p)}}
   $('hp').addEventListener('click',()=>{if(hero)show(hero.i)});
