@@ -91,6 +91,7 @@ html[lang=en] h1{font:600 clamp(38px,8vw,72px)/1.15 "Readex Pro",sans-serif}
 <p data-en="The easiest way to learn about digital currencies">أسهل الطرق لتعلم العملات الرقمية</p>
 <div class="go"><a class="btn" href="#exchanges" data-en="Sign-up links">روابط التسجيل</a><a class="btn line" href="#calc" data-en="Calculate profit">احسب ربحك</a><a class="btn chat" href="chat.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg><span data-en="Student chat">دردشة الطلاب</span></a></div>
 <p class="gap"><button type="button" class="ga" data-app><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-en="Get the phone app">حمّل كتطبيق على الهاتف</span></button></p>
+<h2 id="hpt" data-en="Ads" hidden>إعلانات</h2>
 <a id="hp" href="#promo" hidden></a>
 </div>
 <svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -249,7 +250,10 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:11px 6px
 </div></section>
 <style>
 .ga{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:6px 14px;border:0;background:none;color:var(--ink);font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:5px}.ga[hidden]{display:none}.ga svg,.hero .ga svg{position:static;width:20px;height:20px;margin:0;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.hero .gap{margin:10px 0 0;font-size:16px}
-#hp{display:block;max-width:460px;margin:22px auto 10px;padding:0;overflow:hidden;background:#fff8f0;color:var(--dark);border-radius:20px;text-decoration:none;text-align:start}#hp[hidden]{display:none}
+#hpt{display:flex;align-items:center;gap:14px;max-width:460px;margin:26px auto 0;font-size:22px;font-weight:600;line-height:1.5}#hpt[hidden]{display:none}#hpt::before,#hpt::after{content:"";flex:1;height:2px;border-radius:2px;background:var(--accent)}
+@media(min-width:820px){#hpt{max-width:680px}}
+@media(max-width:760px){.hero p{margin:4px 0 14px}.hero .go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:340px;margin:0 auto}.hero .go .btn{min-height:44px;padding:4px 6px;font-size:15px;line-height:1.35}.hero .go .btn.chat{grid-column:1/-1}}
+#hp{display:block;max-width:460px;margin:12px auto 10px;padding:0;overflow:hidden;background:#fff8f0;color:var(--dark);border-radius:20px;text-decoration:none;text-align:start}#hp[hidden]{display:none}
 #hp img{display:block;width:100%;max-width:none;height:auto;max-height:380px;object-fit:cover;background:var(--sand)}#hp>span{display:block;padding:16px 18px 18px}#hp>span>*{display:block;line-height:1.6}#hp small{font-size:14px;color:#6b4a3a}#hp b{font-size:22px;font-weight:600}#hp i{font-style:normal;font-size:16px;margin-top:4px;white-space:pre-line;overflow-wrap:anywhere}#hp em{font-style:normal;font-weight:600;font-size:16px;margin-top:14px;padding:9px 16px;border-radius:12px;background:var(--sky);color:#fff;text-align:center}
 @media(min-width:820px){#hp{max-width:680px}#hp:has(img){display:grid;grid-template-columns:260px minmax(0,1fr);align-items:center}#hp:has(img)[hidden]{display:none}#hp>span{padding:24px 26px}}
 .pr{overflow:hidden;scroll-margin:70px}.pr:focus{outline:none}.pr.me{box-shadow:0 0 0 3px var(--accent)}.pr .pi{display:block;width:calc(100% + 36px);max-width:none;height:auto;max-height:600px;object-fit:cover;margin:-18px -18px 6px;background:var(--bg)}.ad.pr .k{background:#f3dcc8;color:var(--dark)}.pr p{overflow-wrap:anywhere;white-space:pre-line}
@@ -363,7 +367,7 @@ footer{padding:28px max(5vw,16px) 40px;text-align:center;color:var(--soft);font-
 
 <script src="data.js?v=3"></script>
 <script src="menu.js?v=4"></script>
-<script src="promo.js?v=6"></script>
+<script src="promo.js?v=7"></script>
 <script src="firebase.js"></script>
 <script src="tel.js?v=4"></script>
 <script>
