@@ -18,22 +18,27 @@ CATS = [
     ("hack", r"\bhack|exploit|breach|stolen|\bstole\b|steal|drain|\battack|phish|\bscam|rug pull|vulnerab|malware|launder|ransom|اختراق|اخترق|مخترق|استغلال|سرق|مسروق|ثغر|هجوم|هجمات|احتيال|تصيد|قراصنة|غسل"),
     ("partner", r"partner|teams? up|collaborat|join(s|ed)? forces|\bintegrat|acqui(re|sition)|\bmerger?\b|\btaps\b|شراك|يتعاون|تتعاون|تعاون|استحواذ|تستحوذ|اندماج|تنضم إلى|invests? in|funding round|\braises? \$|تستثمر في|جولة تمويل"),
     ("launch", r"\blaunch|\bdebut|unveil|roll(s|ed|ing)? out|introduc|\breleases?\b|goes? live|إطلاق|تطلق|أطلق|يطلق|تدشين|تكشف عن|يكشف عن|تطرح"),
-    ("tech", r"upgrade|hard fork|soft fork|mainnet|testnet|developers?\b|\bpatch|zero-knowledge|\bzk|rollup|layer.?2|quantum|smart contract|validator|software|protocol|open.?source|ترقية|تحديث|الشبكة الرئيسية|شبكة تجريبية|مطور|الطبقة الثانية|الكم|كمومي|كمّي|عقد ذكي|العقود الذكية|بروتوكول|تقني"),
+    ("tech", r"upgrade|hard fork|soft fork|mainnet|testnet|developers?\b|\bpatch|zero-knowledge|\bzk|rollup|layer.?2|quantum|smart contract|validator|software|protocol|algorithm|elliptic.curve|slashing|wallet security|open.?source|ترقية|تحديث|الشبكة الرئيسية|شبكة تجريبية|مطور|الطبقة الثانية|الكم|كمومي|كمي|كمية|خوارزمي|تشفيرية|أمن محافظ|معاقبة المصوتين|عقد ذكي|العقود الذكية|بروتوكول|تقني"),
 ]
 CATS = [(k, re.compile(r, re.I)) for k, r in CATS]
 # أخبار السعر والتوقعات ليست مطلوبة في الشريط
 PRICE = re.compile(r"price|predict|forecast|analyst|\brall(y|ies)|bull|bear|\bodds|\bETF|liquidat|\bplunge|\bsurge|\bslump|\bslid|سعر|أسعار|توقع|محلل|ارتفاع|انخفاض|تراجع|صعود|هبوط|تصفية|صناديق|رهان|مراهن", re.I)
 # ملخصات السنة والإعلانات وأخبار الذكاء الاصطناعي التي لا علاقة لها بالعملات
-JUNK = re.compile(r"the year in|stories of|best .* of 20|top \d+|industry-first|here.s what happened|ما حدث اليوم|sponsored|press release|livestream|\bcasino|كازينو", re.I)
+JUNK = re.compile(r"the year in|stories of|best .* of 20|top \d+|industry-first|here.s what happened|ما حدث اليوم|sponsored|press release|livestream|\bcasino|كازينو|steal the show|biggest questions|big questions|أسئلة كبرى", re.I)
 OTHER = re.compile(r"\bAI\b|google|gemini|openai|anthropic|claude|microsoft|\bbank|جوجل|غوغل|الذكاء الاصطناعي|مايكروسوفت", re.I)
-CRYPTO = re.compile(r"crypto|bitcoin|\bBTC|ether|\bETH|solana|blockchain|token|coin|wallet|\bdefi|web3|\bxrp|ripple|aave|lido|\bnft|بيتكوين|إيثر|سولانا|مشفر|رموز|رمز|محفظ|بلوك|كوين", re.I)
+CRYPTO = re.compile(r"crypto|bitcoin|\bBTC|ether|\bETH|solana|blockchain|token|coin|wallet|\bdefi|web3|\bxrp|ripple|aave|lido|\bnft|بيتكوين|إيثر|سولانا|مشفر|تشفيري|رموز|رمز|محفظ|بلوك|كوين", re.I)
 COURT = re.compile(r"\bjudge|\bcourt|lawsuit|قاض|محكمة", re.I)
 # «اختراق مستوى 50 ألف» صعود في السعر، وليس اختراقاً أمنياً
-BREAKOUT = re.compile(r"\w*(?:اختراق|خترق)\w*\s+(?:\w+\s+)?(?:ال)?(?:مستوى|مستويات|حاجز|سعر\w*|قمة|مقاومة|نطاق|صعودي\w*|هبوطي\w*|خط|عتبة|\$?\d)")
+BREAKOUT = re.compile(r"\w*(?:اختراق|خترق)\w*\s+(?!بقيمة|كلف|سرق)(?:\w+\s+)?(?:ال)?(?:مستوى|مستويات|حاجز|سعر\w*|قمة|مقاومة|نطاق|صعودي\w*|هبوطي\w*|خط|عتبة|\$?\d)")
 TAG = re.compile(r"<[^>]+>")
 
 
+# التشكيل يمنع المطابقة: «مطوّر» يجب أن تُقرأ «مطور»
+MARKS = re.compile("[\u064b-\u0652\u0640]")
+
+
 def cat(t):
+    t = MARKS.sub("", t)
     if JUNK.search(t) or (OTHER.search(t) and not CRYPTO.search(t)):
         return None
     b = BREAKOUT.sub(" سعر ", t)
