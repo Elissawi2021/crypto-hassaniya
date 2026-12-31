@@ -11,7 +11,7 @@ window.PROMO=(()=>{
     const a=on(),wa=x=>`https://wa.me/${esc(x.w)}?text=${encodeURIComponent(t('السلام عليكم، رأيت إعلانك في موقع كريبتو حسانية: ','Hello, I saw your ad on Crypto Hassaniya: ')+x.n+'\n'+t('رابط الإعلان: ','Ad link: ')+'https://crypto.kiffaa.com/?ad='+x.i)}`;
     $('l-promo').innerHTML=a.map(x=>`<div class="ad pr${x.i===mark?' me':''}" id="ad-${esc(x.i)}" tabindex="-1">${img(x,'pi')}<span class="k">${t('إعلان','Ad')}</span><b><bdi>${esc(x.n)}</bdi></b><p dir="auto">${esc(x.ar)}</p><div class="pb">${x.w?`<a class="btn" href="${wa(x)}" target="_blank" rel="noopener sponsored">${t('واتساب','WhatsApp')}</a>`:''}${good(x.url)?`<a class="btn ${x.w?'line':''}" href="${esc(x.url)}" target="_blank" rel="noopener sponsored">${t('افتح الرابط','Open link')}</a>`:''}</div></div>`).join('');fill($('l-promo'));
     /* الرئيسية: إعلان واحد يتغير مع كل زيارة */
-    hero=a[Math.floor(seed*a.length)];const h=$('hp');h.hidden=!hero;if(hero){h.innerHTML=`${img(hero,'')}<span><small>${t('إعلان','Ad')}</small><b><bdi>${esc(hero.n)}</bdi></b><i dir="auto">${esc(hero.ar)}</i><em>${t('شاهد الإعلان','See the ad')}</em></span>`;fill(h)}
+    hero=a[Math.floor(seed*a.length)];const h=$('hp');h.hidden=$('hpt').hidden=!hero;if(hero){h.innerHTML=`${img(hero,'')}<span><small>${t('إعلان','Ad')}</small><b><bdi>${esc(hero.n)}</bdi></b><i dir="auto">${esc(hero.ar)}</i><em>${t('شاهد الإعلان','See the ad')}</em></span>`;fill(h)}
     kind();
   }
   /* اتصل بنا: لا يُحفظ شيء، بل تُفتح رسالة واتساب جاهزة */
@@ -41,7 +41,7 @@ window.PROMO=(()=>{
   let want=new URLSearchParams(location.search).get('ad');
   const show=i=>setTimeout(()=>{mark=i;const e=$('ad-'+i);if(!e)return;e.scrollIntoView({block:'center'});e.focus({preventScroll:true});e.classList.add('me')},120);
   function seek(end){if(!want)return;const i=want;if(on().some(x=>x.i===i)){want=null;history.replaceState(null,'','/#promo');dispatchEvent(new HashChangeEvent('hashchange'));show(i)}
-    else if(end){want=null;const p=document.createElement('p');p.className='lead';p.setAttribute('role','status');p.style.cssText='margin:18px auto 0;font-weight:600';p.textContent=t('انتهت مدة هذا الإعلان.','This ad has ended.');$('hp').before(p)}}
+    else if(end){want=null;const p=document.createElement('p');p.className='lead';p.setAttribute('role','status');p.style.cssText='margin:18px auto 0;font-weight:600';p.textContent=t('انتهت مدة هذا الإعلان.','This ad has ended.');$('hpt').before(p)}}
   $('hp').addEventListener('click',()=>{if(hero)show(hero.i)});
   return{
     get n(){return on().length},
