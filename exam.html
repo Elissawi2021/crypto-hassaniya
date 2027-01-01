@@ -75,6 +75,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px soli
 .opt[aria-checked="true"]{border-color:var(--accent)}
 .opt[aria-checked="true"] .k{background:var(--accent);color:var(--accent-ink)}
 .warnbar{font-size:13px;color:var(--muted);text-align:center}
+.rvl{display:grid;gap:12px}.rvq{display:grid;gap:4px;padding-top:12px;border-top:1px solid var(--line);line-height:1.7}.rvq .muted{font-size:13px}.rvq .no{color:var(--danger)}.rvq .yes{color:var(--teal)}.rv [aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 /* result */
 .score{display:flex;align-items:baseline;gap:8px;font-family:var(--f-mono)}
 .score b{font-size:56px;line-height:1;color:var(--accent)}
@@ -136,6 +137,7 @@ td .stars{font-size:15px;margin-left:6px;vertical-align:-1px}
       </ul>
       <button class="btn ghost small" id="inapp-copy">نسخ الرابط</button>
     </div>
+    <a class="btn ghost" href="practice.html">تدرّب أولاً: أسئلة مع الشرح، بلا حساب ولا وقت</a>
     <div class="panel" id="gate">
       <h2>ادخل بحسابك أولاً</h2>
       <p id="gate-msg">جارٍ التحميل…</p>
@@ -155,7 +157,8 @@ td .stars{font-size:15px;margin-left:6px;vertical-align:-1px}
         <li>بعد السؤال الأربعين تأتي 5 أسئلة تكتب إجابتها بنفسك، ولكل منها 90 ثانية.</li>
         <li><b>الخروج من الصفحة يُنهي الامتحان فوراً</b>: تغيير التطبيق، فتح تبويب آخر، إعادة تحميل الصفحة، أو الخروج من وضع ملء الشاشة.</li>
         <li>محاولة واحدة فقط لكل حساب.</li>
-        <li>عند الانتهاء تظهر نتيجتك، ويُضاف <b>اسمك ونجومك</b> إلى ترتيب الطلاب الذي يراه كل زائر. رقمك وبريدك وإجاباتك الكتابية يراها المؤسس فقط.</li>
+        <li>عند الانتهاء تظهر نتيجتك، ويُضاف <b>اسمك ونجومك</b> إلى ترتيب الطلاب الذي يراه كل زائر. رقمك وبريدك وإجاباتك يراها المؤسس فقط.</li>
+        <li>بعد النتيجة تراجع إجاباتك، وترى الحل الصحيح لكل سؤال أخطأت فيه.</li>
         <li>للانضمام إلى مجموعة كريبتو حسانية على واتساب أرسل نتيجتك للمدرب.</li>
       </ul>
     </div>
@@ -197,6 +200,7 @@ td .stars{font-size:15px;margin-left:6px;vertical-align:-1px}
     <h2>لا يمكنك إعادة الامتحان</h2>
     <p id="locked-msg">لديك محاولة مسجلة.</p>
     <a class="btn" href="members.html">حسابي وترتيبي</a>
+    <a class="btn ghost" href="practice.html">تدرّب على أسئلة أخرى مع الشرح</a>
     <div class="code" id="locked-code"></div>
     <a class="btn" id="locked-wa" target="_blank" rel="noopener">أرسل النتيجة للمدرب على واتساب</a>
     <p style="font-size:14px">إذا لم يفتح واتساب: انسخ الرسالة وأرسلها إلى <span class="tnum">+222 48 88 61 88</span></p>
@@ -204,6 +208,7 @@ td .stars{font-size:15px;margin-left:6px;vertical-align:-1px}
     <textarea id="locked-msgbox" rows="8" readonly hidden aria-label="رسالة النتيجة"></textarea>
     <img id="locked-cert" class="cert" alt="شهادة تحديد المستوى" hidden>
     <button class="btn ghost" id="locked-cert-save" hidden>حفظ الشهادة</button>
+    <div class="panel rv" id="rv2" hidden></div>
   </section>
 
   <!-- EXAM -->
@@ -262,6 +267,7 @@ td .stars{font-size:15px;margin-left:6px;vertical-align:-1px}
       </div>
       <p class="muted" style="font-size:14px">يُعتبر المستوى مجتازاً عند الإجابة الصحيحة على 6 أسئلة من 8 على الأقل.</p>
     </div>
+    <div class="panel rv" id="rv" hidden></div>
     <div class="panel">
       <h2>أرسل نتيجتك للمدرب</h2>
       <p class="muted">أرسل الرسالة للمدرب على واتساب ليضيفك إلى مجموعة كريبتو حسانية. لا تعدّل الرسالة، فالرمز فيها يحمل بصمة تكشف أي تعديل.</p>
@@ -361,7 +367,7 @@ function buildExam(){
     const pick=shuffle(pinned.concat(pool.slice(0,PER_LEVEL-pinned.length)));
     pick.forEach(([t,opts])=>{
     const order=shuffle([0,1,2,3]);
-    qs.push({L, t, opts: order.map(i=>opts[i]), correct: order.indexOf(0)});
+    qs.push({L, t, id:hash(t), o:order, opts: order.map(i=>opts[i]), correct: order.indexOf(0)});
   });});
   return qs;
 }
@@ -489,6 +495,7 @@ function commit(choice){
   if(!running) return;
   clearInterval(timerId);
   const q=exam.qs[qi];
+  exam.mc=(exam.mc||"")+q.id+(choice===null?"x":q.o[choice]);
   exam.answers.push({L:q.L, ok: choice!==null && choice===q.correct, timeout: choice===null});
   qi++;
   if(qi>=totalQ()) finish("done"); else renderQ();
@@ -550,10 +557,11 @@ function finish(status, reason){
   const code=makeCode(exam.name, r, status);
   curMsg=waMsg(exam.name, r, status, code, exam.phone, exam.email, exam.open);
   const wa=waUrl(curMsg);
-  ls.set({ status, name:exam.name, phone:exam.phone, email:exam.email, code, wa, msg:curMsg, open:exam.open||{}, reason: reason||"", r });
+  ls.set({ status, name:exam.name, phone:exam.phone, email:exam.email, code, wa, msg:curMsg, open:exam.open||{}, mc: status==="done"?exam.mc||"":"", reason: reason||"", r });
   try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
   $("home").hidden=false;
   renderResult(exam.name, r, status, reason, code, wa);
+  if(status==="done") review(exam.mc, $("rv"));
   submit();
 }
 // الإرسال إلى الموقع: يبقى محفوظاً في الجهاز حتى ينجح
@@ -593,6 +601,23 @@ function renderResult(name, r, status, reason, code, wa){
   });
   $("res-code").textContent = code;
   $("res-wa").href = wa;
+}
+// مراجعة الإجابات: لكل سؤال بصمته ثم رقم الاختيار بترتيبه الأصلي (0 هو الصحيح، x انتهى الوقت)
+function review(mc, box){
+  const all={}; BANK.forEach((l,L)=>l.forEach(q=>{ all[hash(q[0])]={L,t:q[0],o:q[1]}; }));
+  const list=(String(mc||"").match(/[0-9A-Z]{6}[0-3x]/g)||[]).map(x=>({...all[x.slice(0,6)],c:x[6]})).filter(x=>x.t);
+  box.innerHTML=""; box.hidden=!list.length; if(!list.length) return;
+  const add=(p,tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; p.appendChild(e); return e; };
+  const bad=list.filter(x=>x.c!=="0");
+  add(box,"h2","","راجع إجاباتك"); add(box,"p","muted","أصبت في "+(list.length-bad.length)+" وأخطأت في "+bad.length+". تعلّم من أخطائك، ولا تنشر الأسئلة حتى يبقى الامتحان عادلاً لزملائك.");
+  const row=add(box,"div","row"), out=add(box,"div","rvl");
+  const draw=only=>{ [...row.children].forEach((b,i)=>b.setAttribute("aria-pressed",String((i===0)===only))); out.innerHTML="";
+    (only?bad:list).forEach(x=>{ const d=add(out,"div","rvq"); add(d,"span","muted","المستوى "+(x.L+1)+" · "+LEVEL_NAMES[x.L]); add(d,"b","",x.t);
+      if(x.c!=="0") add(d,"p","no",x.c==="x"?"✗ انتهى الوقت دون إجابة":"✗ إجابتك: "+x.o[+x.c]);
+      add(d,"p","yes",(x.c==="0"?"✓ إجابتك صحيحة: ":"✓ الصحيح: ")+x.o[0]); });
+    if(only&&!bad.length) add(out,"p","","لم تخطئ في أي سؤال. أحسنت!"); };
+  add(row,"button","btn ghost small","أخطائي ("+bad.length+")").onclick=()=>draw(true); add(row,"button","btn ghost small","كل الأسئلة ("+list.length+")").onclick=()=>draw(false);
+  draw(true); if(location.hash==="#rv") setTimeout(()=>box.scrollIntoView(),300);
 }
 function copyText(text, btn, box, done){
   const fb=()=>{ if(!box) return; box.value=text; box.hidden=false; box.focus(); box.select(); try{ box.setSelectionRange(0,text.length); }catch(e){} btn.textContent="حدّد النص وانسخه"; };
@@ -701,6 +726,7 @@ function lockedView(p){
   $("locked-msg").textContent = p.name+"، لديك محاولة مسجلة"+(p.reason?" (أُلغيت بسبب: "+p.reason+")":"")+". للانضمام إلى مجموعة واتساب أرسل نتيجتك للمدرب.";
   curMsg = p.msg || waMsg(p.name, p.r||{per:[0,0,0,0,0],correct:0,level:0,score20:0}, p.status, p.code, p.phone, p.email, p.open);
   $("locked-code").textContent=p.code; $("locked-wa").href=waUrl(curMsg);
+  if(p.status==="done"){ if(p.mc) review(p.mc, $("rv2")); else window.KH.mine().then(m=>review(m,$("rv2"))); }
   if(p.status==="done" && p.r){ showCert(p.name, p.r, p.code, $("locked-cert")).then(()=>{ $("locked-cert").hidden=false; $("locked-cert-save").hidden=false; }); }
 }
 window.KHopen=(u,st)=>{
@@ -710,6 +736,7 @@ window.KHopen=(u,st)=>{
   if(!ls.get() && st){
     show("s-locked"); $("locked-code").hidden=$("locked-wa").hidden=$("locked-copy").hidden=true; $("locked-wa").nextElementSibling.hidden=true;
     $("locked-msg").textContent = st==="done" ? "نتيجتك مسجلة في الموقع بهذا الحساب." : "بدأت الامتحان بهذا الحساب من قبل ولم تكتمل المحاولة. تواصل مع المؤسس ليسمح لك بالإعادة.";
+    if(st==="done") window.KH.mine().then(m=>review(m,$("rv2")));
     return;
   }
   boot();
@@ -730,11 +757,13 @@ const app=A.initializeApp(F),auth=U.getAuth(app),db=S.getFirestore(app),ref=(c,i
 let me=null;
 window.KH={
   used:async p=>{try{const h=await TEL.key(p);if(!h)return false;const d=await S.getDoc(ref('lookup',h));if(!d.exists()||d.data().i===me.uid)return false;return await has('students',d.data().i)}catch(e){console.warn('lookup',e?.code);return false}},
+  mine:async()=>{try{const d=await S.getDoc(ref('contacts',me.uid));return d.exists()&&d.data().mc||''}catch(e){console.warn('mine',e?.code);return''}},
   begin:n=>S.setDoc(ref('attempts',me.uid),{n,at:S.serverTimestamp()}),
   finish:async p=>{
     const id=me.uid,b=S.writeBatch(db),at=S.serverTimestamp(),r=p.r;
     const old=await has('contacts',id);
-    if(!old)b.set(ref('contacts',id),{phone:String(p.phone||'').slice(0,16),email:me.email||'',ans:Object.fromEntries(Object.entries(p.open||{}).map(([k,v])=>[k,String(v).slice(0,400)])),code:p.code,at});
+    let mc='';if(p.mc&&!old)try{await S.getDoc(ref('rules','v9'));mc=p.mc}catch(e){console.warn('rules',e?.code)}   // القواعد القديمة ترفض هذا الحقل
+    if(!old)b.set(ref('contacts',id),{phone:String(p.phone||'').slice(0,16),email:me.email||'',ans:Object.fromEntries(Object.entries(p.open||{}).map(([k,v])=>[k,String(v).slice(0,400)])),code:p.code,at,...(mc?{mc}:{})});
     if(p.status==='cheat'){b.set(ref('members',id),{name:p.name,code:p.code,status:'pending',at});await b.commit();return 0}
     if(!await has('members',id))b.set(ref('members',id),{name:p.name,code:p.code,status:'pending',at});
     if(!await has('students',id))b.set(ref('students',id),{n:p.name,s:r.level,c:r.correct,r:r.level*100+r.correct,at});

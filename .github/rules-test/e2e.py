@@ -140,6 +140,12 @@ def main(p):
         for i in range(40):Z.locator('.opt').nth(i%4).click();Z.click('#confirm')
         for v in('2021','3','التعلم','الشبكة نفسها','لأن القواعد ثابتة'):Z.wait_for_selector('#open-ans:visible');Z.fill('#open-ans',v);Z.click('#confirm')
         Z.wait_for_function("document.querySelector('#join-h').textContent.includes('أُضيف اسمك')",timeout=15000);Z.wait_for_timeout(1500);Z.screenshot(path=OUT+'/14result.png',full_page=True)
+        assert Z.is_visible('#rv');k=Z.locator('#rv .rvq').count();Z.locator('#rv button').nth(1).click();assert Z.locator('#rv .rvq').count()==40 and Z.locator('#rv .no').count()==k>0,k;Z.locator('#rv').screenshot(path=OUT+'/34review.png')
+        Z.evaluate("localStorage.removeItem('kh_site_exam_z')");Z.goto(U+'exam.html?x=1#rv');Z.wait_for_selector('#rv2 .rvq',timeout=20000);assert Z.locator('#rv2 .rvq').count()==k;Z.screenshot(path=OUT+'/35locked.png')
+        N.goto(U+'practice.html');N.click('[data-l="0"]');N.screenshot(path=OUT+'/36practice.png')
+        for _ in range(6):
+            N.locator('#o .opt').first.click();N.wait_for_selector('#why:visible');N.click('#next')
+        N.wait_for_selector('#end:visible');N.screenshot(path=OUT+'/37end.png')
         Z.goto(U+'chat.html');Z.wait_for_function("document.querySelector('#gate').textContent.includes('تنتظر قبول المؤسس')",timeout=20000);Z.screenshot(path=OUT+'/15wait.png');assert 'زينب' in urllib.request.unquote(Z.get_attribute('#gate a[href*="wa.me"]','href'));Z.goto(U+'members.html');Z.wait_for_selector('.lvb',timeout=20000);assert Z.locator('.lvb').count()==5 and Z.is_visible('#tellf');Z.screenshot(path=OUT+'/28levels.png',full_page=True);Z.goto(U+'chat.html')
         O.goto(U+'members.html');O.wait_for_selector('[data-ok]',timeout=20000);O.click('#reqs .req summary');O.screenshot(path=OUT+'/16accept.png',full_page=True)
         if 'زينب' not in O.inner_text('#reqs') or 'التعلم' not in O.inner_text('#reqs'):return O.inner_text('#reqs')
