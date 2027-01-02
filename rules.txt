@@ -1,0 +1,83 @@
+ALL OK 82
+OK   student writes text
+OK   multi-line text + number 0.5 ok
+OK   no pace -> no
+OK   non student -> no
+OK   guest -> no
+OK   as someone else -> no
+OK   false name -> no
+OK   false stars -> no
+OK   founder flag by student -> no
+OK   false time -> no
+OK   empty -> no
+OK   too long -> no
+OK   link blocked: http://a.b
+OK   link blocked: انظر www.x
+OK   link blocked: ادخل t.me/abc
+OK   link blocked: binance-gift.com
+OK   link blocked: a|WIN.XYZ now
+OK   link blocked: سجل في site.top/r
+OK   link in quote -> no
+OK   quote ok
+OK   youtube id ok
+OK   bad youtube id -> no
+OK   trusted link ok
+OK   banned -> no
+OK   student cannot mark
+OK   two at once -> second no
+OK   after 3 s ok, wrong count no
+OK   daily limit
+OK   new day resets
+OK   false day -> no
+OK   picture ok, read by member only
+OK   second picture ok
+OK   picture not counted -> no
+OK   11th picture -> no
+OK   big picture -> no
+OK   picture alone -> no
+OK   promise of a picture without it -> no
+OK   members list, others no
+OK   no editing
+OK   delete own / not others / founder any
+OK   expiry cleaning by any member
+OK   founder writes with flag, link and picture
+OK   unverified founder mail -> no
+OK   ask ok, everyone reads
+OK   ask by guest/non student/with link -> no
+OK   delete own ask only
+OK   report ok, founder reads only
+OK   report false id / name -> no
+OK   erase my own messages
+OK   delete message whose picture already expired
+OK   link by number: in at once, then chat
+OK   link: right number, other email -> no, request ok
+OK   link: gmail dots and capitals do not matter
+OK   link: unverified email -> no
+OK   link: no email on record -> no
+OK   mails: founder only
+OK   link: guest -> no
+OK   link: raise stars -> no
+OK   link: other name -> no
+OK   link: wrong number -> no
+OK   link: my number but another result -> no
+OK   link: hash of another number -> no
+OK   link: false email -> no
+OK   link: any part missing -> no
+OK   link: someone who has a result -> no
+OK   link: for another account -> no
+OK   link: a linked student cannot be taken
+OK   link: locked by founder -> no, request ok
+OK   cannot delete an old student alone, nor steal lookup
+OK   exam result waits, then accepted
+OK   linked then left: everything mine is deletable
+OK   lookup: get yes, list no
+OK   lookup: only the print of my own number
+OK   contacts: own, right shape, small
+OK   names: no links, no posing as staff
+OK   ad with a link -> no
+OK   ads: student ok, approve founder only
+OK   students: stars locked
+OK   claim by number
+OK   rules version readable
+OK   founder restores contacts and attempts
+OK   private closed
