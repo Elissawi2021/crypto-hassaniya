@@ -210,6 +210,17 @@ def main(p):
     def soc():
         N.goto('about:blank');put('site/content',{'json':json.dumps({'v':2,'social':[{'ar':'تيليغرام','en':'Telegram','handle':'كريبتو حسانية','url':'https://t.me/x'},{'ar':'واتساب','en':'WhatsApp','handle':'Crypto_El Hassaniya','url':'https://chat.whatsapp.com/x'}]}),'at':ts(0)});N.goto(U+'#social');N.wait_for_function("document.querySelectorAll('#l-soc>*').length===2",timeout=9000);N.wait_for_timeout(1500);N.screenshot(path=OUT+'/27soc.png');return N.evaluate("document.documentElement.scrollWidth")==390
     step('social logos',soc)
+    def ai():
+        h={'access-control-allow-origin':'*','access-control-allow-headers':'*'};seen=[];rep=[{'a':'المحفظة تحفظ مفاتيحك، والمنصة تحفظ أموالك عندها.','src':[{'i':'k2','t':'المحفظة'}],'left':2},{'e':'mine'}]
+        def r(q):
+            if q.request.method=='OPTIONS':return q.fulfill(status=204,headers=h)
+            seen.append((q.request.headers.get('authorization'),q.request.post_data_json));q.fulfill(status=200,body=json.dumps(rep[min(len(seen),2)-1]),content_type='application/json',headers=h)
+        for g in(N,B):g.route('https://ask.kiffaa.com/**',r)
+        N.goto(U+'practice.html');N.click('#ai-b');N.screenshot(path=OUT+'/38ai.png');N.locator('#ai .q button').first.click();N.wait_for_selector('#ai a[href="members.html"]',timeout=20000);assert not seen and N.input_value('#ai textarea')
+        B.goto(U+'lessons.html');B.click('#ai-b');B.fill('#ai textarea','apple river table garden winter school yellow bridge candle forest simple ocean');B.click('#ai form button');B.wait_for_function("document.querySelector('#ai .l').textContent.includes('كلمات استرداد')");assert not seen
+        B.fill('#ai textarea','ما الفرق بين المحفظة والمنصة؟');B.keyboard.press('Enter');B.wait_for_selector('#ai a[href="lessons.html#l-k2"]',timeout=20000);assert seen[0][0].startswith('Bearer ') and seen[0][1]['h']==[];B.screenshot(path=OUT+'/39ai.png')
+        B.fill('#ai textarea','وما الأفضل؟');B.click('#ai form button');B.wait_for_selector('#ai a[href="chat.html"]');assert len(seen[1][1]['h'])==2;B.keyboard.press('Escape');assert not B.is_visible('#ai');N.goto(U);N.wait_for_timeout(900);N.screenshot(path=OUT+'/40home.png');return N.evaluate('document.documentElement.scrollWidth')==390
+    step('assistant',ai)
     M=ctx(br,'b',sm,'en');M.goto(U+'chat.html');step('English',lambda:M.wait_for_selector('#room:visible',timeout=20000) is not None);M.wait_for_timeout(1500);M.screenshot(path=OUT+'/11en.png')
 try:
     with P() as p:main(p)

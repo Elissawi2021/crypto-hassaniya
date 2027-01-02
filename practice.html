@@ -65,4 +65,5 @@ function draw(){const[q,o,x]=set[n];$('num').textContent='المستوى '+(L+1)
 $('next').onclick=()=>{if(++n<set.length){draw();scrollTo(0,0);$('q').focus({preventScroll:true})}else{show('end');$('sc').textContent='أصبت في '+good+' من '+set.length;$('adv').textContent=good===set.length?'ممتاز. جرّب المستوى التالي.':good>=set.length*.7?'جيد. راجع ما أخطأت فيه ثم انتقل إلى المستوى التالي.':'راجع دروس هذا المستوى ثم أعد المحاولة.';$('sc').focus()}};
 $('again').onclick=()=>start(L);$('back').onclick=()=>show('pick');
 </script>
+<script src="firebase.js"></script><script src="ai.js?v=1"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6bca0a953ff34dbe935ca88008a84fa6"}'></script><!-- End Cloudflare Web Analytics --></body></html>
