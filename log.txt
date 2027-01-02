@@ -1,0 +1,120 @@
+2027-01-02T15:42:41.675573+00:00
+OK Cointelegraph ar: 30
+OK BeInCrypto ar: 12
+OK Cointelegraph en: 30
+OK CoinDesk en: 15
+OK The Block en: 20
+OK Decrypt en: 33
+FAIL CryptoSlate en: TimeoutError The read operation timed out
+OK BeInCrypto en: 12
+skip ar متداول على منصة Polymarket يحقق 40,930 دولارًا من المراهنة على فشل وقف إطلاق النار بين إسرائيل وإيران
+skip en Polymarket Trader Makes $40,930 Betting the Israel-Iran Ceasefire Would Break
+skip en Is AI Progress Actually Slowing Down? The Year's Biggest Tech Debate, Explained
+skip ar ما حدث اليوم في العملات المشفرة
+skip en Here’s what happened in crypto today
+skip ar قاضي واشنطن يدين كالشي بتهمة الازدراء ويفرض غرامات لانتهاك أمر قضائي بوقف المراهنات
+skip ar انخفضت مبيعات صناديق بيتكوين المتداولة بنسبة 75%. هل اقترب الارتياح؟
+skip en Bitcoin ETF Selling Falls 75%. Is a Relief Coming?
+skip ar الصين تقترح قانونًا للذكاء الاصطناعي يُلزم الشركات بإبقاء الأنظمة تحت السيطرة
+skip en China proposes AI law requiring companies to keep systems under control
+skip ar هل سيقوم الاحتياطي الفيدرالي بتفجير فقاعة الذكاء الاصطناعي؟ توم لي يراهن على نهاية مختلفة
+skip en Will the Fed Burst the AI Bubble? Tom Lee Bets on a Different Ending
+skip en US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery
+skip en South Korea’s landmark crypto bill stuck in limbo over two major sticking points
+skip ar هيمنة USDT تظهر إشارة لم تُشاهد منذ انهيار FTX
+skip en USDT Dominance Flashes a Signal Not Seen Since the FTX Collapse
+skip en How crypto VC changed in 2026 and how liquid funds traded in a bear market
+skip ar بينانس تصدر تحذيراً أمنياً بالغ الأهمية لمستخدمي آيفون
+skip en Binance Issues Critical Security Warning for iPhone Users
+skip ar سهم تسلا يسجل أسوأ أعوامه منذ 2022 رغم نمو المبيعات، لماذا؟
+skip en Tesla Stock Had Its Worst Year Since 2022, Despite Growing Sales. Why?
+skip ar لماذا استغرق فتح 752 مليون دولار من عملة XRP بواسطة Ripple ما يقرب من 12 ساعة
+skip en Why Ripple’s $752 Million XRP Unlock Took Nearly 12 Hours
+skip en Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026
+skip en New year, new Congress poised to crash crypto’s party as Warren, Waters and Brown take charge
+skip en Where crypto’s biggest predictions went wrong in 2026
+skip en Bitcoin mining difficulty posts first annual decline as AI reshapes the industry
+skip en If Senate Banking Committee returns to crypto gatekeeping, here's who the industry faces
+skip ar لماذا فات الأمريكيون ارتفاع سوق الأسهم الأوروبية في عام 2026
+skip en Why Americans Missed Out on The European Stock Market Rally in 2026
+skip en 10 outrageous forecasts for 2027
+skip en Prediction market mania: Where do they go from here?
+skip en Crypto Crystal Ball 2027: Can Crypto Make a Comeback?
+skip ar تسجل صناديق بيتكوين المتداولة في البورصة الأمريكية أول صافي تدفقات خارجة سنوية مع سحب المستثمرين 7.3 مليارات دولار
+skip en US Bitcoin ETFs post first annual net outflows as investors pull $7.3B
+skip en Bitcoin starts 2027 below $50K as economist warns of familiar risks
+skip ar متى ستتعافى بيتكوين؟ يشير تقريران إلى نفس الشهر
+skip en When Will Bitcoin Recover? Two Reports Point to the Same Month
+skip ar هل سيبقى مشترو الذهب المرمز في عام 2027؟ الدليل التالي يأتي من تيثر
+skip en Will Tokenized Gold Buyers Stay in 2027? The Next Clue Comes From Tether
+skip en Crypto VC funding fell 40% in 2026, with fewer but larger deals
+skip en Best and worst crypto stocks of 2026: Riot Platforms bucks trend as Coinbase, Strategy and more slide
+skip en CryptoQuant says bitcoin price could hit $99,000 in 2027 depending on Fed and quantum developments
+skip en Out of Crypto, Into AI: Why Treasury Firms Swapped Tokens for Data Centers
+skip ar قرارات العملات المشفرة للعام الجديد: ما الذي يريد قادة القطاع رؤيته في 2027؟
+skip en Crypto’s New Year’s resolutions: What industry leaders want to see in 2027
+skip en Sen. Blumenthal presses Polymarket CEO over suspicious bets ahead of US strikes on Cuba
+skip ar يكافح بيتكوين مستوى 50 ألف دولار مع تراجع الأسهم الأمريكية في جلسة التداول الأخيرة لعام 2026
+skip en Bitcoin battles for $50K as US stocks fall in last 2026 trading session
+skip en Ethereum Fell From 80% of RWA Volume to 14%. Here’s Who Took It
+skip en 'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes
+skip en Crypto for Advisors: Crypto is about to get boring, and that's a good thing
+skip en Crypto's center of gravity moves to New York
+skip en Crypto Crystal Ball 2027: Will Congress Ever Pass the Clarity Act?
+skip en Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock
+skip ar انخفضت العناوين النشطة لبيتكوين 11% خلال أسبوع إلى أدنى مستوى منذ 2019
+skip en Bitcoin active addresses fall 11% in a week to lowest since 2019
+skip ar صناديق Bitcoin ETF تجذب تدفقات بقيمة 53 مليون دولار في يوم التداول قبل الأخير من عام 2026
+skip en Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026
+skip en Bitcoin dev stands by Waystone compromise despite NSA warning
+skip en Bitcoin jumps above $51,000, and ZEC and DASH steal the show
+skip ar بيتكوين يتجاوز لفترة وجيزة 51 ألف دولار مع تصفية مراكز بيع بقيمة 350 مليون دولار
+skip en Bitcoin briefly tops $51K as $350M in BTC shorts liquidated
+skip ar ترامب يوقّع قانونًا يحظر رهانات الحرب والوفيات في أسواق التنبؤ الأمريكية: تقرير
+skip en Trump signs law banning war, death bets on US prediction markets: Report
+skip ar مسؤولو الاحتياطي الفيدرالي يلوّحون برفع أكبر لأسعار الفائدة مع تعثر التقدم في خفض التضخم
+skip en Fed officials float larger rate hikes as inflation progress stalls
+skip en Meta’s AI Chief Apologizes After Leaked Audio Reveals What He Thinks of Human Workers
+skip ar تقترب Zcash من 1,000 دولار وتتجه لتحقيق مكاسب سنوية متتالية رغم تراجع سوق العملات المشفرة
+skip en Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn
+skip ar نيويورك تعيد صياغة قواعد العملات المستقرة قبيل دخول قانون GENIUS حيز التنفيذ
+skip en New York overhauls stablecoin rules ahead of GENIUS Act rollout
+skip en FOMC minutes show Fed going full hawk; Nasdaq sinks to session low
+skip en Trump signs DEATH BETS Act, banning prediction market bets on war and assassination
+skip en An Anonymous GitHub User May Have Solved One of Math’s Biggest Problems With Claude
+skip en SpaceX Stock Sinks After Musk’s Engineers Get Caught Secretly Using Claude to Train Grok
+skip en The Trillion-Dollar Haircut
+skip en New York regulator aligns stablecoin rules with GENIUS Act ahead of January rollout
+skip en 21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs
+skip en New York says new stablecoin regime meets GENIUS Act standards
+skip ar لماذا قد تحتاج Coinbase إلى غرفة مقاصة جديدة لعقود بيتكوين الآجلة الدائمة
+skip en Why Coinbase may need a new clearinghouse for Bitcoin perpetuals
+skip ar يختبر سعر بيتكوين مستوى 49 ألف دولار مع ترقّب الأسواق لمحضر الاحتياطي الفيدرالي
+skip en Bitcoin price tests $49K as markets brace for Fed minutes
+skip en Crypto Long & Short: 10 crypto predictions for 2027 and a report card for 2026
+skip en Satoshi’s estimated Bitcoin fortune exceeds public trackers by $1 billion, Coinbase director says
+skip en US judge freezes approvals for stock perps on Coinbase and Kalshi
+skip ar هل ستصمد بيتكوين أمام كارثة زومبي؟ أسئلة كبرى
+skip en Would Bitcoin survive a zombie apocalypse? Big Questions
+skip ar مسؤول في Coinbase يربط مليار دولار إضافي من بيتكوين بساتوشي ناكاموتو
+skip en The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits
+skip ar مشترو بيتكوين على Coinbase وBinance تحت المراقبة مع استمرار احتمال اختراق مستوى 50 ألف دولار
+skip ar ما يحتاج مستخدمو العملات المشفرة في الاتحاد الأوروبي إلى معرفته بشأن الموعد النهائي الضريبي في 1 يناير
+skip ar الرئيس التنفيذي للذكاء الاصطناعي في مايكروسوفت يدعو إلى «حظر صريح» لوكلاء الذكاء الاصطناعي القادرين على إعالة أنفسهم
+skip en FBI Investigates Hack That Stole Code From Google’s Most Powerful AI Model
+skip en CFTC Overstepped in Approving Stock Perps, Judge Rules, Halting Kalshi and Coinbase Bets
+skip en One of the World's Top Bitcoin Mining Nations Is Now Mining for the State
+skip en Would You Let an AI Agent Trade Without Asking? One in Eight Brits Say Yes
+skip en Anthropic Admits 'Spyware' in Claude Desktop Was on Your Smartphone Too
+skip en Bitmine Leans on Buybacks, Yield as Ethereum Buying Streak Ends After 76 Weeks
+skip en The Year in Crypto Policy 2026: Clarity Act Stalls as Washington Braces for Change
+skip en Google Moves to Stop Gemini From Helping Users Break Encryption
+skip en China Takes First Step Toward Sweeping AI Law With New Safety and Liability Rules
+skip en Users Find 'Spyware' in Claude Desktop. Anthropic Calls It a Test
+skip en Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000
+skip en Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash
+skip en The Year in Quantum Computing 2026: Forcing Crypto's Hand
+skip en The Year in Stablecoins 2026: Wall Street Moves In as Supply Shrinks
+skip en The Year in Gaming 2026: AI Changes the Game
+skip en The Year in Prediction Markets 2026: Insider Trading Rumbles Regulators and Lawmakers
+skip en The Year in XRP 2026: Ripple Becomes a Bank as XRP Breaks Below $1
