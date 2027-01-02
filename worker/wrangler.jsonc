@@ -1,0 +1,12 @@
+{
+  // مساعد كريبتو حسانية: يُنشر من Cloudflare تلقائياً عند كل تعديل في هذا المجلد
+  "name": "crypto-assistant",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [{ "pattern": "ask.kiffaa.com", "custom_domain": true }],
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "COUNT", "class_name": "Count" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Count"] }],
+  "vars": { "PROJECT": "crypto-hassaniya", "ORIGINS": "https://crypto.kiffaa.com", "EACH": "10", "TOTAL": "200" }
+}
