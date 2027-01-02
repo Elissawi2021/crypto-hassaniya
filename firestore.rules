@@ -32,7 +32,7 @@ service cloud.firestore {
     }
 
     // رقم نسخة القواعد: تعرف به لوحة المؤسس أن المنشور هو الأحدث
-    match /rules/v8 {
+    match /rules/v9 {
       allow get: if true;
     }
     // محتوى الموقع: يقرؤه الجميع ويكتبه المؤسس
@@ -94,7 +94,8 @@ service cloud.firestore {
       }
       allow read, delete: if founder() || self(uid);
       allow create: if founder() || self(uid)
-        && request.resource.data.keys().hasOnly(['phone', 'email', 'ans', 'code', 'at'])
+        && request.resource.data.keys().hasOnly(['phone', 'email', 'ans', 'code', 'at', 'mc'])
+        && request.resource.data.get('mc', '') is string && request.resource.data.get('mc', '').matches('^([0-9A-Z]{6}[0-3x]){0,40}$')
         && request.resource.data.phone is string && request.resource.data.phone.matches('^[0-9]{8,16}$')
         && request.resource.data.email == request.auth.token.email
         && answers(request.resource.data.ans)

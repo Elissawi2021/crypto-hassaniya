@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>امتحان تدريبي - كريبتو حسانية</title>
+<meta name="description" content="تدرّب على أسئلة العملات الرقمية، مع الحل الصحيح وشرح قصير بعد كل سؤال. بلا حساب ولا وقت.">
+<meta property="og:title" content="امتحان تدريبي - كريبتو حسانية"><meta property="og:description" content="أسئلة في خمسة مستويات، والحل مع الشرح بعد كل سؤال."><meta property="og:image" content="https://crypto.kiffaa.com/og.png">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-apple.png"><meta name="apple-mobile-web-app-title" content="كريبتو حسانية"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234b2d52'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23f4b98e'/%3E%3Cpath d='M0 24q12-7 32 0v8H0z' fill='%232e1a34'/%3E%3C/svg%3E"><meta name="theme-color" content="#4b2d52">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@600&display=swap">
+<style>
+:root{
+  --bg:#2e1a34; --surface:#40274a; --line:#6d4b73; --fg:#f9f0f3; --muted:#d3bdd1;
+  --accent:#f4b98e; --accent-ink:#2e1a34; --teal:#a5e3b5; --danger:#ffb0a6; --warn:#f5c451;
+  --f-display:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;}
+*{box-sizing:border-box}
+h1,h2{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(28px,7vw,40px)} h2{font-size:22px}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-size:13px;letter-spacing:.04em;color:var(--accent);font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:14px 18px;cursor:pointer;background:var(--accent);color:var(--accent-ink);font-size:17px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 180px}
+.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.question{font-size:20px;font-weight:600;line-height:1.6}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:right;font:inherit;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;line-height:1.6}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--bg);font-weight:600;font-size:14px}
+.opt:hover{border-color:var(--muted)}
+.opt[aria-checked="true"]{border-color:var(--accent)}
+.opt[aria-checked="true"] .k{background:var(--accent);color:var(--accent-ink)}
+a.btn{text-decoration:none;text-align:center}
+.btn.small{padding:8px 12px;font-size:14px}
+.home{display:block;margin:0 -16px;padding:14px 16px;background:#4b2d52;color:var(--fg);text-decoration:none;font:700 22px var(--f-display)}
+body{background:var(--bg);color:var(--fg);font:16px/1.7 var(--f-body);padding:0 16px 48px}
+main{max-width:640px;margin:24px auto;display:grid;gap:18px}main>*{min-width:0}
+.lvls{display:grid;gap:10px}.lvls .opt{justify-content:space-between;align-items:center;min-height:56px}
+.opt{width:100%}.opt.ok{border-color:var(--teal);background:#2f4a3c}.opt.no{border-color:var(--danger);background:#5a2f3a}.opt:disabled{cursor:default;color:var(--fg)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#why b{font-size:18px}
+</style></head><body>
+<a class="home" href="./">كريبتو حسانية</a>
+<main>
+<section id="pick" style="display:grid;gap:18px"><div><h1>امتحان تدريبي</h1><p class="muted">اختر مستواك. بعد كل سؤال ترى الحل الصحيح وسببه. لا يؤثر في نجومك، وتعيده كما تشاء.</p></div><div class="lvls" id="lv"></div><a class="btn ghost" href="exam.html">ادخل الامتحان الحقيقي</a></section>
+<section id="quiz" style="display:grid;gap:18px" hidden><p class="muted" id="num"></p><div class="progress"><i id="bar"></i></div><p class="question" id="q" tabindex="-1"></p><div class="opts" id="o"></div><div class="panel" id="why" role="status" hidden><b id="res"></b><p id="ex"></p><button class="btn" id="next" type="button">التالي</button></div></section>
+<section class="panel" id="end" hidden><h2 id="sc" tabindex="-1"></h2><p id="adv"></p><button class="btn" id="again" type="button">أعد هذا المستوى</button><button class="btn ghost" id="back" type="button">اختر مستوى آخر</button><a class="btn ghost" href="lessons.html">افتح الدروس</a></section>
+</main>
+<script>
+/* أسئلة التدريب منفصلة عن أسئلة الامتحان: [السؤال، [الصحيح أولاً، ثم ثلاثة]، الشرح] */
+const Q=[[["ماذا تحتاج حتى يرسل لك صديقك عملة؟",["عنوان محفظتك العام","عبارتك السرية","كلمة سر المنصة","رمز التحقق من هاتفك"],"العنوان العام يشبه رقم الحساب: تعطيه لمن يرسل لك. أما العبارة السرية فلا تعطيها لأحد أبداً."],["أي شيء مما يلي يجب ألا تشاركه مع أحد؟",["العبارة السرية (12 أو 24 كلمة)","عنوان محفظتك العام","اسم المنصة التي تستعملها","نوع هاتفك"],"من يعرف العبارة السرية يستطيع أخذ كل عملاتك، ولا توجد جهة تعيدها لك."],["ما الهدف من العملة المستقرة؟",["أن يبقى سعرها قريباً من عملة مثل الدولار","أن يرتفع سعرها كل يوم","أن تُستعمل للتعدين","أن تبقى سرية"],"USDT وUSDC قريبتان من دولار واحد، لذلك يستعملهما الناس للتحويل وحفظ القيمة مؤقتاً."],["ارتفع سعر عملة 300% في يوم والجميع يتحدث عنها. ما التصرف الحكيم؟",["تبحث عن سبب الصعود ولا تشتري باندفاع","تشتري فوراً قبل أن يفوتك الصعود","تقترض لتشتري أكثر","تبيع كل ما عندك لتشتريها"],"الشراء بعد صعود كبير خطر، لأن من اشتروا قبلك قد يبيعون لك."],["من أنشأ البيتكوين؟",["شخص أو مجموعة باسم ساتوشي ناكاموتو","فيتاليك بوتيرين","إيلون ماسك","البنك المركزي الأمريكي"],"نُشرت فكرة البيتكوين عام 2008 باسم مستعار هو ساتوشي ناكاموتو، ولا تُعرف هويته الحقيقية حتى اليوم."],["وصلك رابط «اربح 0.5 BTC» ويطلب عبارتك السرية. ماذا تفعل؟",["تغلقه ولا تكتب شيئاً","تكتب نصف الكلمات فقط","ترسله لأصدقائك ليربحوا","تكتبها ثم تغيّر كلمة السر"],"لا يوجد موقع صادق يطلب عبارتك السرية. من يكتبها يفقد محفظته."]],[["تريد شراء عملة بسعر 90 وهي الآن بـ100. أي أمر تستعمل؟",["أمر محدد (Limit) عند 90","أمر سوق (Market)","وقف خسارة عند 110","أمر تحويل داخلي"],"الأمر المحدد ينتظر حتى يصل السعر إلى 90، أما أمر السوق فيشتري الآن بنحو 100."],["أرسلت USDT على شبكة TRC20 إلى عنوان ERC20 في منصة. ما الذي قد يحدث؟",["قد تضيع العملة أو يصعب استرجاعها","تصل أسرع من المعتاد","تتحول إلى بيتكوين","تعود خلال ساعة"],"يجب أن تكون الشبكة واحدة عند المرسل والمستقبل. تحقق منها قبل كل إرسال."],["اشتريت بـ1000 ووضعت وقف الخسارة عند هبوط 10%. كم تخسر تقريباً إن وصل السعر إليه؟",["100","10","500","1000"],"10% من 1000 تساوي 100، وتُضاف إليها الرسوم وفرق بسيط في السعر أحياناً."],["ما فائدة تفعيل التحقق بخطوتين (2FA)؟",["يحمي حسابك حتى لو عرف شخص كلمة السر","يرفع حد السحب","يخفض الرسوم","يمنع السعر من الهبوط"],"من يسرق كلمة السر يحتاج أيضاً إلى الرمز المتغير في هاتفك."],["كيف تحسب القيمة السوقية؟",["السعر × العرض المتداول","السعر × حجم التداول","العرض الأقصى ÷ السعر","السعر + العرض المتداول"],"مثال: عملة سعرها 2 دولار وعرضها المتداول 10 ملايين، قيمتها السوقية 20 مليوناً."],["ربحت 100% ثم خسرت 50%. ما نتيجتك؟",["عدت إلى نقطة البداية","ربحت 50%","خسرت 50%","ربحت 25%"],"100 تصبح 200، ثم تخسر نصفها فتعود إلى 100. لهذا حماية رأس المال مهمة."]],[["من يضيف الكتل في شبكة تعمل بإثبات الحصة؟",["مدققون يقفلون عملاتهم","معدّنون بأجهزة قوية","موظفو المنصات","كل من يملك محفظة"],"إيثريوم تعمل بهذه الطريقة منذ سبتمبر 2022، أما البيتكوين فيعمل بالتعدين."],["مكافأة الكتلة في البيتكوين 3.125. كم تصبح بعد الهافنج القادم؟",["1.5625","6.25","3","0"],"الهافنج يقسم المكافأة على اثنين: 3.125 ÷ 2 = 1.5625."],["أين تتأكد بنفسك من وصول معاملة على إيثريوم؟",["مستكشف مثل Etherscan","مجموعة واتساب","موقع البنك","الورقة البيضاء"],"ضع رقم المعاملة (Hash) في المستكشف لترى حالتها والعنوان والمبلغ."],["مشروع FDV له 10 مليارات وقيمته السوقية 500 مليون. كم نسبة ما يتداول من عملاته؟",["نحو 5%","نحو 50%","نحو 20%","100%"],"500 مليون ÷ 10 مليارات = 5%. باقي العملات سيدخل السوق لاحقاً."],["ما أول شيء تراجعه قبل ربط محفظتك بموقع؟",["أن رابط الموقع هو الرابط الرسمي","ألوان الموقع وتصميمه","عدد الإعلانات فيه","لغة الموقع"],"المواقع المزيفة تقلد التصميم تماماً وتغيّر حرفاً في الرابط. افتحه من الحساب الرسمي للمشروع."],["لماذا تستعمل محفظة منفصلة وصغيرة للإيردروب؟",["حتى لا تخسر أموالك الأساسية إن كان الموقع خبيثاً","لأن الإيردروب يرفض المحافظ الكبيرة","لأنها أسرع في الإرسال","لأنها بلا رسوم"],"إذا وقّعت على صلاحية خطيرة فالضرر يبقى في المحفظة الصغيرة."]],[["حسابك 500 دولار وتخاطر بـ2%. ما أقصى خسارة في الصفقة؟",["10 دولارات","2 دولار","25 دولاراً","100 دولار"],"2% من 500 = 10 دولارات. بهذا تبقى في السوق حتى بعد عدة خسائر متتالية."],["فتحت شراء برافعة 20x. أي هبوط يقربك من التصفية؟",["نحو 5%","نحو 20%","نحو 50%","نحو 80%"],"100% ÷ 20 = 5%. وتحدث التصفية قبل ذلك بقليل بسبب هامش الصيانة."],["كسر السعر مقاومة قوية مع حجم تداول ضعيف. ماذا يعني؟",["قد يكون كسراً كاذباً","صعود مؤكد","المنصة معطلة","لا علاقة للحجم بالأمر"],"الحجم الكبير يدل على اقتناع المشترين. الكسر بحجم ضعيف كثيراً ما يعود."],["بروتوكول يعطي عائداً 2000% سنوياً بعملته. ما السؤال الأهم؟",["من أين يأتي العائد؟","ما لون الشعار؟","كم عدد اللغات في الموقع؟","هل له تطبيق على الهاتف؟"],"إن كان العائد من طباعة عملة جديدة، فقد يهبط سعرها أسرع من ربحك."],["وضعت 1 ETH و3000 USDC في مجمع سيولة، ثم تضاعف سعر ETH. ماذا يحدث لحصتك؟",["يقل ETH ويزيد USDC","يزيد ETH ويقل USDC","يبقى العددان كما هما","يختفي USDC"],"المتداولون يشترون ETH من المجمع مع ارتفاعه. لذلك تربح أقل مما لو احتفظت بالعملتين."],["عدد المفتوح من العقود كبير والسعر يتحرك قليلاً. ما الخطر؟",["حركة عنيفة بسبب التصفيات عند كسر النطاق","توقف الشبكة","اختفاء العملة","لا خطر إطلاقاً"],"كثرة الصفقات بالرافعة تجعل أي كسر يطلق تصفيات متتالية في اتجاهه."]],[["أين تُحفظ بيانات معاملات Rollup حتى يمكن التحقق منها؟",["على الطبقة الأولى","في هواتف المستخدمين","عند منصة مركزية","لا تُحفظ"],"بهذا ترث الطبقة الثانية جزءاً كبيراً من أمان الطبقة الأولى."],["عندك UTXO بقيمة 1 BTC وأرسلت 0.3. ماذا يحدث للباقي؟",["يعود إليك في مخرج جديد بعد خصم الرسوم","يبقى في المخرج القديم","يضيع","يأخذه المعدّن كله"],"المخرج يُنفق كاملاً: 0.3 للمستقبل، والباقي «فكة» تعود إلى عنوان تملكه."],["لماذا لا يغيّر المعدّنون وحدهم حد 21 مليوناً؟",["لأن العقد الكاملة ترفض الكتل المخالفة","لأن الحكومة تمنعهم","لأن أجهزتهم ضعيفة","لأن ساتوشي يراقبهم"],"كل عقدة تتحقق من القواعد بنفسها، فالكتلة المخالفة تُرفض مهما كانت قوة من عدّنها."],["وقّعت رسالة Permit في موقع مجهول دون دفع رسوم. هل أنت آمن؟",["لا، قد يسمح التوقيع بسحب رموزك","نعم، لأنك لم تدفع رسوماً","نعم، لأن التوقيع بلا أثر","لا، لأن الهاتف سيتعطل"],"بعض التوقيعات تمنح صلاحية الإنفاق خارج السلسلة، ثم يستعملها المحتال ويدفع الرسوم هو."],["متى يصبح عرض ETH انكماشياً؟",["عندما يزيد المحروق من الرسوم على الإصدار الجديد","عندما يرتفع سعره","كل يوم جمعة","عندما تزيد المحافظ"],"الرسوم الأساسية تُحرق. إن كان النشاط كبيراً زاد الحرق على ما يُصدر للمدققين."],["منصة نشرت «إثبات احتياطي» للأصول فقط. ما الذي ينقص؟",["التزاماتها تجاه المستخدمين","عدد موظفيها","سعر عملتها","شعارها الجديد"],"قد تملك المنصة مليار دولار وتكون مدينة بملياري دولار. الأصول وحدها لا تكفي."]]];
+const N=['مبتدئ','أساسي','متوسط','متقدم','خبير'],$=i=>document.getElementById(i),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let L=0,set=[],n=0,good=0;
+const show=x=>{for(const i of['pick','quiz','end'])$(i).hidden=i!==x;scrollTo(0,0)};
+const el=(c,t)=>{const e=document.createElement('button');e.type='button';e.className=c;e.textContent=t;return e};
+Q.forEach((l,i)=>{const b=el('opt','المستوى '+(i+1)+' · '+N[i]),s=document.createElement('span');s.className='muted';s.textContent=l.length+' أسئلة';b.append(s);b.dataset.l=i;b.onclick=()=>start(i);$('lv').append(b)});
+function start(i){L=i;set=mix(Q[i]);n=good=0;show('quiz');draw()}
+function draw(){const[q,o,x]=set[n];$('num').textContent='المستوى '+(L+1)+' · '+N[L]+' · سؤال '+(n+1)+' من '+set.length;$('bar').style.width=n/set.length*100+'%';$('q').textContent=q;$('why').hidden=true;$('o').replaceChildren(...mix(o).map(t=>{const b=el('opt',t);b.onclick=()=>{const ok=t===o[0];good+=ok;for(const c of $('o').children){c.disabled=true;if(c.textContent===o[0])c.classList.add('ok')}if(!ok)b.classList.add('no');$('res').textContent=ok?'✓ صحيح':'✗ الصحيح: '+o[0];$('ex').textContent=x;$('next').textContent=n+1<set.length?'السؤال التالي':'النتيجة';$('why').hidden=false;$('next').focus({preventScroll:true});$('why').scrollIntoView({block:'nearest'})};return b}))}
+$('next').onclick=()=>{if(++n<set.length){draw();scrollTo(0,0);$('q').focus({preventScroll:true})}else{show('end');$('sc').textContent='أصبت في '+good+' من '+set.length;$('adv').textContent=good===set.length?'ممتاز. جرّب المستوى التالي.':good>=set.length*.7?'جيد. راجع ما أخطأت فيه ثم انتقل إلى المستوى التالي.':'راجع دروس هذا المستوى ثم أعد المحاولة.';$('sc').focus()}};
+$('again').onclick=()=>start(L);$('back').onclick=()=>show('pick');
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6bca0a953ff34dbe935ca88008a84fa6"}'></script><!-- End Cloudflare Web Analytics --></body></html>
